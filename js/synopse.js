@@ -1465,15 +1465,13 @@
   const compareMainMarkerToggleBtn = document.getElementById("compare-main-marker-toggle");
   const compareModalCloseBtn = document.getElementById("compare-modal-close");
   const translationPickerOverlay = document.getElementById("translation-picker-overlay");
-  const VERSE_MARKERS_STORAGE_KEY = "synopse-verse-markers-enabled";
-  const VERSE_MARKER_MODE_STORAGE_KEY = "synopse-verse-marker-mode";
+  /* Neuer Schlüssel: ähnliche Verse sind jetzt standardmässig aus */
+  const VERSE_MARKERS_STORAGE_KEY = "synopse-similar-verses";
   const COMPARE_PAIR_STORAGE_KEY = "synopse-compare-pair";
   const VERSE_MARKER_ANIMATION_DURATION_MS = 420;
   const VERSE_MARKER_ANIMATION_STEP_MS = 0;
   const VERSE_MARKER_ANIMATION_MAX_DELAY_MS = 0;
-  let verseMarkersEnabled = true;
-  /* "simple": nur Verse ohne Parallele markieren (Standard); "all": Parallelen farbig */
-  let verseMarkerMode = "simple";
+  let verseMarkersEnabled = false;
   let comparePairPref = null;
   let compareModalRowId = null;
   let compareMainRowId = null;
@@ -1482,8 +1480,7 @@
 
   try {
     const storedVerseMarkersEnabled = localStorage.getItem(VERSE_MARKERS_STORAGE_KEY);
-    if (storedVerseMarkersEnabled === "0") verseMarkersEnabled = false;
-    if (localStorage.getItem(VERSE_MARKER_MODE_STORAGE_KEY) === "all") verseMarkerMode = "all";
+    if (storedVerseMarkersEnabled === "1") verseMarkersEnabled = true;
     const storedPair = (localStorage.getItem(COMPARE_PAIR_STORAGE_KEY) || "").split(",").filter(Boolean);
     if (storedPair.length === 2) comparePairPref = storedPair;
   } catch (e) {
@@ -1506,13 +1503,17 @@
       button.classList.toggle("is-disabled", suppressed);
       button.disabled = suppressed;
       button.setAttribute("aria-pressed", verseMarkersEnabled && !suppressed ? "true" : "false");
-      const label = suppressed
-        ? t("js.markerDisabledGreek")
+      const label = suppressed ? t("js.markerDisabledGreek") : t("js.markerToggle");
+      button.setAttribute("aria-label", label);
+      button.title = suppressed
+        ? label
         : verseMarkersEnabled
           ? t("js.markerHide")
           : t("js.markerShow");
-      button.setAttribute("aria-label", label);
-      button.title = label;
+      const longLabel = button.querySelector(".compare-marker-toggle__label");
+      const shortLabel = button.querySelector(".compare-marker-toggle__label-short");
+      if (longLabel) longLabel.textContent = t("js.markerToggle");
+      if (shortLabel) shortLabel.textContent = t("js.markerToggleShort");
     });
   }
 
@@ -2281,9 +2282,8 @@
     return verseMarkerMapCache[cacheKey];
   }
 
-  function applyVerseMarkers(book, html, markerMap, mode) {
+  function applyVerseMarkers(book, html, markerMap) {
     if (!markerMap || !html) return html;
-    const simple = mode === "simple";
     const wrap = document.createElement("div");
     wrap.innerHTML = html;
     let markedIndex = 0;
@@ -2294,16 +2294,11 @@
       const parts = addr.split(",");
       if (parts.length !== 2) return;
       const verseKey = book + ":" + parts[0] + ":" + parts[1];
-      const markerClass = simple
-        ? markerMap[verseKey]
-          ? ""
-          : "compare-marker--unique"
-        : markerMap[verseKey];
+      const markerClass = markerMap[verseKey];
       if (!markerClass) return;
 
       const marker = document.createElement("span");
-      marker.className =
-        "compare-marker compare-marker--enter " + (simple ? "" : "compare-marker--example ") + markerClass;
+      marker.className = "compare-marker compare-marker--enter compare-marker--example " + markerClass;
       marker.style.setProperty(
         "--marker-delay",
         String(Math.min(markedIndex * VERSE_MARKER_ANIMATION_STEP_MS, VERSE_MARKER_ANIMATION_MAX_DELAY_MS)) + "ms",
@@ -2359,30 +2354,11 @@
     )}</span>${buttons}</div>`;
   }
 
-  function renderMarkerLegend(markerMap, mode, columnCount) {
+  function renderMarkerLegend(markerMap, columnCount) {
     if (!markerMap || columnCount < 2) return "";
-    if (mode === "simple") {
-      return `<div class="compare-marker-legend"><span class="compare-marker-legend__item"><span class="compare-marker-legend__swatch compare-marker-legend__swatch--unique" aria-hidden="true"></span>${escapeHtml(
-        t("js.markerLegendUnique"),
-      )} <span class="compare-marker-legend__note">(${escapeHtml(t("js.markerLegendAuto"))})</span></span><button type="button" class="compare-marker-legend__switch" data-marker-mode="all">${escapeHtml(
-        t("js.markerShowAll"),
-      )}</button></div>`;
-    }
     return `<div class="compare-marker-legend"><span class="compare-marker-legend__item"><span class="compare-marker-legend__swatch compare-marker-legend__swatch--multi" aria-hidden="true"></span>${escapeHtml(
       t("js.markerLegendAll"),
-    )}</span><button type="button" class="compare-marker-legend__switch" data-marker-mode="simple">${escapeHtml(
-      t("js.markerShowSimple"),
-    )}</button></div>`;
-  }
-
-  function setVerseMarkerMode(mode) {
-    verseMarkerMode = mode === "all" ? "all" : "simple";
-    try {
-      localStorage.setItem(VERSE_MARKER_MODE_STORAGE_KEY, verseMarkerMode);
-    } catch (e) {
-      /* ignore */
-    }
-    invalidateOpenPanels({ skipReveal: true });
+    )}</span></div>`;
   }
 
   function setComparePair(grid, gospelId) {
@@ -2418,11 +2394,6 @@
   }
 
   document.addEventListener("click", function (e) {
-    const modeBtn = e.target.closest("[data-marker-mode]");
-    if (modeBtn) {
-      setVerseMarkerMode(modeBtn.getAttribute("data-marker-mode"));
-      return;
-    }
     const pairBtn = e.target.closest("[data-pair-gospel]");
     if (pairBtn) {
       const grid = pairBtn.closest(".text-grid");
@@ -2490,7 +2461,6 @@
         greekCompareTools.suppressesVerseMarkers(which)
       );
       const markerMap = verseMarkersEnabled && !suppressVerseMarkers ? await getVerseMarkerMap(r, tid, which) : null;
-      const markerMode = n > 1 ? verseMarkerMode : "all";
 
       const colMeta = compareColumnMetaHtmlForTranslation(tid);
       const columnHtml = await Promise.all(
@@ -2506,7 +2476,7 @@
                   cache: { idx: idx, maxV: maxV, aliases: aliases },
                 })
               : SC.renderColumnHtml(c.book, c.label, ref, idx, maxV, aliases);
-          const body = applyVerseMarkers(c.book, renderedBody, markerMap, markerMode);
+          const body = applyVerseMarkers(c.book, renderedBody, markerMap);
           const contextLink = renderCompareContextLink(c.id, ref, tid);
           return `<div class="text-col ${c.cls}" data-gospel="${c.id}"><h4>${c.label}<span class="ref-tag">${escapeHtml(ref)}</span></h4>${colMeta}<div class="text-col-body">${body}</div>${contextLink}</div>`;
         }),
@@ -2525,7 +2495,7 @@
       grid.classList.toggle("compare-grid--two", n === 2);
       grid.innerHTML =
         renderComparePairPicker(active, pairIds) +
-        renderMarkerLegend(markerMap, markerMode, n) +
+        renderMarkerLegend(markerMap, n) +
         columnHtml.join("");
       if (pairIds) {
         grid.querySelectorAll(".text-col[data-gospel]").forEach(function (col) {

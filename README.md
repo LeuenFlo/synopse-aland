@@ -50,6 +50,6 @@ Zum Beispiel:
 - `data/parallels_data.js` ist laut Dateikopf ein Build-Artefakt und sollte nicht manuell bearbeitet werden.
 - Übersetzungen liegen unter `data/translations/...`.
 - Die Seite verwendet keinen Build-Schritt; alle Dateien werden statisch direkt im Browser geladen.
-- Markierungen im Vergleich: Standard ist die einfache Ansicht «Nur in diesem Evangelium» (Verse, die in keiner Gruppe von `data/cross_references/<aland>.json` vorkommen). Über die Legende lässt sich auf die farbigen Parallelen umschalten (`localStorage`: `synopse-verse-marker-mode`).
+- Markierungen im Vergleich: Der Knopf «Ähnliche Verse markieren» blendet die farbigen Querverweis-Marker aus `data/cross_references/<aland>.json` ein (standardmässig aus; `localStorage`: `synopse-similar-verses`). Eine Legende erklärt die Farben.
 - Auf dem Handy (bis 720 px) stehen zwei Evangelien nebeneinander; bei drei oder vier wählt man das Paar über die Knöpfe über dem Text (`synopse-compare-pair`).
 - Die Textsuche ist fehlertolerant (Tippfehler, Umlaute, Wortformen, zusammengesetzte Wörter, einige gebräuchliche Namen wie «Speisung der 5000» in `SEARCH_SYNONYMS` in `js/synopse.js`).

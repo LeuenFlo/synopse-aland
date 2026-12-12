@@ -1724,14 +1724,17 @@ body.compare-home-example-is-open {
 
 .home-discover__chips {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.3rem;
+  margin-bottom: 0.1rem;
 }
 
 .home-discover__chip {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  padding: 0.1rem 0.45rem;
+  line-height: 1.5;
+  padding: 0 0.42rem;
   border-radius: var(--radius-pill);
   border: 1px solid currentColor;
 }
@@ -1755,7 +1758,7 @@ body.compare-home-example-is-open {
 }
 
 .home-discover__cta {
-  margin-top: 0.25rem;
+  margin-top: 0.35rem;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--accent);
@@ -1765,41 +1768,37 @@ html[data-theme="dark"] .home-discover__cta {
   color: var(--accent-ink);
 }
 
-.home-discover__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.25rem;
-}
-
-.home-discover__foot .home-discover__cta {
-  margin-top: 0;
-  white-space: nowrap;
-}
-
 /* Zitate auf der Karte: der Unterschied ist schon vor dem Klick sichtbar */
 .home-discover__quotes {
   flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.55rem 0.75rem;
+  align-content: start;
+  margin-top: 0.15rem;
 }
 
 .home-discover__quote {
-  display: flex;
-  align-items: baseline;
-  gap: 0.45rem;
+  display: contents;
 }
 
-.home-discover__quote .home-discover__chips {
-  flex: 0 0 auto;
+.home-discover__quote-who {
+  display: flex;
+  gap: 0.35rem;
+  padding-top: 0.12rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
+
+.home-discover__who--mt { color: var(--mt); }
+.home-discover__who--mk { color: var(--mk); }
+.home-discover__who--lk { color: var(--lk); }
+.home-discover__who--jn { color: var(--jn); }
 
 .home-discover__quote-text {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-size: 1.05rem;
-  line-height: 1.3;
+  font-size: 0.92rem;
+  line-height: 1.45;
 }
 
 .home-discover__more {

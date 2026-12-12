@@ -99,7 +99,13 @@
         if (!quote) return "";
         return (
           '<span class="home-discover__quote">' +
-          '<span class="home-discover__chips" aria-hidden="true">' + group.map(chipHtml).join("") + "</span>" +
+          '<span class="home-discover__quote-who">' +
+          group
+            .map(function (g) {
+              return '<span class="home-discover__who home-discover__who--' + g + '">' + GOSPEL_SHORT[g] + "</span>";
+            })
+            .join("") +
+          "</span>" +
           '<span class="home-discover__quote-text">«' + escapeHtml(quote) + "»</span>" +
           "</span>"
         );
@@ -159,12 +165,10 @@
     return (
       '<li class="home-discover__item">' +
       '<a class="home-discover__card" href="/?p=' + card.aland + '" data-discover-aland="' + card.aland + '">' +
+      chips +
       '<span class="home-discover__title">' + escapeHtml(card.title) + "</span>" +
       body +
-      '<span class="home-discover__foot">' +
-      '<span class="home-discover__cta">' + escapeHtml(cta) + " →</span>" +
-      chips +
-      "</span>" +
+      '<span class="home-discover__cta">' + escapeHtml(cta) + ' <span aria-hidden="true">→</span></span>' +
       "</a></li>"
     );
   }

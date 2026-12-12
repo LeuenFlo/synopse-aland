@@ -22,18 +22,18 @@
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" id="meta-theme-color" content="#ffffff" />
   <meta
-    id="home-description-meta"
+    id="list-description-meta"
     name="description"
-    content="Die Gute Botschaft aus vier Perspektiven: Ereignisse der Evangelien parallel lesen, vergleichen und entdecken."
+    content="Die Gute Botschaft aus vier Perspektiven: Bibelstellen der Evangelien nebeneinander lesen und vergleichen."
   />
   <meta property="og:locale" content="de_CH" />
   <meta property="og:site_name" content="Synopse der vier Evangelien" />
   <meta property="og:type" content="website" />
-  <meta id="home-og-title" property="og:title" content="Synopse der vier Evangelien" />
+  <meta id="list-og-title" property="og:title" content="Synopse der vier Evangelien" />
   <meta
-    id="home-og-description"
+    id="list-og-description"
     property="og:description"
-    content="Ereignisse der Evangelien parallel lesen, vergleichen und entdecken."
+    content="Die Gute Botschaft aus vier Perspektiven: Bibelstellen der Evangelien nebeneinander lesen und vergleichen."
   />
   <meta property="og:url" content="https://synopse.ch/" />
   <meta property="og:image" content="https://synopse.ch/og-default.svg" />
@@ -42,27 +42,27 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Synopse der vier Evangelien mit stilisierten farbigen Evangelienlinien." />
   <script src="/js/plausible-init.js"></script>
-  <title id="home-title-meta">Synopse der vier Evangelien</title>
+  <title id="list-title-meta">Synopse der vier Evangelien</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/synopse.css" />
+  <link rel="stylesheet" href="/css/synopse.css" />
 </head>
-<body class="compare-home">
-  <div class="wrap compare-home-wrap">
-    <header class="compare-home-header compare-home-header--landing">
+<body class="liste-page">
+  <div class="wrap liste-page-wrap">
+    <header class="compare-home-header compare-home-header--landing liste-page__header">
       <button
         type="button"
         class="compare-home-info-btn"
         id="compare-home-info-btn"
-        aria-label="Hinweise, Navigation und Quellen"
-        title="Hinweise, Navigation und Quellen"
+        aria-label="Was ist eine Synopse?"
+        title="Was ist eine Synopse?"
       >
         i
       </button>
-      <h1 class="compare-home-header__mark" id="home-site-mark">Synopse der vier Evangelien</h1>
+      <h1 class="compare-home-header__mark" id="list-page-title">Synopse der vier Evangelien</h1>
       <div class="compare-home-header__right">
         <details class="lang-switch">
           <summary class="lang-switch__trigger" aria-label="Language" title="Language">
@@ -99,75 +99,139 @@
       </div>
     </header>
 
-    <main class="compare-home-main" id="compare-home-main" aria-label="Ereignisvergleich">
-      <div class="compare-home-shell">
-        <section
-          class="compare-home-hero"
-          id="einleitung"
-          aria-labelledby="compare-home-intro-heading"
-        >
-          <div class="compare-home-hero__inner">
-            <h2 class="compare-home-hero__title" id="compare-home-intro-heading">
-              Die Gute Botschaft<br><i style="font-size: 0.82em;">aus vier Perspektiven</i>
-            </h2>
-            <div class="compare-home-hero__sub">
-              <p id="home-hero-sub-1">Ist dir auch aufgefallen, dass viele Ereignisse in mehreren Evangelien auftauchen?</p>
-              <p id="home-hero-sub-2">Hier kannst du diese Texte nebeneinanderlegen und ihre Gemeinsamkeiten und Unterschiede entdecken.</p>
-            </div>
-            <div class="compare-home-hero__actions">
-              <a href="/liste/" class="compare-home-pill compare-home-pill--primary">
-                <svg class="compare-home-pill__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M20 20l-3.2-3.2" />
-                </svg>
-                <span id="home-open-search-label">Ereignis suchen</span>
-              </a>
-              <button type="button" class="compare-home-pill compare-home-pill--ghost" id="compare-home-open-example">
-                Beispiel ansehen
-              </button>
+    <section class="entry-intro" aria-labelledby="entry-title">
+      <h2 class="entry-intro__title" id="entry-title">Die Gute Botschaft <i class="entry-intro__sub">aus vier Perspektiven</i></h2>
+      <p class="entry-intro__text" id="entry-text">Lies eine Bibelstelle neben den anderen Evangelien.</p>
+    </section>
+
+    <section class="liste-page__search" id="liste-search-section" aria-label="Suche">
+      <div class="liste-page__search-row">
+        <div class="liste-page__search-col">
+          <div class="filter-toolbar" id="filter-accordion">
+            <div class="filter-toolbar-search">
+              <input
+                type="search"
+                id="q"
+                aria-label="Bibelstelle oder Geschichte"
+                placeholder="Bibelstelle oder Geschichte, z. B. „Lukas 8,10“ oder „Sämann“"
+                data-placeholder-desktop="Bibelstelle oder Geschichte, z. B. „Lukas 8,10“ oder „Sämann“"
+                data-placeholder-mobile="z. B. Lukas 8,10 oder Sämann"
+                autocomplete="off"
+                enterkeyhint="search"
+              />
+              <div class="search-assist" id="search-assist" hidden></div>
             </div>
           </div>
-        </section>
-
-        <section class="compare-home-info-bar" aria-label="Erklärung">
-          <p id="home-designed-by"><strong>Designed by Flo</strong></p>
-          <p id="home-inspired-by">In Anlehnung an die <strong>Synopsis Quattuor Evangeliorum</strong></p>
-        </section>
+        </div>
       </div>
-    </main>
+    </section>
+
+    <section class="list-section" id="list-section" aria-label="Ereignisliste">
+      <div class="section-list-heading" id="section-list-heading" hidden>
+        <h2 class="section-list-heading__title" id="section-list-heading-title"></h2>
+        <a href="/" class="section-list-heading__all" id="section-list-heading-clear" hidden>Zurücksetzen</a>
+      </div>
+      <div class="count" id="count"></div>
+      <div class="list" id="list"></div>
+    </section>
+
+    <footer class="liste-page__footer">
+      <p>
+        <a href="/sources/" id="list-footer-sources-link">Quellen &amp; Lizenzen</a>
+      </p>
+      <p id="list-footer-text">
+        Die Darstellung basiert auf einer eigenen Zusammenstellung in Anlehnung an die <strong>Synopsis Quattuor Evangeliorum</strong> von Kurt Aland.
+      </p>
+    </footer>
   </div>
 
+  <div class="fab-stack">
+    <button type="button" class="scroll-top-fab" id="scroll-top-fab" aria-label="Nach oben scrollen" title="Nach oben">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M18 15l-6-6-6 6" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="share-feedback" id="share-feedback" hidden role="status" aria-live="polite"></div>
+
   <div
-    id="beispiel"
-    class="compare-home-example-layer"
+    class="compare-modal"
+    id="compare-modal"
     hidden
-    aria-hidden="true"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="compare-home-example-heading"
+    aria-labelledby="compare-modal-title"
   >
-    <button
-      type="button"
-      class="compare-home-example-layer__backdrop"
-      id="compare-home-example-backdrop"
-      aria-label="Beispiel schliessen"
-    ></button>
-    <div class="compare-home-example-layer__sheet">
-      <header class="compare-home-example-layer__head">
-        <h2 class="compare-home-example__heading" id="compare-home-example-heading">Beispielereignis</h2>
-        <button type="button" class="compare-modal-close" id="compare-home-example-close" aria-label="Schliessen">
-          ×
-        </button>
-      </header>
-      <div class="compare-home-example-layer__body">
-        <div class="compare-modal-panel compare-main-panel" id="compare-main-panel">
-          <header class="compare-modal-header compare-main-header">
-            <p class="compare-modal-aland" id="compare-main-aland"></p>
-            <h2 id="compare-main-title"></h2>
-            <p class="compare-modal-sec" id="compare-main-sec"></p>
-          </header>
-          <div class="text-grid compare-modal-grid compare-main-grid" id="compare-main-grid" data-filled="0"></div>
+    <div class="compare-modal-backdrop" id="compare-modal-backdrop" aria-hidden="true"></div>
+    <div class="compare-modal-shell">
+      <section class="compare-translations-bar translation-toolbar-wrap" id="compare-translations-bar" aria-label="Lesetexte">
+        <div class="translation-toolbar">
+          <div class="translation-toolbar__pickers compare-modal-translations-box compare-translations-box--wide">
+            <div class="translation-buttons translation-buttons--lang-strip" id="compare-modal-translation-buttons"></div>
+          </div>
         </div>
+      </section>
+      <div class="compare-modal-panel" id="compare-modal-panel">
+        <div class="compare-modal-actions" id="compare-modal-actions" aria-label="Aktionen">
+          <span class="compare-marker-note" id="compare-marker-note" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="compare-marker-toggle"
+            id="compare-modal-marker-toggle"
+            aria-label="Marker umschalten"
+            aria-pressed="true"
+            title="Marker ausblenden"
+          >
+            <span class="compare-marker-toggle__icon" aria-hidden="true">
+              <svg class="compare-marker-toggle__svg" viewBox="0 0 24 24" focusable="false">
+                <path d="M4 15.5 14.5 5a2.12 2.12 0 1 1 3 3L7 18.5H4z"></path>
+                <path d="M13 6.5 17.5 11"></path>
+                <path d="M3 21h9"></path>
+              </svg>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="compare-modal-favorite"
+            id="compare-modal-favorite"
+            aria-label="Zu Favoriten hinzufügen"
+            aria-pressed="false"
+            title="Zu Favoriten hinzufügen"
+            hidden
+          >
+            <span class="compare-modal-favorite__icon" aria-hidden="true">
+              <svg class="compare-modal-favorite__svg" viewBox="0 0 24 24" focusable="false">
+                <path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-3.45L6 21V4.75Z"></path>
+              </svg>
+            </span>
+            <span class="compare-modal-favorite__label" aria-hidden="true">Merken</span>
+          </button>
+          <button
+            type="button"
+            class="compare-modal-share"
+            id="compare-modal-share"
+            aria-label="Ereignis teilen"
+            title="Ereignis teilen"
+            hidden
+          >
+            <span class="compare-modal-share__icon" aria-hidden="true">
+              <svg class="compare-modal-share__svg" viewBox="0 0 24 24" focusable="false">
+                <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7a2.4 2.4 0 0 0 0-1.39l7.02-4.11A2.99 2.99 0 1 0 15 5a3 3 0 0 0 .04.49L8.02 9.6a3 3 0 1 0 0 4.8l7.02 4.12A2.82 2.82 0 0 0 15 19a3 3 0 1 0 3-2.92Z"></path>
+              </svg>
+            </span>
+          </button>
+          <button type="button" class="compare-modal-close" id="compare-modal-close" aria-label="Schliessen">
+            ×
+          </button>
+        </div>
+        <header class="compare-modal-header">
+          <p class="compare-modal-aland" id="compare-modal-aland"></p>
+          <h2 id="compare-modal-title"></h2>
+          <p class="compare-modal-sec" id="compare-modal-sec"></p>
+          <p class="compare-modal-hint" id="compare-modal-hint" hidden></p>
+        </header>
+        <div class="text-grid compare-modal-grid" id="compare-modal-grid" data-filled="0"></div>
       </div>
     </div>
   </div>
@@ -191,19 +255,28 @@
     </div>
   </div>
 
-  <dialog id="translation-info-dialog" class="translation-info-dialog" aria-labelledby="translation-info-dialog-title">
-    <div class="translation-info-dialog-inner">
+  <dialog id="translation-info-dialog" class="translation-info-dialog translation-info-dialog--translation" aria-labelledby="translation-info-dialog-title">
+    <div class="translation-info-dialog-inner translation-info-dialog-inner--translation">
       <button type="button" class="translation-info-dialog-x" id="translation-info-dialog-close" aria-label="Hinweis schliessen">
         ×
       </button>
-      <h4 id="translation-info-dialog-title" class="translation-info-dialog-h"></h4>
-      <p id="translation-info-dialog-body" class="translation-info-dialog-body"></p>
+      <div class="translation-info-dialog-hero">
+        <div class="translation-info-dialog-media" id="translation-info-dialog-media" hidden>
+          <img id="translation-info-dialog-image" class="translation-info-dialog-image" alt="" />
+        </div>
+        <div class="translation-info-dialog-copy">
+          <p id="translation-info-dialog-kicker" class="translation-info-dialog-kicker" hidden></p>
+          <h4 id="translation-info-dialog-title" class="translation-info-dialog-h"></h4>
+          <p id="translation-info-dialog-figure" class="translation-info-dialog-figure" hidden></p>
+        </div>
+      </div>
+      <div id="translation-info-dialog-body" class="translation-info-dialog-body"></div>
     </div>
   </dialog>
 
   <dialog id="greek-word-dialog" class="translation-info-dialog greek-word-dialog" aria-labelledby="greek-word-dialog-title">
     <div class="translation-info-dialog-inner greek-word-dialog-inner">
-      <button type="button" class="translation-info-dialog-x" id="greek-word-dialog-close" aria-label="Close word view">
+      <button type="button" class="translation-info-dialog-x" id="greek-word-dialog-close" aria-label="Wortfenster schliessen">
         ×
       </button>
       <header class="greek-word-dialog__head">
@@ -216,11 +289,12 @@
 
   <dialog id="greek-verse-dialog" class="translation-info-dialog greek-verse-dialog" aria-labelledby="greek-verse-dialog-title">
     <div class="translation-info-dialog-inner greek-verse-dialog-inner">
-      <button type="button" class="translation-info-dialog-x" id="greek-verse-dialog-close" aria-label="Close interlinear view">
+      <button type="button" class="translation-info-dialog-x" id="greek-verse-dialog-close" aria-label="Interlinearansicht schliessen">
         ×
       </button>
       <header class="greek-verse-dialog__head">
         <p class="greek-verse-dialog__ref" id="greek-verse-dialog-ref"></p>
+        <p class="greek-verse-dialog__hint" id="greek-verse-dialog-hint" aria-hidden="true" hidden></p>
         <h4 id="greek-verse-dialog-title" class="translation-info-dialog-h greek-verse-dialog__title"></h4>
       </header>
       <div id="greek-verse-dialog-body" class="greek-verse-dialog-body"></div>
@@ -256,10 +330,12 @@
   <script src="/data/parallels_data.js"></script>
   <script src="/js/compare_text.js"></script>
   <script src="/js/synopse.config.js"></script>
+  <script src="/js/synopse.refs.js"></script>
   <script src="/js/synopse.search.js"></script>
   <script src="/js/synopse.share.js"></script>
   <script src="/js/synopse.translations.js"></script>
   <script src="/js/synopse.greek-tools.js"></script>
+  <script src="/js/synopse.discover.js"></script>
   <script src="/js/synopse.js"></script>
 </body>
 </html>

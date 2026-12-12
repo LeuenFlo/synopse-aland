@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <!--
+    Kurzlinks: synopse.ch/lk8,10 · /mt13 · /joh3,16 · /Lukas%208,10
+    GitHub Pages liefert diese Seite für jeden unbekannten Pfad aus; erkennt das Skript
+    eine Bibelstelle, leitet es sofort zur Ereignisliste weiter.
+  -->
+  <script src="/js/synopse.refs.js"></script>
+  <script>
+    (function () {
+      var refs = window.SYNOPSE_REFS;
+      if (!refs) return;
+      var path = window.location.pathname.replace(/^\/+|\/+$/g, "");
+      if (!path || path.indexOf("/") !== -1) return;
+      var raw;
+      try {
+        raw = decodeURIComponent(path).replace(/[_+]/g, " ");
+      } catch (e) {
+        return;
+      }
+      if (!refs.parse(raw)) return;
+      window.location.replace(refs.buildListUrl(raw));
+    })();
+  </script>
+  <script src="/js/theme-head.js"></script>
+  <meta name="color-scheme" content="light dark" />
+  <title>Seite nicht gefunden · Synopse der vier Evangelien</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/synopse.css" />
+</head>
+<body class="compare-home">
+  <div class="wrap compare-home-wrap">
+    <main class="compare-home-main">
+      <div class="compare-home-shell">
+        <section class="compare-home-hero">
+          <div class="compare-home-hero__inner">
+            <h1 class="compare-home-hero__title">Seite nicht gefunden</h1>
+            <div class="compare-home-hero__sub">
+              <p>Diese Adresse gibt es nicht. Suchst du eine Bibelstelle? Gib sie hier ein, zum Beispiel «Lukas 8,10».</p>
+            </div>
+            <form class="home-ref-form" action="/" method="get" role="search">
+              <label class="home-ref-form__label" for="nf-ref-input">Welche Stelle liest du gerade?</label>
+              <div class="home-ref-form__row">
+                <input type="search" class="home-ref-form__input" id="nf-ref-input" name="q" placeholder="z. B. Lukas 8,10" autocomplete="off" />
+                <button type="submit" class="home-ref-form__submit">Vergleichen</button>
+              </div>
+            </form>
+            <div class="compare-home-hero__actions">
+              <a href="/" class="compare-home-pill compare-home-pill--ghost">← Zur Startseite</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

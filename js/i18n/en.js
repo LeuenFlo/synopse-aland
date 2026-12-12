@@ -32,8 +32,90 @@
   },
   "home": {
     "heroTitleHtml": "The Good News<br><i style=\"font-size: 0.82em;\">from four perspectives</i>",
-    "heroText1": "Have you also noticed that many events appear in more than one Gospel?",
-    "heroText2": "Here you can place these texts side by side and discover their similarities and differences.",
+    "heroText1": "Many stories about Jesus appear in several Gospels – each tells them from its own angle.",
+    "heroText2": "Reading the accounts side by side often helps you understand a passage better.",
+    "introTitleHtml": "The Good News <i class=\"entry-intro__sub\">from four perspectives</i>",
+    "introText": "Read a Bible passage next to the other Gospels.",
+    "refLabel": "Which passage are you reading?",
+    "refPlaceholder": "e.g. Luke 8:10",
+    "refSubmit": "Compare",
+    "refHint": "You will see right away whether Matthew, Mark, Luke or John tell the same story.",
+    "discoverJump": "Explore examples",
+    "allEvents": "All events",
+    "discover": {
+      "heading": "Try it out",
+      "intro": "A few passages where the comparison shows something you easily miss when reading a single Gospel.",
+      "cta": "Compare",
+      "more": "Show more examples",
+      "hintLabel": "Look for",
+      "cards": {
+        "lastWords": {
+          "title": "What were Jesus’ last words?",
+          "text": "A cry of abandonment, a prayer of trust, or “It is finished” – depending on whom you ask.",
+          "quotes": {
+            "mt": "My God, why have you forsaken me?",
+            "lk": "Father, into your hands I commit my spirit.",
+            "jn": "It is finished."
+          },
+          "hint": "the last sentence Jesus speaks. Matthew and Mark record the same one, Luke and John each a different one."
+        },
+        "emptyTomb": {
+          "title": "Who was at the empty tomb?",
+          "text": "One angel, a young man, or two men? Four accounts of Easter morning.",
+          "hint": "the figures at the tomb: an angel, a young man, two men, two angels. And which women are there in each account?"
+        },
+        "lordsPrayer": {
+          "title": "How long is the Lord’s Prayer?",
+          "text": "Luke is missing lines you know by heart.",
+          "hint": "the lines found only in Matthew, such as “Your will be done” and “deliver us from evil”. Some older translations added them to Luke."
+        },
+        "temple": {
+          "title": "When did Jesus drive the traders out of the temple?",
+          "text": "In John at the very beginning, in the others during the final week.",
+          "hint": "the chapter numbers: John tells the scene in chapter 2, the others just before the Passion."
+        },
+        "rooster": {
+          "title": "How many times did the rooster crow?",
+          "text": "Peter denies Jesus three times. Only Mark hears the rooster twice.",
+          "hint": "the rooster: in Mark it crows “the second time”, the others tell of only one crow."
+        },
+        "parables": {
+          "title": "Why does Jesus speak in riddles?",
+          "text": "So that they understand, or so that they do not? One word makes the difference.",
+          "hint": "one small word: in Matthew Jesus speaks in parables “because” they do not understand (Greek ὅτι). In Mark and Luke “so that” they do not understand (ἵνα)."
+        },
+        "blind": {
+          "title": "One blind man or two?",
+          "text": "Matthew tells of two blind men, Mark knows one by name. And was it before or after Jericho?",
+          "hint": "the number of blind men and the place: is Jesus entering Jericho or leaving it?"
+        },
+        "genealogy": {
+          "title": "Who was Joseph’s father?",
+          "text": "Matthew says Jacob, Luke says Heli. Two family trees that part ways at David.",
+          "hint": "the name right before Joseph: Jacob in Matthew, Heli in Luke. Matthew counts forward from Abraham, Luke backward to Adam."
+        },
+        "richMan": {
+          "title": "“Why do you call me good?”",
+          "text": "In Mark, Jesus turns the word “good” away from himself. Matthew tells the question differently.",
+          "hint": "Jesus’ counter-question. In Mark and Luke: “Why do you call me good?” In Matthew: “Why do you ask me about what is good?” Older translations such as the KJV follow later manuscripts in which Matthew was brought into line with Mark."
+        },
+        "baptism": {
+          "title": "Whom did the voice from heaven address?",
+          "text": "“You are my Son” or “This is my Son”? One word decides who is meant to hear it.",
+          "hint": "the address: in Mark and Luke the voice speaks to Jesus, “You are” (σὺ εἶ). In Matthew it speaks about him, “This is” (οὗτός ἐστιν)."
+        },
+        "beatitudes": {
+          "title": "Blessed are the poor – which poor?",
+          "text": "Luke says: “Blessed are you who are poor.” Matthew adds what kind of poverty he means.",
+          "hint": "the first sentence. Luke addresses the poor and hungry directly (“you”), Matthew speaks of the poor in spirit and of hunger for righteousness."
+        },
+        "centurion": {
+          "title": "Did the centurion come himself?",
+          "text": "In Matthew he stands before Jesus. In Luke he sends others ahead.",
+          "hint": "who speaks with Jesus: in Matthew the centurion himself, in Luke first the elders, then friends."
+        }
+      }
+    },
     "designedBy": "<strong>Designed by Flo</strong>",
     "inspiredBy": "Inspired by the <strong>Synopsis Quattuor Evangeliorum</strong>",
     "siteInfoTitle": "What Is a Synopsis?",
@@ -44,9 +126,9 @@
   "list": {
     "pageTitle": "Find an Event",
     "searchArea": "Search and filters",
-    "searchAria": "Search for an event or Scripture reference",
-    "searchPlaceholderDesktop": "Search for an event or Scripture reference (e.g. “paralytic” or “Mark 2”)",
-    "searchPlaceholderMobile": "Event or Scripture reference",
+    "searchAria": "Bible passage or story",
+    "searchPlaceholderDesktop": "Bible passage or story, e.g. “Luke 8:10” or “sower”",
+    "searchPlaceholderMobile": "e.g. Luke 8:10 or sower",
     "filterToggleTitle": "Open or close Gospel filters",
     "chapterNavigation": "Chapter navigation",
     "eventList": "Event list",
@@ -84,16 +166,16 @@
     },
     "presetGroups": {
       "occurrence": "Appears in the event",
-      "patterns": "Patterns & Synopsis",
-      "unique": "Special Material"
+      "patterns": "Told together",
+      "unique": "Only in one Gospel"
     },
     "presetLabels": {
       "has_mt": "Matthew",
       "has_mk": "Mark",
       "has_lk": "Luke",
       "has_jn": "John",
-      "triple": "In all Synoptics",
-      "q": "Q candidates",
+      "triple": "In Mt, Mk and Lk",
+      "q": "Only Mt and Lk",
       "syn_only": "Without John",
       "sg_mt": "Matthew",
       "sg_mk": "Mark",
@@ -101,10 +183,10 @@
       "sg_jn": "John"
     },
     "presetTitles": {
-      "has_mt": "Only rows in which Matthew appears",
-      "has_mk": "Only rows in which Mark appears",
-      "has_lk": "Only rows in which Luke appears",
-      "has_jn": "Only rows in which John appears",
+      "has_mt": "Only events told by Matthew",
+      "has_mk": "Only events told by Mark",
+      "has_lk": "Only events told by Luke",
+      "has_jn": "Only events told by John",
       "triple": "Matthew, Mark, and Luke together (not a purely Johannine event)",
       "q": "Matthew and Luke only, not Mark (typical Q pattern)",
       "syn_only": "The John column is empty in this event (Mt/Mk/Lk only)",
@@ -160,7 +242,7 @@
     "chooseChapter": "Choose chapter",
     "noEventForChapter": "No event was found that directly contains this chapter.",
     "noResults": "No matches — loosen the filter or change the search.",
-    "countLines": "{count} of {total} rows",
+    "countLines": "{count} of {total} events",
     "chapterActiveSuffix": " (Scripture reference active)",
     "filterActiveSuffix": " (Filter active)",
     "yourBookmarks": "Your saved events",

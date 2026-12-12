@@ -271,8 +271,6 @@ function readPath(obj, key) {
     setText("compare-home-intro-heading", t("home.heroTitleHtml"), true);
     setText("home-hero-sub-1", t("home.heroText1"));
     setText("home-hero-sub-2", t("home.heroText2"));
-    setText("home-open-search-label", t("common.searchEvent"));
-    setText("compare-home-open-example", t("common.example"));
     setText("home-designed-by", t("home.designedBy"), true);
     setText("home-inspired-by", t("home.inspiredBy"), true);
     setAttr("compare-home-example-backdrop", "aria-label", t("common.closeExample"));
@@ -290,13 +288,25 @@ function readPath(obj, key) {
   }
 
   function applyListTexts() {
-    applyMeta("meta.list", "list-og-title", "list-description-meta", "list-og-description", 'meta[property="og:image:alt"]');
-    setText("list-back-home", t("common.backHome"));
-    setText("list-page-title", t("list.pageTitle"));
+    applyMeta("meta.home", "list-og-title", "list-description-meta", "list-og-description", 'meta[property="og:image:alt"]');
+    setText("list-page-title", t("common.siteTitle"));
+    // Neue Einleitung gibt es auf DE/EN; andere Sprachen nutzen ihren bisherigen Startseiten-Text.
+    var ownLang = STRINGS[currentLang] || STRINGS.de;
+    setText("entry-title", readPath(ownLang, "home.introTitleHtml") || t("home.heroTitleHtml"), true);
+    setText("entry-text", readPath(ownLang, "home.introText") || t("home.heroText2"));
+    setAttr("compare-home-info-btn", "aria-label", t("home.siteInfoTitle"));
+    setAttr("compare-home-info-btn", "title", t("home.siteInfoTitle"));
+    setAttr("site-info-dialog-close", "aria-label", t("common.close"));
+    setText("site-info-dialog-title", t("home.siteInfoTitle"));
+    setText("site-info-dialog-kicker", t("home.siteInfoKicker"));
+    setText("site-info-dialog-p1", t("home.siteInfoP1"), true);
+    setText("site-info-dialog-p2", t("home.siteInfoP2"), true);
+    setText("site-info-dialog-sources-link", t("common.sources"));
     setText("theme-mode-label", t("common.themeMode"));
     setAttr("liste-search-section", "aria-label", t("list.searchArea"));
     setAttr("q", "aria-label", t("list.searchAria"));
-    setAttr("q", "placeholder", t("list.searchPlaceholderDesktop"));
+    var isNarrow = window.matchMedia && window.matchMedia("(max-width: 720px)").matches;
+    setAttr("q", "placeholder", t(isNarrow ? "list.searchPlaceholderMobile" : "list.searchPlaceholderDesktop"));
     setAttr("q", "data-placeholder-desktop", t("list.searchPlaceholderDesktop"));
     setAttr("q", "data-placeholder-mobile", t("list.searchPlaceholderMobile"));
     setAttr("filter-presets-summary", "title", t("list.filterToggleTitle"));

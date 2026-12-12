@@ -76,7 +76,7 @@
       translationOrderIndexById[translation.id] = index;
     });
     var translationPreferredOrderByLang = {
-      de: ["elberfelder_1905", "luther_1912", "zurcher_1931", "menge"],
+      de: ["menge", "elberfelder_1905", "luther_1912", "zurcher_1931"],
     };
     var translationPortraitById = {
       menge: { src: "/portraits/menge.jpg", focus: "50% 18%", figure: "Hermann Menge" },

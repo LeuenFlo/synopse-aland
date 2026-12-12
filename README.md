@@ -4,16 +4,20 @@ Statische Website zum parallelen Lesen und Vergleichen von Ereignissen aus Matth
 
 ## Projektstruktur
 
-- `index.html`: Startseite mit Einführung und Beispielansicht
-- `liste/index.html`: Suche, Filter, Kapitelwahl und Detailansicht der Ereignisse
+- `index.html`: die ganze App auf einer Seite – Suchfeld (Bibelstelle oder Geschichte), darunter im Leerzustand Merkliste und Karten «Zum Ausprobieren»; Ereignisse öffnen sich im Vergleichsfenster
+- `liste/index.html`: Weiterleitung auf `/` (alte Links wie `/liste/?p=123` funktionieren weiter)
+- `404.html`: Kurzlinks wie `synopse.ch/lk8,10` oder `/joh3,16` leiten zur passenden Stelle weiter; sonst «Seite nicht gefunden»
 - `sources/index.html`: Hinweise zu Datengrundlagen, Texten und Lizenzen
 - `data/parallels_data.js`: Laufzeitdaten der Synopse für die Website
 - `data/translations/...`: Bibeltexte und Sprachfassungen für den Vergleich
+- `data/insights.json`: «Achte auf»-Hinweise pro Ereignis (Text, hervorgehobene Verse, optionale Karte); Arbeitsdossiers mit `scripts/build_insight_dossiers.js <ordner>`, Prüfung mit `scripts/check_insights.js`
 
 ## JavaScript
 
 - `js/synopse.js`: Bootstrap und Hauptsteuerung der Suchseite und Vergleichsansicht
 - `js/synopse.config.js`: zentrale Konfiguration für Kapitelstruktur, Filtergruppen und Übersetzungen
+- `js/synopse.refs.js`: erkennt Bibelstellen in freier Schreibweise (`lk8,10`, `Joh 3,16`, `Luke 8:10`) für Startseite, Liste und Kurzlinks
+- `js/synopse.discover.js`: Karten «Zum Ausprobieren» im Leerzustand (ausgewählte Karten mit Texten in `js/i18n/de.js` / `en.js` unter `home.discover`, danach die Karten aus `data/insights.json`) und der Hinweis «Achte auf» im Vergleichsfenster
 - `js/synopse.search.js`: Hilfen für Suchfeld, Bibelstellen-Erkennung und Deduplizierung
 - `js/synopse.share.js`: Teilen, Link-Erzeugung und Share-Feedback
 - `js/synopse.translations.js`: Übersetzungszustand, Caches, Quick-Strip und Sprachpicker
@@ -38,6 +42,7 @@ Die Website sollte über einen lokalen Webserver geöffnet werden, nicht direkt 
 Zum Beispiel:
 
 - `python3 -m http.server 3000`
+- oder `python3 .claude/devserver.py 3000` (ohne Browser-Cache und mit 404-Seite wie auf GitHub Pages, zum Testen der Kurzlinks)
 - danach `http://localhost:3000` öffnen
 
 ## Hinweise

@@ -144,16 +144,24 @@
   }
 
   /** "16.1-2a,4" → "16.1-2a 16.4" */
+  /**
+   * Ergänzt Versangaben ohne Kapitel um das zuletzt genannte Kapitel:
+   * "16.1-2a,4" → "16.1-2a 16.4", "10.1,7-11,14" → "10.1 10.7-11 10.14",
+   * "5.1-7 8-9a" → "5.1-7 5.8-9a". Massgeblich ist jeweils das letzte Kapitel
+   * davor, bei "9.35-10.1" also 10.
+   */
   function expandCommaBareVerses(s) {
-    if (!s.includes(",")) return s;
-    const parts = s.split(",").map((x) => x.trim()).filter(Boolean);
+    const pieces = s.split(/[\s,]+/).filter(Boolean);
     let lastCh = null;
     const out = [];
-    for (const p of parts) {
-      const m = p.match(/^(\d+)\./);
-      if (m) lastCh = +m[1];
-      if (/^\d+$/.test(p) && lastCh !== null) out.push(lastCh + "." + p);
-      else out.push(p);
+    for (const p of pieces) {
+      if (/^\d+[a-z]?(?:-\d+[a-z]?)?$/i.test(p) && lastCh !== null) {
+        out.push(lastCh + "." + p);
+        continue;
+      }
+      const chapters = p.match(/\d+(?=\.)/g);
+      if (chapters) lastCh = +chapters[chapters.length - 1];
+      out.push(p);
     }
     return out.join(" ");
   }

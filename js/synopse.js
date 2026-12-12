@@ -29,7 +29,7 @@
           "js.translationLoadFailed": "Übersetzung konnte nicht geladen werden.",
           "js.noGreekData": "Keine Textdaten verfügbar.",
           "js.noTranslationData": "Übersetzungsdaten nicht verfügbar.",
-          "js.noLinkedGospelText": "In dieser Zeile ist kein Evangelientext verknüpft.",
+          "js.noLinkedGospelText": "Zu diesem Ereignis ist kein Evangelientext verknüpft.",
           "js.openSynopsis": "Zur Synopse",
           "js.compareWithLabel": "Vergleiche mit",
           "js.compareWith": "Vergleiche mit {gospels}",
@@ -39,7 +39,7 @@
           "js.chooseChapterToSeeEvents": "Kapitel wählen, um passende Ereignisse zu sehen.",
           "js.noEventForChapter": "Kein Ereignis gefunden, das dieses Kapitel direkt enthält.",
           "js.noResults": "Keine Treffer — Filter lockern oder Suche ändern.",
-          "js.countLines": "{count} von {total} Zeilen",
+          "js.countLines": "{count} von {total} Ereignissen",
           "js.chapterActiveSuffix": " (Bibelstelle aktiv)",
           "js.filterActiveSuffix": " (Filter aktiv)",
           "js.yourBookmarks": "Deine Merkliste",
@@ -426,7 +426,7 @@
     const query = getCompareReferenceContextQuery(bookId, ref);
     if (!query) return "";
     try {
-      const url = new URL("/liste/", window.location.href);
+      const url = new URL("/", window.location.href);
       url.searchParams.set("q", formatDirectGospelQueryLabel(query));
       if (translationId) {
         url.searchParams.set("translation", translationId);
@@ -439,7 +439,7 @@
       if (translationId) {
         search.set("translation", translationId);
       }
-      return "/liste/?" + search.toString() + DIRECT_GOSPEL_SCROLL_HASH;
+      return "/?" + search.toString() + DIRECT_GOSPEL_SCROLL_HASH;
     }
   }
 
@@ -811,20 +811,28 @@
     };
   }
 
-  function createAlandTopicFromList(id, label, alandNos) {
+  function createAlandTopicFromList(id, label, alandNos, extra) {
     const alandSet = new Set(alandNos);
-    return {
-      id: id,
-      label: label,
-      count: alandNos.length,
-      matcher: function (row) {
-        return alandSet.has(row.aland_no);
+    return Object.assign(
+      {
+        id: id,
+        label: label,
+        count: alandNos.length,
+        matcher: function (row) {
+          return alandSet.has(row.aland_no);
+        },
       },
-    };
+      extra || {},
+    );
   }
 
   function stripExplorerTopicNumber(label) {
     return String(label || "").replace(/^\d+\.\s*/, "").trim();
+  }
+
+  function getExplorerTopicNumber(label) {
+    const match = String(label || "").match(/^(\d+)\./);
+    return match ? match[1] : "";
   }
 
   function detailSectionLabelForRow(row) {
@@ -844,7 +852,12 @@
       id: group.id,
       label: getExplorerGroupLabel(group.id, group.label),
       items: (group.items || []).map(function (item) {
-        return createAlandTopicFromList(item.id, getExplorerTopicLabel(item.id, item.label), item.alandNos || []);
+        return createAlandTopicFromList(
+          item.id,
+          getExplorerTopicLabel(item.id, item.label),
+          item.alandNos || [],
+          { map: item.map || null },
+        );
       }),
     };
   });
@@ -967,13 +980,13 @@
   function buildPericopeUrl(alandNo) {
     try {
       const url = new URL(window.location.href);
-      url.pathname = "/liste/";
+      url.pathname = "/";
       url.hash = "";
       url.search = "";
       url.searchParams.set("p", String(alandNo));
       return url.toString();
     } catch (e) {
-      return "/liste/?p=" + encodeURIComponent(String(alandNo));
+      return "/?p=" + encodeURIComponent(String(alandNo));
     }
   }
 
@@ -1634,6 +1647,9 @@
     }
     if (titleEl) titleEl.textContent = getRowTitle(row);
     if (secEl) secEl.textContent = detailSectionLabelForRow(row);
+    if (window.SYNOPSE_DISCOVER) {
+      window.SYNOPSE_DISCOVER.syncHint(document.getElementById("compare-modal-hint"), row.aland_no);
+    }
     syncCompareModalShareButton(row);
     syncCompareModalFavoriteButton(row);
 
@@ -1704,11 +1720,122 @@
 
   const explorerEl = document.getElementById("event-explorer");
   const explorerChapterEl = document.getElementById("event-explorer-chapters");
+  const explorerMapRoutesEl = document.getElementById("event-explorer-routes");
+  const explorerMapPlacesEl = document.getElementById("event-explorer-places");
+  const explorerMapMarkersEl = document.getElementById("event-explorer-markers");
   const chapterPickerEl = document.getElementById("chapter-picker");
   const chapterPickerBackdrop = document.getElementById("chapter-picker-backdrop");
   const chapterPickerCloseBtn = document.getElementById("chapter-picker-close");
   const chapterPickerTitleEl = document.getElementById("chapter-picker-title");
   const chapterPickerItemsEl = document.getElementById("chapter-picker-items");
+  const EXPLORER_MAP_FRAME = Object.freeze({
+    left: 43,
+    top: 12,
+    width: 36,
+    height: 36,
+  });
+  const EXPLORER_MAP_PLACES = Object.freeze([
+    { id: "caesarea-philippi", label: "Caesarea Philippi", x: 69.8, y: 14.35 },
+    { id: "kana", label: "Kana", x: 56.2, y: 27.0 },
+    { id: "sea-of-galilee", label: "See Genezareth", x: 69.4, y: 27.1, tone: "water" },
+    { id: "jordan", label: "Jordan", x: 60.9, y: 34.8, tone: "water" },
+    { id: "jericho", label: "Jericho", x: 64.0, y: 42.9 },
+    { id: "jerusalem", label: "Jerusalem", x: 53.2, y: 44.15 },
+    { id: "bethlehem", label: "Bethlehem", x: 53.25, y: 46.2 },
+  ]);
+
+  function projectExplorerMapX(value) {
+    return ((Number(value) - EXPLORER_MAP_FRAME.left) / EXPLORER_MAP_FRAME.width) * 100;
+  }
+
+  function projectExplorerMapY(value) {
+    return ((Number(value) - EXPLORER_MAP_FRAME.top) / EXPLORER_MAP_FRAME.height) * 100;
+  }
+
+  function renderExplorerRoute(topic) {
+    if (!topic || !topic.map || !Array.isArray(topic.map.path) || topic.map.path.length < 2) return "";
+    const pathData = topic.map.path
+      .map(function (point, index) {
+        const x = Array.isArray(point) ? projectExplorerMapX(point[0]) : 0;
+        const y = Array.isArray(point) ? projectExplorerMapY(point[1]) : 0;
+        return (index ? "L " : "M ") + x + " " + y;
+      })
+      .join(" ");
+    return `<path class="event-explorer__route event-explorer__route--${escapeAttr(topic.groupId)}" d="${escapeAttr(pathData)}"></path>`;
+  }
+
+  function renderExplorerPlace(place) {
+    if (!place) return "";
+    const className = place.tone ? " event-explorer__place--" + escapeAttr(String(place.tone)) : "";
+    return `<span class="event-explorer__place${className}" data-place-id="${escapeAttr(
+      String(place.id || ""),
+    )}" style="left:${escapeAttr(
+      String(projectExplorerMapX(place.x)),
+    )}%;top:${escapeAttr(String(projectExplorerMapY(place.y)))}%;">${escapeHtml(place.label || "")}</span>`;
+  }
+
+  function renderExplorerMarker(topic) {
+    if (!topic || !topic.map) return "";
+    const map = topic.map;
+    if (typeof map.x !== "number" || typeof map.y !== "number") return "";
+    const displayX = projectExplorerMapX(typeof map.displayX === "number" ? map.displayX : map.x);
+    const displayY = projectExplorerMapY(typeof map.displayY === "number" ? map.displayY : map.y);
+    const topicLabel = stripExplorerTopicNumber(topic.label);
+    const topicNumber = getExplorerTopicNumber(topic.label);
+    const location = map.location ? String(map.location) : "";
+    const kind = map.kind ? String(map.kind) : "point";
+    const direction = map.labelDirection ? String(map.labelDirection) : "e";
+    const activeClass = topic.id === explorerActiveTopicId ? " is-active" : "";
+    const locationHtml = location
+      ? `<span class="event-explorer__marker-place">${escapeHtml(location)}</span>`
+      : "";
+    const ariaLabel = location ? topicLabel + " · " + location : topicLabel;
+    return `<button type="button" class="event-explorer__marker event-explorer__marker--${escapeAttr(
+      topic.groupId,
+    )} event-explorer__marker--dir-${escapeAttr(direction)} event-explorer__marker--kind-${escapeAttr(kind)}${activeClass}" data-explorer-topic="${escapeAttr(
+      topic.id,
+    )}" aria-pressed="${topic.id === explorerActiveTopicId ? "true" : "false"}" aria-label="${escapeAttr(
+      ariaLabel,
+    )}" title="${escapeAttr(ariaLabel)}" style="left:${escapeAttr(String(displayX))}%;top:${escapeAttr(String(displayY))}%;">
+      <span class="event-explorer__marker-pin">${escapeHtml(topicNumber || "•")}</span>
+      <span class="event-explorer__marker-card">
+        <span class="event-explorer__marker-title">${escapeHtml(topicLabel)}</span>
+        <span class="event-explorer__marker-meta">
+          ${locationHtml}
+          <span class="event-explorer__marker-count">${topic.count}</span>
+        </span>
+      </span>
+    </button>`;
+  }
+
+  function scrollToExplorerSelection() {
+    const heading = document.getElementById("section-list-heading");
+    const firstRow = listEl ? listEl.querySelector(".row-wrap") : null;
+    const scrollTarget = heading && !heading.hidden ? heading : firstRow;
+    if (!scrollTarget) return;
+    window.requestAnimationFrame(function () {
+      scrollTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  function activateExplorerTopic(topicId, options) {
+    const nextTopicId = topicId || "";
+    if (!nextTopicId) return;
+    clearContextQueryParamsFromUrl();
+    clearPericopeDeepLinkWithoutFiltering();
+    clearVerseQueryWithoutFiltering();
+    clearStandardFiltersWithoutFiltering();
+    explorerActiveTopicId = nextTopicId;
+    const topic = explorerTopicById.get(explorerActiveTopicId);
+    explorerActiveGroupId = topic ? topic.groupId : "";
+    chapterPickerGroupId = explorerActiveGroupId;
+    renderExplorerMenu();
+    closeChapterPicker({ restoreFocus: false });
+    filter();
+    if (!options || options.scroll !== false) {
+      scrollToExplorerSelection();
+    }
+  }
 
   function renderExplorerMenu() {
     if (explorerChapterEl) {
@@ -1717,7 +1844,7 @@
           const groupCount = group.items.reduce(function (sum, item) {
             return sum + item.count;
           }, 0);
-          return `<button type="button" class="event-explorer__chapter${
+          return `<button type="button" class="event-explorer__chapter event-explorer__chapter--${escapeAttr(group.id)}${
             group.id === explorerActiveGroupId ? " is-active" : ""
           }" data-explorer-group="${escapeAttr(group.id)}" aria-pressed="${
             group.id === explorerActiveGroupId ? "true" : "false"
@@ -1725,6 +1852,25 @@
             <span class="event-explorer__chapter-label">${escapeHtml(group.label)}</span>
             <span class="event-explorer__chapter-count">${groupCount}</span>
           </button>`;
+        })
+        .join("");
+    }
+    if (explorerMapRoutesEl) {
+      explorerMapRoutesEl.innerHTML = explorerTopics
+        .map(function (topic) {
+          return renderExplorerRoute(topic);
+        })
+        .join("");
+    }
+    if (explorerMapPlacesEl) {
+      explorerMapPlacesEl.innerHTML = EXPLORER_MAP_PLACES.map(function (place) {
+        return renderExplorerPlace(place);
+      }).join("");
+    }
+    if (explorerMapMarkersEl) {
+      explorerMapMarkersEl.innerHTML = explorerTopics
+        .map(function (topic) {
+          return renderExplorerMarker(topic);
         })
         .join("");
     }
@@ -2246,6 +2392,7 @@
       if (!isCompareRowActive(r, which)) return;
       grid.innerHTML = columnHtml.join("");
       grid.dataset.filled = "1";
+      if (which === "modal" && window.SYNOPSE_DISCOVER) window.SYNOPSE_DISCOVER.markFocus(grid, r.aland_no);
       if (greekCompareTools) greekCompareTools.syncPanel(which);
       triggerCompareGridReveal(grid, options.skipReveal);
     } catch (err) {
@@ -2444,6 +2591,18 @@
         listEl.innerHTML = renderFilterLanding();
       } else if (searchAssistState && searchAssistState.mode === "chapters" && !verseQuery) {
         listEl.innerHTML = '<div class="empty">' + t("js.chooseChapterToSeeEvents") + "</div>";
+      } else if (window.SYNOPSE_DISCOVER) {
+        if (countEl) countEl.textContent = "";
+        const bookmarksHtml = favoriteRows.length
+          ? '<div class="list">' +
+            favoriteRows
+              .map(function (row) {
+                return renderRow(row, { verseQuery: verseQuery, verseCache: verseSnippetCache });
+              })
+              .join("") +
+            "</div>"
+          : "";
+        listEl.innerHTML = window.SYNOPSE_DISCOVER.renderStartHtml(bookmarksHtml);
       } else if (favoriteRows.length) {
         listEl.innerHTML = favoriteRows.map(function (row) {
           return renderRow(row, { verseQuery: verseQuery, verseCache: verseSnippetCache });
@@ -2540,6 +2699,17 @@
 
   if (listEl) {
     listEl.addEventListener("click", (e) => {
+      const discoverCard = e.target.closest("[data-discover-aland]");
+      if (discoverCard) {
+        const isModifiedClick = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
+        if (isModifiedClick) return;
+        const alandNo = parseInt(discoverCard.getAttribute("data-discover-aland") || "", 10);
+        const row = Number.isNaN(alandNo) ? null : rowByAlandNo.get(alandNo);
+        if (!row) return;
+        e.preventDefault();
+        openCompareModalForRow(row, discoverCard);
+        return;
+      }
       const synopsisLink = e.target.closest(".gospel-search-event__link[data-aland-no]");
       if (synopsisLink) {
         const isModifiedClick = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
@@ -2595,8 +2765,13 @@
     });
     qInput.addEventListener("keydown", function (e) {
       if (e.key !== "Enter") return;
+      // Freie Schreibweisen wie "lk8,10" oder "Luke 8:10" in die Suchform bringen
+      if (window.SYNOPSE_REFS && window.SYNOPSE_REFS.parse(qInput.value)) {
+        qInput.value = window.SYNOPSE_REFS.normalizeQuery(qInput.value);
+      }
       directGospelTargetScrollRequested = true;
       filter();
+      if (window.matchMedia("(pointer: coarse)").matches) qInput.blur();
     });
     qInput.addEventListener("focus", function () {
       clearContextQueryParamsFromUrl();
@@ -2655,25 +2830,15 @@
     chapterPickerItemsEl.addEventListener("click", function (e) {
       const btn = e.target.closest("[data-explorer-topic]");
       if (!btn) return;
-      clearContextQueryParamsFromUrl();
-      clearPericopeDeepLinkWithoutFiltering();
-      clearVerseQueryWithoutFiltering();
-      clearStandardFiltersWithoutFiltering();
-      explorerActiveTopicId = btn.dataset.explorerTopic || "";
-      const topic = explorerTopicById.get(explorerActiveTopicId);
-      explorerActiveGroupId = topic ? topic.groupId : "";
-      chapterPickerGroupId = explorerActiveGroupId;
-      renderExplorerMenu();
-      closeChapterPicker({ restoreFocus: false });
-      filter();
-      const heading = document.getElementById("section-list-heading");
-      const firstRow = listEl ? listEl.querySelector(".row-wrap") : null;
-      const scrollTarget = heading && !heading.hidden ? heading : firstRow;
-      if (scrollTarget) {
-        window.requestAnimationFrame(function () {
-          scrollTarget.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      }
+      activateExplorerTopic(btn.dataset.explorerTopic || "");
+    });
+  }
+
+  if (explorerMapMarkersEl) {
+    explorerMapMarkersEl.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-explorer-topic]");
+      if (!btn) return;
+      activateExplorerTopic(btn.dataset.explorerTopic || "");
     });
   }
 
@@ -2700,7 +2865,10 @@
       const params = new URLSearchParams(window.location.search);
       const rawQuery = params.get("q");
       if (qInput && rawQuery != null) {
-        qInput.value = rawQuery;
+        qInput.value =
+          window.SYNOPSE_REFS && typeof window.SYNOPSE_REFS.normalizeQuery === "function"
+            ? window.SYNOPSE_REFS.normalizeQuery(rawQuery)
+            : rawQuery;
       }
       let handledPericope = false;
       const rawPericope = params.get("p");
@@ -2733,7 +2901,8 @@
         if (row) openCompareModalForRow(row, null);
         pendingPericopeOpenAlandNo = 0;
       });
-    } else if (qInput) {
+    } else if (qInput && !window.matchMedia("(max-width: 720px), (pointer: coarse)").matches) {
+      // Auf Handys nicht fokussieren: die Tastatur würde die Einstiege verdecken.
       window.requestAnimationFrame(function () {
         qInput.focus({ preventScroll: true });
       });

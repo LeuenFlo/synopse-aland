@@ -1466,10 +1466,15 @@
   const compareModalCloseBtn = document.getElementById("compare-modal-close");
   const translationPickerOverlay = document.getElementById("translation-picker-overlay");
   const VERSE_MARKERS_STORAGE_KEY = "synopse-verse-markers-enabled";
+  const VERSE_MARKER_MODE_STORAGE_KEY = "synopse-verse-marker-mode";
+  const COMPARE_PAIR_STORAGE_KEY = "synopse-compare-pair";
   const VERSE_MARKER_ANIMATION_DURATION_MS = 420;
   const VERSE_MARKER_ANIMATION_STEP_MS = 0;
   const VERSE_MARKER_ANIMATION_MAX_DELAY_MS = 0;
   let verseMarkersEnabled = true;
+  /* "simple": nur Verse ohne Parallele markieren (Standard); "all": Parallelen farbig */
+  let verseMarkerMode = "simple";
+  let comparePairPref = null;
   let compareModalRowId = null;
   let compareMainRowId = null;
   let lastFocusBeforeModal = null;
@@ -1478,6 +1483,9 @@
   try {
     const storedVerseMarkersEnabled = localStorage.getItem(VERSE_MARKERS_STORAGE_KEY);
     if (storedVerseMarkersEnabled === "0") verseMarkersEnabled = false;
+    if (localStorage.getItem(VERSE_MARKER_MODE_STORAGE_KEY) === "all") verseMarkerMode = "all";
+    const storedPair = (localStorage.getItem(COMPARE_PAIR_STORAGE_KEY) || "").split(",").filter(Boolean);
+    if (storedPair.length === 2) comparePairPref = storedPair;
   } catch (e) {
     /* ignore */
   }
@@ -1498,19 +1506,13 @@
       button.classList.toggle("is-disabled", suppressed);
       button.disabled = suppressed;
       button.setAttribute("aria-pressed", verseMarkersEnabled && !suppressed ? "true" : "false");
-      button.setAttribute(
-        "aria-label",
-        suppressed
-          ? "Experimentelle Marker in der Interlinearansicht deaktiviert"
-          : verseMarkersEnabled
-            ? "Experimentelle Marker ausblenden"
-            : "Experimentelle Marker einblenden",
-      );
-      button.title = suppressed
-        ? "Experimentelle Marker in der Interlinearansicht deaktiviert"
+      const label = suppressed
+        ? t("js.markerDisabledGreek")
         : verseMarkersEnabled
-          ? "Experimentelle Marker ausblenden"
-          : "Experimentelle Marker einblenden";
+          ? t("js.markerHide")
+          : t("js.markerShow");
+      button.setAttribute("aria-label", label);
+      button.title = label;
     });
   }
 
@@ -1544,6 +1546,9 @@
 
   function removeMarkersInGrid(grid) {
     if (!grid) return;
+    grid.querySelectorAll(".compare-marker-legend").forEach(function (legend) {
+      legend.remove();
+    });
     grid.querySelectorAll(".compare-marker").forEach(function (marker) {
       const line = marker.closest(".verse-line");
       const parent = marker.parentNode;
@@ -2276,8 +2281,9 @@
     return verseMarkerMapCache[cacheKey];
   }
 
-  function applyVerseMarkers(book, html, markerMap) {
+  function applyVerseMarkers(book, html, markerMap, mode) {
     if (!markerMap || !html) return html;
+    const simple = mode === "simple";
     const wrap = document.createElement("div");
     wrap.innerHTML = html;
     let markedIndex = 0;
@@ -2288,11 +2294,16 @@
       const parts = addr.split(",");
       if (parts.length !== 2) return;
       const verseKey = book + ":" + parts[0] + ":" + parts[1];
-      const markerClass = markerMap[verseKey];
+      const markerClass = simple
+        ? markerMap[verseKey]
+          ? ""
+          : "compare-marker--unique"
+        : markerMap[verseKey];
       if (!markerClass) return;
 
       const marker = document.createElement("span");
-      marker.className = "compare-marker compare-marker--enter compare-marker--example " + markerClass;
+      marker.className =
+        "compare-marker compare-marker--enter " + (simple ? "" : "compare-marker--example ") + markerClass;
       marker.style.setProperty(
         "--marker-delay",
         String(Math.min(markedIndex * VERSE_MARKER_ANIMATION_STEP_MS, VERSE_MARKER_ANIMATION_MAX_DELAY_MS)) + "ms",
@@ -2309,6 +2320,115 @@
     });
     return wrap.innerHTML;
   }
+
+  /* Gewählte Evangelien (falls vorhanden), sonst die zwei mit dem meisten Text */
+  function comparePairFor(active, verseCounts) {
+    const ids = active.map(function (c) {
+      return c.id;
+    });
+    const pair = (comparePairPref || []).filter(function (id) {
+      return ids.indexOf(id) !== -1;
+    });
+    ids
+      .map(function (id, i) {
+        return { id: id, count: verseCounts[i] || 0, i: i };
+      })
+      .sort(function (a, b) {
+        return b.count - a.count || a.i - b.i;
+      })
+      .forEach(function (entry) {
+        if (pair.length < 2 && pair.indexOf(entry.id) === -1) pair.push(entry.id);
+      });
+    return pair.slice(0, 2).sort(function (a, b) {
+      return ids.indexOf(a) - ids.indexOf(b);
+    });
+  }
+
+  function renderComparePairPicker(active, pairIds) {
+    if (!pairIds) return "";
+    const buttons = active
+      .map(function (c) {
+        const on = pairIds.indexOf(c.id) !== -1;
+        return `<button type="button" class="compare-pair-picker__btn compare-pair-picker__btn--${c.cls}${
+          on ? " is-active" : ""
+        }" data-pair-gospel="${c.id}" aria-pressed="${on ? "true" : "false"}">${escapeHtml(c.label)}</button>`;
+      })
+      .join("");
+    return `<div class="compare-pair-picker" role="group" aria-label="${escapeAttr(t("js.pairPickerLabel"))}"><span class="compare-pair-picker__label">${escapeHtml(
+      t("js.pairPickerLabel"),
+    )}</span>${buttons}</div>`;
+  }
+
+  function renderMarkerLegend(markerMap, mode, columnCount) {
+    if (!markerMap || columnCount < 2) return "";
+    if (mode === "simple") {
+      return `<div class="compare-marker-legend"><span class="compare-marker-legend__item"><span class="compare-marker-legend__swatch compare-marker-legend__swatch--unique" aria-hidden="true"></span>${escapeHtml(
+        t("js.markerLegendUnique"),
+      )} <span class="compare-marker-legend__note">(${escapeHtml(t("js.markerLegendAuto"))})</span></span><button type="button" class="compare-marker-legend__switch" data-marker-mode="all">${escapeHtml(
+        t("js.markerShowAll"),
+      )}</button></div>`;
+    }
+    return `<div class="compare-marker-legend"><span class="compare-marker-legend__item"><span class="compare-marker-legend__swatch compare-marker-legend__swatch--multi" aria-hidden="true"></span>${escapeHtml(
+      t("js.markerLegendAll"),
+    )}</span><button type="button" class="compare-marker-legend__switch" data-marker-mode="simple">${escapeHtml(
+      t("js.markerShowSimple"),
+    )}</button></div>`;
+  }
+
+  function setVerseMarkerMode(mode) {
+    verseMarkerMode = mode === "all" ? "all" : "simple";
+    try {
+      localStorage.setItem(VERSE_MARKER_MODE_STORAGE_KEY, verseMarkerMode);
+    } catch (e) {
+      /* ignore */
+    }
+    invalidateOpenPanels({ skipReveal: true });
+  }
+
+  function setComparePair(grid, gospelId) {
+    const cols = Array.from(grid.querySelectorAll(".text-col[data-gospel]"));
+    let pair = cols
+      .filter(function (col) {
+        return col.classList.contains("is-paired");
+      })
+      .map(function (col) {
+        return col.getAttribute("data-gospel");
+      });
+    if (pair.indexOf(gospelId) !== -1) return;
+    /* der zuletzt gewählte bleibt, der ältere wird ersetzt */
+    const keep = (comparePairPref || []).filter(function (id) {
+      return pair.indexOf(id) !== -1;
+    });
+    const stay = keep.length ? keep[keep.length - 1] : pair[pair.length - 1];
+    pair = [stay, gospelId];
+    comparePairPref = pair.slice();
+    try {
+      localStorage.setItem(COMPARE_PAIR_STORAGE_KEY, pair.join(","));
+    } catch (e) {
+      /* ignore */
+    }
+    cols.forEach(function (col) {
+      col.classList.toggle("is-paired", pair.indexOf(col.getAttribute("data-gospel")) !== -1);
+    });
+    grid.querySelectorAll("[data-pair-gospel]").forEach(function (btn) {
+      const on = pair.indexOf(btn.getAttribute("data-pair-gospel")) !== -1;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    const modeBtn = e.target.closest("[data-marker-mode]");
+    if (modeBtn) {
+      setVerseMarkerMode(modeBtn.getAttribute("data-marker-mode"));
+      return;
+    }
+    const pairBtn = e.target.closest("[data-pair-gospel]");
+    if (pairBtn) {
+      const grid = pairBtn.closest(".text-grid");
+      if (grid) setComparePair(grid, pairBtn.getAttribute("data-pair-gospel"));
+    }
+  });
 
   async function fillCompareGrid(grid, r, which, options) {
     options = options || {};
@@ -2370,6 +2490,8 @@
         greekCompareTools.suppressesVerseMarkers(which)
       );
       const markerMap = verseMarkersEnabled && !suppressVerseMarkers ? await getVerseMarkerMap(r, tid, which) : null;
+      const markerMode = n > 1 ? verseMarkerMode : "all";
+
       const colMeta = compareColumnMetaHtmlForTranslation(tid);
       const columnHtml = await Promise.all(
         active.map(async function (c) {
@@ -2384,13 +2506,32 @@
                   cache: { idx: idx, maxV: maxV, aliases: aliases },
                 })
               : SC.renderColumnHtml(c.book, c.label, ref, idx, maxV, aliases);
-          const body = applyVerseMarkers(c.book, renderedBody, markerMap);
+          const body = applyVerseMarkers(c.book, renderedBody, markerMap, markerMode);
           const contextLink = renderCompareContextLink(c.id, ref, tid);
-          return `<div class="text-col ${c.cls}"><h4>${c.label}<span class="ref-tag">${escapeHtml(ref)}</span></h4>${colMeta}<div class="text-col-body">${body}</div>${contextLink}</div>`;
+          return `<div class="text-col ${c.cls}" data-gospel="${c.id}"><h4>${c.label}<span class="ref-tag">${escapeHtml(ref)}</span></h4>${colMeta}<div class="text-col-body">${body}</div>${contextLink}</div>`;
         }),
       );
       if (!isCompareRowActive(r, which)) return;
-      grid.innerHTML = columnHtml.join("");
+      const pairIds =
+        n > 2
+          ? comparePairFor(
+              active,
+              columnHtml.map(function (html) {
+                return (html.match(/class="verse-line/g) || []).length;
+              }),
+            )
+          : null;
+      grid.classList.toggle("has-pair-picker", !!pairIds);
+      grid.classList.toggle("compare-grid--two", n === 2);
+      grid.innerHTML =
+        renderComparePairPicker(active, pairIds) +
+        renderMarkerLegend(markerMap, markerMode, n) +
+        columnHtml.join("");
+      if (pairIds) {
+        grid.querySelectorAll(".text-col[data-gospel]").forEach(function (col) {
+          col.classList.toggle("is-paired", pairIds.indexOf(col.getAttribute("data-gospel")) !== -1);
+        });
+      }
       grid.dataset.filled = "1";
       if (which === "modal" && window.SYNOPSE_DISCOVER) window.SYNOPSE_DISCOVER.markFocus(grid, r.aland_no);
       if (greekCompareTools) greekCompareTools.syncPanel(which);
@@ -2527,6 +2668,170 @@
       </section>`;
   }
 
+  /* ---- Fehlertolerante Textsuche ---- */
+  const SEARCH_STOPWORDS = new Set(
+    "der die das den dem des ein eine einer eines einem einen und oder von vom zum zur zu im in am an auf aus mit bei uber nach fur the a an of and in on to at by with for".split(
+      " ",
+    ),
+  );
+
+  /* Gebräuchliche Namen, die in den Ereignistiteln anders heissen */
+  const SEARCH_SYNONYMS = {
+    speisung: ["gespeist"],
+    brotvermehrung: ["gespeist"],
+    "5000": ["funftausend"],
+    "4000": ["viertausend"],
+    sturmstillung: ["sturm"],
+    stillung: ["beschwichtigt"],
+    seewandel: ["wasser"],
+    weihnachten: ["geburt"],
+    weihnachtsgeschichte: ["geburt"],
+    ostern: ["grab", "erscheint"],
+    auferstehung: ["grab", "erscheint", "auferweckung"],
+    karfreitag: ["kreuzigung"],
+    kreuz: ["kreuzigung"],
+    gethsemane: ["getsemane"],
+    gefangennahme: ["verhaftung", "gefangennahme"],
+    palmsonntag: ["einzug"],
+    abendmahl: ["abendmahl", "passamahl"],
+    vaterunser: ["vaterunser", "gebet"],
+    heilung: ["heilung", "heilt", "geheilt", "reinigung"],
+    aussatz: ["aussatzig"],
+    lepra: ["aussatzig"],
+    gelahmter: ["gelahmt"],
+    blinder: ["blind"],
+    verlorener: ["verlorenen"],
+    samaritaner: ["samariter"],
+  };
+
+  function foldSearchWord(word) {
+    if (/^\d+$/.test(word)) return word;
+    return word.replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u").replace(/(.)\1+/g, "$1");
+  }
+
+  function stemSearchWord(word) {
+    return word.length > 5 ? word.replace(/(ern|en|er|es|em|e|n|s)$/, "") : word;
+  }
+
+  function editDistanceWithin(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return false;
+    let prev = new Array(b.length + 1);
+    for (let j = 0; j <= b.length; j++) prev[j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      let rowMin = i;
+      for (let j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (cur[j] < rowMin) rowMin = cur[j];
+      }
+      if (rowMin > max) return false;
+      prev = cur;
+    }
+    return prev[b.length] <= max;
+  }
+
+  function buildSearchTerms(query) {
+    const words = query.split(/[^a-z0-9]+/).filter(Boolean);
+    const kept = words.filter(function (w) {
+      return !SEARCH_STOPWORDS.has(w);
+    });
+    function makeTerm(w) {
+      const folded = foldSearchWord(w);
+      return { raw: w, folded: folded, stem: stemSearchWord(folded) };
+    }
+    return (kept.length ? kept : words).map(function (w) {
+      const term = makeTerm(w);
+      term.alts = (SEARCH_SYNONYMS[term.folded] || SEARCH_SYNONYMS[w] || []).map(makeTerm);
+      return term;
+    });
+  }
+
+  const searchHayWordsCache = new Map();
+  function searchHayWords(hay) {
+    let words = searchHayWordsCache.get(hay);
+    if (!words) {
+      words = hay
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean)
+        .map(function (w) {
+          const folded = foldSearchWord(w);
+          return { folded: folded, stem: stemSearchWord(folded) };
+        });
+      searchHayWordsCache.set(hay, words);
+    }
+    return words;
+  }
+
+  /* 2 = exakt/Präfix, 1 = ähnlich (Tippfehler, Wortform), 0 = kein Treffer */
+  function matchSearchTerm(term, hay, words) {
+    let best = matchSingleSearchTerm(term, hay, words);
+    if (best < 2 && term.alts) {
+      term.alts.forEach(function (alt) {
+        best = Math.max(best, matchSingleSearchTerm(alt, hay, words));
+      });
+    }
+    if (!best) best = matchCompoundSearchTerm(term, words);
+    return best;
+  }
+
+  /* Zusammengesetzte Wörter: «Sturmstillung» findet «Sturm …», «Feldrede» findet «Feld … Rede» */
+  function matchCompoundSearchTerm(term, words) {
+    const f = term.folded;
+    if (f.length < 8) return 0;
+    for (let cut = 4; cut <= f.length - 4; cut++) {
+      const head = f.slice(0, cut);
+      if (
+        words.some(function (w) {
+          return w.folded === head || w.stem === head || (head.length >= 5 && w.folded.startsWith(head));
+        })
+      ) {
+        return 1;
+      }
+    }
+    return 0;
+  }
+
+  function matchSingleSearchTerm(term, hay, words) {
+    if (hay.includes(term.raw)) return 2;
+    let best = 0;
+    for (let i = 0; i < words.length && best < 2; i++) {
+      const w = words[i];
+      if (w.folded.startsWith(term.folded) || w.stem === term.stem) {
+        best = 2;
+      } else if (term.folded.length >= 4) {
+        const max = term.folded.length >= 8 ? 2 : 1;
+        if (
+          editDistanceWithin(term.stem, w.stem, max) ||
+          (term.folded.length >= 6 &&
+            w.folded.length > term.folded.length &&
+            editDistanceWithin(term.folded, w.folded.slice(0, term.folded.length), max)) ||
+          (term.stem.length >= 6 && w.folded.includes(term.stem))
+        ) {
+          best = 1;
+        }
+      }
+    }
+    return best;
+  }
+
+  /* Alle Wörter gefunden: 100 + Güte; sonst Anzahl gefundener Wörter (<100) */
+  function scoreSearchRow(hay, terms) {
+    if (!terms || !terms.length) return 0;
+    const words = searchHayWords(hay);
+    let found = 0;
+    let quality = 0;
+    terms.forEach(function (term) {
+      const m = matchSearchTerm(term, hay, words);
+      if (m) {
+        found += 1;
+        quality += m;
+      }
+    });
+    if (!found) return 0;
+    if (found === terms.length) return 100 + quality;
+    return found * 10 + quality;
+  }
+
   function filter() {
     if (!listEl) return;
     const requestSeq = ++filterRequestSeq;
@@ -2622,7 +2927,10 @@
       return;
     }
 
-    const out = data.filter((r) => {
+    const searchTerms = textQuery ? buildSearchTerms(textQuery) : null;
+    const scores = new Map();
+    let usedFuzzy = false;
+    const candidates = data.filter((r) => {
       if (!matchesPreset(r, activePreset)) return false;
       if (sec && r.section !== sec) return false;
       if (explorerTopic && !explorerTopic.matcher(r)) return false;
@@ -2644,8 +2952,49 @@
           String(r.aland_no),
         ].join(" "),
       );
-      return hay.includes(textQuery);
+      if (hay.includes(textQuery)) {
+        scores.set(r, 1000);
+        return true;
+      }
+      const score = scoreSearchRow(hay, searchTerms);
+      if (score > 0) scores.set(r, score);
+      return score > 0;
     });
+    let out = candidates;
+    if (searchTerms) {
+      /* Stufen: exakte Treffer > alle Wörter ähnlich > beste Teiltreffer */
+      const exactScore = 100 + 2 * searchTerms.length;
+      const exact = candidates.filter(function (r) {
+        return scores.get(r) >= exactScore;
+      });
+      const allTerms = candidates.filter(function (r) {
+        return scores.get(r) >= 100;
+      });
+      if (exact.length) {
+        out = exact;
+      } else if (allTerms.length) {
+        out = allTerms;
+        usedFuzzy = true;
+      } else {
+        const best = candidates.reduce(function (m, r) {
+          return Math.max(m, scores.get(r) || 0);
+        }, 0);
+        out = candidates.filter(function (r) {
+          return best > 0 && scores.get(r) >= best;
+        });
+        usedFuzzy = out.length > 0;
+      }
+      out = out
+        .map(function (r, i) {
+          return { r: r, i: i };
+        })
+        .sort(function (a, b) {
+          return (scores.get(b.r) || 0) - (scores.get(a.r) || 0) || a.i - b.i;
+        })
+        .map(function (x) {
+          return x.r;
+        });
+    }
     
     const visibleOut = textQuery || verseQuery ? dedupeSearchRowsByReferences(out) : out;
 
@@ -2656,6 +3005,7 @@
       } else {
         countEl.textContent =
           t("js.countLines", { count: visibleOut.length, total: n }) +
+          (usedFuzzy ? t("js.fuzzySuffix") : "") +
           (verseQuery
             ? t("js.chapterActiveSuffix")
             : activePreset !== "all" || explorerTopic

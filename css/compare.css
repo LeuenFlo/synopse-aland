@@ -1990,3 +1990,146 @@ html[data-theme="dark"] .greek-word-sheet__value--strong {
     font-size: 1.22rem;
   }
 }
+
+/* ---- Marker-Legende (einfach: «Nur in diesem Evangelium»; erweitert: Farben = Parallelen) ---- */
+.compare-marker--unique {
+  --marker-ink: #f2dc7a;
+}
+
+.compare-marker-legend {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.compare-marker-legend__item {
+  display: inline;
+}
+
+.compare-marker-legend__note {
+  opacity: 0.8;
+}
+
+.compare-marker-legend__swatch {
+  display: inline-block;
+  vertical-align: -0.08em;
+  margin-right: 0.4rem;
+  width: 1.6rem;
+  height: 0.8rem;
+  border-radius: 0.18em 0.5em 0.28em 0.3em;
+  transform: rotate(-1deg);
+}
+
+.compare-marker-legend__swatch--unique {
+  background: #f2dc7a;
+}
+
+.compare-marker-legend__swatch--multi {
+  background: linear-gradient(90deg, #efc5a6 0 33%, #d1e1d4 33% 66%, #d5dbe6 66%);
+}
+
+.compare-marker-legend__switch {
+  padding: 0.15rem 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.compare-marker-legend__switch:hover {
+  text-decoration-thickness: 2px;
+}
+
+html[data-theme="dark"] .compare-marker-legend__swatch {
+  opacity: 0.75;
+}
+
+/* ---- Handy: zwei Evangelien nebeneinander ---- */
+.compare-pair-picker {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .text-grid.compare-grid--two,
+  .text-grid.has-pair-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 0.7rem !important;
+  }
+
+  .text-grid.has-pair-picker > .text-col:not(.is-paired) {
+    display: none;
+  }
+
+  .compare-pair-picker {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 0 0.25rem;
+  }
+
+  .compare-pair-picker__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .compare-pair-picker__btn {
+    flex: 1 1 auto;
+    min-height: 2.1rem;
+    padding: 0.2rem 0.62rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .compare-pair-picker__btn.is-active {
+    color: var(--paper);
+    border-color: currentColor;
+  }
+
+  .compare-pair-picker__btn--mt.is-active { color: var(--mt); background: color-mix(in srgb, var(--mt) 12%, var(--bg)); }
+  .compare-pair-picker__btn--mk.is-active { color: var(--mk); background: color-mix(in srgb, var(--mk) 12%, var(--bg)); }
+  .compare-pair-picker__btn--lk.is-active { color: var(--lk); background: color-mix(in srgb, var(--lk) 12%, var(--bg)); }
+  .compare-pair-picker__btn--jn.is-active { color: var(--jn); background: color-mix(in srgb, var(--jn) 12%, var(--bg)); }
+
+  .text-grid.compare-grid--two .text-col-body,
+  .text-grid.has-pair-picker .text-col-body {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .text-grid.compare-grid--two .compare-marker,
+  .text-grid.has-pair-picker .compare-marker {
+    padding-inline: 0.2em;
+  }
+
+  .compare-marker-legend {
+    font-size: 0.74rem;
+  }
+}

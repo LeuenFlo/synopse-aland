@@ -1668,6 +1668,10 @@
     compareModal.removeAttribute("hidden");
     lockPageScroll();
     compareModal.classList.add("is-open");
+    /* Auf dem Handy scrollt das ganze Fenster: bei jedem Ereignis oben beginnen */
+    compareModal.scrollTop = 0;
+    const compareShell = compareModal.querySelector(".compare-modal-shell");
+    if (compareShell) compareShell.scrollTop = 0;
 
     fillCompareGrid(grid, row, "modal");
     if (compareModalCloseBtn) {

@@ -59,7 +59,8 @@
     },
   ];
   // Startseite: zuerst sechs Karten, «Weitere Beispiele zeigen» hängt jeweils sechs an
-  var PAGE_SIZE = 6;
+  /* Vielfaches von 4: das Raster hat 4, 2 oder 1 Spalte, so bleibt keine Reihe halb leer */
+  var PAGE_SIZE = 8;
   var shownCount = PAGE_SIZE;
 
   var GOSPEL_SHORT = { mt: "Mt", mk: "Mk", lk: "Lk", jn: "Joh" };
@@ -176,6 +177,7 @@
   function renderCardsHtml() {
     var cta = t("home.discover.cta", "Vergleichen");
     var pool = cardPool();
+    if (pool.length > 4) pool = pool.slice(0, pool.length - (pool.length % 4));
     var items = pool.slice(0, shownCount).map(function (card) {
       return cardHtml(card, cta);
     }).join("");

@@ -1692,8 +1692,21 @@ body.compare-home-example-is-open {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  /* 1, 2 oder 4 Spalten (nie 3), passend zu 8 Karten pro Ladeschritt */
+  grid-template-columns: 1fr;
   gap: 0.9rem;
+}
+
+@media (min-width: 600px) {
+  .home-discover__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .home-discover__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .home-discover__card {

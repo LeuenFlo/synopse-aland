@@ -1668,6 +1668,7 @@
     compareModal.removeAttribute("hidden");
     lockPageScroll();
     compareModal.classList.add("is-open");
+    setCompareSettingsOpen(false);
     /* Auf dem Handy scrollt das ganze Fenster: bei jedem Ereignis oben beginnen */
     compareModal.scrollTop = 0;
     const compareShell = compareModal.querySelector(".compare-modal-shell");
@@ -2021,6 +2022,58 @@
       setVerseMarkersEnabled(!verseMarkersEnabled);
     });
   });
+
+  /* ---- Handy: Lesetext-Leiste und «Ähnliche Verse» hinter einem Zahnrad ---- */
+  const compareSettingsBtn = document.getElementById("compare-modal-settings-toggle");
+  const compareSettingsSheet = document.getElementById("compare-modal-settings");
+  const compareTranslationsBar = document.getElementById("compare-translations-bar");
+  const compactCompareQuery = window.matchMedia
+    ? window.matchMedia("(max-width: 720px), (max-width: 960px) and (max-height: 560px) and (orientation: landscape)")
+    : null;
+  const compareSettingsHomes = [compareTranslationsBar, compareModalMarkerToggleBtn]
+    .filter(Boolean)
+    .map(function (el) {
+      return { el: el, parent: el.parentNode, next: el.nextSibling };
+    });
+
+  /* Holt die Elemente selbst: wird auch beim Öffnen per Deep-Link aufgerufen, evtl. vor obigen Konstanten */
+  function setCompareSettingsOpen(open) {
+    const sheet = document.getElementById("compare-modal-settings");
+    const btn = document.getElementById("compare-modal-settings-toggle");
+    if (!sheet || !btn) return;
+    sheet.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.classList.toggle("is-active", open);
+  }
+
+  function placeCompareSettings() {
+    if (!compareSettingsSheet) return;
+    const compact = !!(compactCompareQuery && compactCompareQuery.matches);
+    compareSettingsHomes.forEach(function (home) {
+      if (compact) {
+        if (home.el.parentNode !== compareSettingsSheet) compareSettingsSheet.appendChild(home.el);
+      } else if (home.el.parentNode !== home.parent) {
+        home.parent.insertBefore(home.el, home.next && home.next.parentNode === home.parent ? home.next : null);
+      }
+    });
+    if (!compact) setCompareSettingsOpen(false);
+  }
+
+  if (compareSettingsBtn && compareSettingsSheet) {
+    const settingsLabel = t("js.settings");
+    if (settingsLabel) {
+      compareSettingsBtn.setAttribute("aria-label", settingsLabel);
+      compareSettingsBtn.title = settingsLabel;
+    }
+    compareSettingsBtn.addEventListener("click", function () {
+      setCompareSettingsOpen(compareSettingsSheet.hidden);
+    });
+    placeCompareSettings();
+    if (compactCompareQuery) {
+      if (compactCompareQuery.addEventListener) compactCompareQuery.addEventListener("change", placeCompareSettings);
+      else if (compactCompareQuery.addListener) compactCompareQuery.addListener(placeCompareSettings);
+    }
+  }
 
   const translationPickerCloseBtn = document.getElementById("translation-picker-close");
   if (translationPickerCloseBtn) {

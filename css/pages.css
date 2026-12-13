@@ -1814,34 +1814,78 @@ html[data-theme="dark"] .home-discover__cta {
   line-height: 1.45;
 }
 
+.entry-block__title--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .home-discover__more {
-  margin: 1rem 0 0;
+  margin: 1.4rem 0 0;
   text-align: center;
 }
 
+/* Deutlich als Knopf erkennbar: Rahmen, Fläche, Plus-Zeichen */
 .home-discover__more-btn {
-  padding: 0.5rem 0.9rem;
-  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.4rem 0.6rem 1.1rem;
+  border: 1px solid var(--accent);
   border-radius: var(--radius-pill);
-  background: transparent;
+  background: var(--bg2);
   color: var(--accent);
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
+  box-shadow: var(--shadow-card);
   cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.home-discover__more-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-on);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .home-discover__more-btn:hover {
-  text-decoration: underline;
+  background: var(--accent);
+  color: var(--accent-on);
+  box-shadow: var(--shadow-elevate);
+  transform: translateY(-1px);
+}
+
+.home-discover__more-btn:hover .home-discover__more-icon {
+  background: var(--accent-on);
+  color: var(--accent);
 }
 
 .home-discover__more-btn:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 html[data-theme="dark"] .home-discover__more-btn {
+  border-color: var(--accent-ink);
   color: var(--accent-ink);
+}
+
+html[data-theme="dark"] .home-discover__more-icon {
+  background: var(--accent-ink);
+  color: var(--bg);
 }
 
 /* Vergleichsfenster: Hinweis «Achte auf …» und hervorgehobene Verse */
@@ -1860,9 +1904,9 @@ html[data-theme="dark"] .home-discover__more-btn {
   display: none;
 }
 
+/* Kein negativer Rand: in der linken Spalte würde der Strich sonst vom Scrollbereich abgeschnitten */
 .verse-line.verse-line--focus {
-  margin-left: -0.5rem;
-  padding: 0.3rem 0.5rem;
+  padding: 0.3rem 0.5rem 0.3rem 0.55rem;
   border-left: 3px solid var(--accent);
   border-radius: 0 var(--radius) var(--radius) 0;
   background: color-mix(in srgb, var(--accent) 9%, transparent);

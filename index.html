@@ -189,6 +189,20 @@
           </button>
           <button
             type="button"
+            class="compare-modal-settings-toggle"
+            id="compare-modal-settings-toggle"
+            aria-label="Einstellungen"
+            title="Einstellungen"
+            aria-expanded="false"
+            aria-controls="compare-modal-settings"
+          >
+            <svg class="compare-modal-settings-toggle__svg" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+              <path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"></path>
+              <path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4-2-1.6Z"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
             class="compare-modal-favorite"
             id="compare-modal-favorite"
             aria-label="Zu Favoriten hinzufügen"
@@ -221,6 +235,8 @@
             ×
           </button>
         </div>
+        <!-- Handy: Lesetext und «Ähnliche Verse» wandern per JS hier hinein (Zahnrad) -->
+        <div class="compare-modal-settings" id="compare-modal-settings" hidden></div>
         <header class="compare-modal-header">
           <p class="compare-modal-aland" id="compare-modal-aland"></p>
           <h2 id="compare-modal-title"></h2>

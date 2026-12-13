@@ -184,6 +184,7 @@
     var more =
       pool.length > shownCount
         ? '<p class="home-discover__more"><button type="button" class="home-discover__more-btn" data-discover-more>' +
+          '<span class="home-discover__more-icon" aria-hidden="true">+</span>' +
           escapeHtml(t("home.discover.more", "Weitere Beispiele zeigen")) +
           "</button></p>"
         : "";
@@ -309,7 +310,9 @@
     }
     out +=
       '<section class="entry-block" aria-labelledby="entry-try-title">' +
-      '<h2 class="entry-block__title" id="entry-try-title">' + escapeHtml(t("home.discover.heading", "Zum Ausprobieren")) + "</h2>" +
+      /* Überschrift nur sichtbar, wenn darüber die Merkliste steht; sonst beginnen die Beispiele direkt */
+      '<h2 class="entry-block__title' + (bookmarksHtml ? "" : " entry-block__title--hidden") + '" id="entry-try-title">' +
+      escapeHtml(t("home.discover.heading", "Zum Ausprobieren")) + "</h2>" +
       renderCardsHtml() +
       "</section>";
     return out;

@@ -248,6 +248,7 @@
     "yourBookmarks": "Your saved events",
     "chooseFilterOrSearch": "Choose a filter or search",
     "markerLegendAll": "Same colour = similar statement in another gospel (detected automatically).",
+    "settings": "Settings",
     "markerToggle": "Highlight similar verses",
     "markerToggleShort": "Similar verses",
     "markerHide": "Hide similar-verse highlights",

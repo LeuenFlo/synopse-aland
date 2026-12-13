@@ -248,6 +248,7 @@
     "yourBookmarks": "Deine Merkliste",
     "chooseFilterOrSearch": "Filter oder Suche wählen",
     "markerLegendAll": "Gleiche Farbe = ähnliche Aussage in einem anderen Evangelium (automatisch ermittelt).",
+    "settings": "Einstellungen",
     "markerToggle": "Ähnliche Verse markieren",
     "markerToggleShort": "Ähnliche Verse",
     "markerHide": "Markierung ähnlicher Verse ausblenden",

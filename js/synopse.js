@@ -2859,6 +2859,9 @@
     return found * 10 + quality;
   }
 
+  /* true, nachdem auf dem Handy ein Kapitel angetippt wurde; Fokus ins Suchfeld zeigt die Wahl wieder */
+  let chapterChoiceCollapsed = false;
+
   function filter() {
     if (!listEl) return;
     const requestSeq = ++filterRequestSeq;
@@ -2878,7 +2881,10 @@
             verse: searchAssistState.selectedVerse || null,
           }
         : null;
-    renderSearchAssist(searchAssistState);
+    /* Handy: nach Antippen eines Kapitels die Kapitelwahl ausblenden (Platz für die Ergebnisse) */
+    renderSearchAssist(
+      chapterChoiceCollapsed && searchAssistState && searchAssistState.mode === "chapters" ? null : searchAssistState,
+    );
     const sec = activeSection;
     const explorerTopic = explorerTopicById.get(explorerActiveTopicId) || null;
     const verseQuery = activeSearchChapterQuery;
@@ -3166,6 +3172,11 @@
   }
 
   if (searchAssistEl && qInput) {
+    qInput.addEventListener("focus", function () {
+      if (!chapterChoiceCollapsed) return;
+      chapterChoiceCollapsed = false;
+      filter();
+    });
     searchAssistEl.addEventListener("click", function (e) {
       const chapterBtn = e.target.closest("[data-search-assist-chapter]");
       if (chapterBtn) {
@@ -3175,6 +3186,7 @@
         const book = getVerseSearchBooks()[bookId];
         if (!book || !chapter) return;
         qInput.value = book.label + " " + chapter;
+        chapterChoiceCollapsed = !!(window.matchMedia && window.matchMedia("(max-width: 720px)").matches);
         filter();
         qInput.blur();
         return;

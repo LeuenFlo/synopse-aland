@@ -1,26 +1,17 @@
 /**
- * Darstellung der Synopse als zugeordnete Abschnitte (statt loser Spalten):
- *   - "table": Evangelien als Spalten, jeder Abschnitt eine gemeinsame Zeile (Desktop)
+ * Darstellung der Synopse:
+ *   - "flow":  Evangelien als Spalten mit durchlaufendem Text, ohne Zuordnung (Desktop)
+ *   - "table": Evangelien als Spalten, jeder Abschnitt eine gemeinsame Zeile
  *   - "rows":  je Abschnitt die Evangelien untereinander, Kürzel links (Handy)
- * Dazu: Wörter hervorheben, die im Abschnitt nur ein Evangelium hat, fast wortgleiche
- * Zeilen einklappen (rows) und einzelne Evangelien ausblenden (rows).
+ * Dazu (rows): fast wortgleiche Zeilen einklappen und einzelne Evangelien ausblenden.
+ * Die Verse zur Beobachtung «Achte auf» markiert js/synopse.discover.js (markFocus).
  *
  * Arbeitet auf dem von js/synopse.js gefüllten Raster (.text-col mit .verse-line) und
  * verschiebt dessen Vers-Elemente; Marker und Hervorhebungen daran bleiben erhalten.
  * Die Zuordnung selbst rechnet js/synopse.align.js.
  */
 (function () {
-  var DIFF_STORAGE_KEY = "synopse-show-differences";
   var SAME_THRESHOLD = 0.8;
-  var MAX_UNIQUE_SHARE = 0.6;
-  var WORD_SPLIT = /([A-Za-zÀ-ɏͰ-Ͽἀ-῿]+)/;
-
-  var showDifferences = true;
-  try {
-    if (localStorage.getItem(DIFF_STORAGE_KEY) === "0") showDifferences = false;
-  } catch (e) {
-    /* ignore */
-  }
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -75,55 +66,12 @@
     );
   }
 
-  /* ---------- Unterschiede ---------- */
-
   function stemsOfLines(aligner, lines) {
     return aligner.wordStems(lines.map(lineText).join(" "));
   }
 
-  /** Umschliesst in einer Verszeile die Wörter, deren Stamm isUnique erfüllt, mit <mark>. */
-  function markUniqueWords(aligner, line, isUnique) {
-    var walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (node) {
-        return node.parentNode && node.parentNode.closest(".verse-addr")
-          ? NodeFilter.FILTER_REJECT
-          : NodeFilter.FILTER_ACCEPT;
-      },
-    });
-    var textNodes = [];
-    while (walker.nextNode()) textNodes.push(walker.currentNode);
-    textNodes.forEach(function (node) {
-      var tokens = node.nodeValue.split(WORD_SPLIT);
-      var unique = tokens.map(function (token, index) {
-        if (index % 2 === 0) return false;
-        var stem = aligner.stemOf(token);
-        return !!stem && isUnique(stem);
-      });
-      if (unique.indexOf(true) === -1) return;
-      var fragment = document.createDocumentFragment();
-      var run = null;
-      tokens.forEach(function (token, index) {
-        if (!token) return;
-        var isWord = index % 2 === 1;
-        /* kurze Lücke zwischen zwei markierten Wörtern gehört zur Markierung */
-        var bridges = !isWord && run && token.length <= 2 && unique[index + 1];
-        if ((isWord && unique[index]) || bridges) {
-          if (!run) {
-            run = el("mark", "par-diff");
-            fragment.appendChild(run);
-          }
-          run.appendChild(document.createTextNode(token));
-        } else {
-          run = null;
-          fragment.appendChild(document.createTextNode(token));
-        }
-      });
-      node.parentNode.replaceChild(fragment, node);
-    });
-  }
-
   /** Abschnitte als Listen von {column, lines}; Spalten ohne Verse im Abschnitt fehlen. */
-  function segmentParts(ordered, result) {
+  function segmentParts(aligner, ordered, result) {
     return result.segments.map(function (segment) {
       return ordered
         .filter(function (c) {
@@ -133,78 +81,32 @@
           var lines = segment[c.meta.id].map(function (i) {
             return c.lines[i];
           });
-          return { column: c, lines: lines, stems: null };
+          return { column: c, lines: lines, stems: stemsOfLines(aligner, lines) };
         });
-    });
-  }
-
-  /**
-   * Markiert je Abschnitt die Wörter, die nur ein Evangelium hat. Verglichen wird mit den
-   * anderen Evangelien im selben und in den beiden Nachbarabschnitten, damit ein Wort, das
-   * drüben einen Vers früher oder später steht, nicht als Unterschied gilt. Teile, die mit
-   * den anderen kaum etwas gemeinsam haben, bleiben unmarkiert (alles wäre Unterschied).
-   */
-  function markDifferences(aligner, segments) {
-    segments.forEach(function (parts) {
-      parts.forEach(function (part) {
-        part.stems = stemsOfLines(aligner, part.lines);
-      });
-    });
-    segments.forEach(function (parts, index) {
-      if (parts.length < 2) return;
-      var nearby = segments.slice(Math.max(0, index - 1), index + 2);
-      parts.forEach(function (part) {
-        var others = [];
-        nearby.forEach(function (neighbour) {
-          neighbour.forEach(function (other) {
-            if (other.column !== part.column) others.push(other.stems);
-          });
-        });
-        function isUnique(stem) {
-          return !others.some(function (other) {
-            return other.stems[stem];
-          });
-        }
-        var uniqueCount = 0;
-        for (var stem in part.stems.stems) {
-          if (isUnique(stem)) uniqueCount += 1;
-        }
-        if (!part.stems.count || uniqueCount / part.stems.count > MAX_UNIQUE_SHARE) return;
-        part.lines.forEach(function (line) {
-          markUniqueWords(aligner, line, isUnique);
-        });
-      });
     });
   }
 
   /* ---------- Aufbau ---------- */
 
+  /** Chips zum Ein- und Ausblenden einzelner Evangelien (nur Zeilen-Darstellung). */
   function buildControls(ordered, mode, label) {
+    if (mode !== "rows") return null;
     var bar = el("div", "par-controls");
-    if (mode === "rows") {
-      var chips = el("div", "par-chips");
-      chips.setAttribute("role", "group");
-      chips.setAttribute("aria-label", label("shell.showGospels", "Evangelien ein- und ausblenden"));
-      ordered.forEach(function (c) {
-        if (!c.lines.length) return;
-        var chip = el("button", "par-chip " + c.meta.cls);
-        chip.type = "button";
-        chip.setAttribute("data-par-toggle", c.meta.id);
-        chip.setAttribute("aria-pressed", "true");
-        chip.setAttribute("aria-label", c.meta.label);
-        chip.appendChild(el("span", "par-dot"));
-        chip.appendChild(document.createTextNode(c.meta.short));
-        chips.appendChild(chip);
-      });
-      bar.appendChild(chips);
-    }
-    var toggle = el("button", "par-diff-toggle");
-    toggle.type = "button";
-    toggle.setAttribute("data-par-diff-toggle", "");
-    toggle.setAttribute("aria-pressed", showDifferences ? "true" : "false");
-    toggle.appendChild(el("span", "par-diff-toggle__swatch"));
-    toggle.appendChild(document.createTextNode(label("shell.differences", "Unterschiede")));
-    bar.appendChild(toggle);
+    var chips = el("div", "par-chips");
+    chips.setAttribute("role", "group");
+    chips.setAttribute("aria-label", label("shell.showGospels", "Evangelien ein- und ausblenden"));
+    ordered.forEach(function (c) {
+      if (!c.lines.length) return;
+      var chip = el("button", "par-chip " + c.meta.cls);
+      chip.type = "button";
+      chip.setAttribute("data-par-toggle", c.meta.id);
+      chip.setAttribute("aria-pressed", "true");
+      chip.setAttribute("aria-label", c.meta.label);
+      chip.appendChild(el("span", "par-dot"));
+      chip.appendChild(document.createTextNode(c.meta.short));
+      chips.appendChild(chip);
+    });
+    bar.appendChild(chips);
     return bar;
   }
 
@@ -245,8 +147,7 @@
   function buildRows(aligner, ordered, result, label) {
     var lead = ordered[0];
     var wrap = el("div", "par par--rows");
-    var segments = segmentParts(ordered, result);
-    markDifferences(aligner, segments);
+    var segments = segmentParts(aligner, ordered, result);
     segments.forEach(function (parts) {
       if (!parts.length) return;
       var section = el("section", "par-seg");
@@ -284,7 +185,7 @@
     return wrap;
   }
 
-  function buildTable(aligner, ordered, result) {
+  function buildTable(ordered, result) {
     var wrap = el("div", "par par--table");
     wrap.style.setProperty("--par-cols", String(ordered.length));
     var head = el("div", "par-row par-row--head");
@@ -296,7 +197,6 @@
       head.appendChild(cell);
     });
     wrap.appendChild(head);
-    markDifferences(aligner, segmentParts(ordered, result));
     result.segments.forEach(function (segment) {
       var row = el("div", "par-row");
       ordered.forEach(function (c) {
@@ -318,11 +218,46 @@
     return wrap;
   }
 
+  /** Fliesstext: jedes Evangelium als eine Spalte, Verse laufen ohne Zuordnung durch. */
+  function buildFlow(ordered) {
+    var withText = ordered.filter(function (c) {
+      return c.lines.length;
+    });
+    var wrap = el("div", "par par--table par--flow");
+    wrap.style.setProperty("--par-cols", String(withText.length));
+    var head = el("div", "par-row par-row--head");
+    var row = el("div", "par-row par-row--flow");
+    withText.forEach(function (c) {
+      var cell = el("h4", "par-head " + c.meta.cls);
+      cell.appendChild(el("span", "par-dot"));
+      cell.appendChild(document.createTextNode(c.meta.label + " "));
+      cell.appendChild(el("span", "par-head__ref", rangeLabel(c.lines)));
+      head.appendChild(cell);
+      var body = el("div", "par-cell " + c.meta.cls);
+      body.setAttribute("data-par-gospel", c.meta.id);
+      c.lines.forEach(function (line, index) {
+        if (index) body.appendChild(document.createTextNode(" "));
+        body.appendChild(line);
+      });
+      /* «Weiter zum Kontext» direkt unter dem Text, zum Weiterlesen in diesem Evangelium */
+      var link = c.colEl ? c.colEl.querySelector(".text-col-context-link") : null;
+      if (link) {
+        var more = el("p", "par-cell__more");
+        more.appendChild(link);
+        body.appendChild(more);
+      }
+      row.appendChild(body);
+    });
+    wrap.appendChild(head);
+    wrap.appendChild(row);
+    return wrap;
+  }
+
   /**
    * Baut ein gefülltes Raster um.
    * @param {Element} grid
    * @param {{id: string, cls: string, label: string, short: string}[]} columns  vorhandene Evangelien
-   * @param {{mode: "rows"|"table", preferredLeadId?: string, label?: Function}} options
+   * @param {{mode: "rows"|"table"|"flow", preferredLeadId?: string, label?: Function}} options
    * @returns {boolean} false, wenn das Raster unverändert bleibt (Spalten wie bisher)
    */
   function layout(grid, columns, options) {
@@ -335,6 +270,11 @@
       };
     var ordered = leadFirst(collectColumns(grid, columns), options.preferredLeadId);
     if (!ordered) return false;
+    if (options.mode === "flow") {
+      /* Reihenfolge wie im Raster (Mt, Mk, Lk, Joh), nicht Leittext zuerst */
+      ordered = collectColumns(grid, columns);
+      return finishLayout(grid, ordered, buildFlow(ordered), null);
+    }
     var result = aligner.buildSegments(
       ordered.map(function (c) {
         return { id: c.meta.id, verses: c.lines.map(lineText) };
@@ -349,18 +289,21 @@
     if (options.mode === "table" && !everyColumnAligned) return false;
 
     var body =
-      options.mode === "table" ? buildTable(aligner, ordered, result) : buildRows(aligner, ordered, result, label);
+      options.mode === "table" ? buildTable(ordered, result) : buildRows(aligner, ordered, result, label);
+    return finishLayout(grid, ordered, body, buildControls(ordered, options.mode, label));
+  }
+
+  function finishLayout(grid, ordered, body, controls) {
     var foot = buildFoot(ordered);
     ordered.forEach(function (c) {
       if (c.colEl) c.colEl.remove();
     });
-    grid.appendChild(buildControls(ordered, options.mode, label));
+    if (controls) grid.appendChild(controls);
     grid.appendChild(body);
     if (foot) grid.appendChild(foot);
     grid.style.gridTemplateColumns = "";
     grid.classList.remove("has-pair-picker", "compare-grid--two");
     grid.classList.add("compare-grid--parallel");
-    grid.classList.toggle("par-show-diff", showDifferences);
     return true;
   }
 
@@ -370,22 +313,6 @@
   }
 
   document.addEventListener("click", function (e) {
-    var diffToggle = e.target.closest("[data-par-diff-toggle]");
-    if (diffToggle) {
-      showDifferences = !showDifferences;
-      try {
-        localStorage.setItem(DIFF_STORAGE_KEY, showDifferences ? "1" : "0");
-      } catch (err) {
-        /* ignore */
-      }
-      document.querySelectorAll(".compare-grid--parallel").forEach(function (grid) {
-        grid.classList.toggle("par-show-diff", showDifferences);
-      });
-      document.querySelectorAll("[data-par-diff-toggle]").forEach(function (btn) {
-        btn.setAttribute("aria-pressed", showDifferences ? "true" : "false");
-      });
-      return;
-    }
     var chip = e.target.closest("[data-par-toggle]");
     if (chip) {
       var wrap = chip.closest(".compare-grid--parallel");

@@ -1953,6 +1953,124 @@
     );
   }
 
+  /* ---------- Übergang Lesetext → Synopse (View Transitions) ----------
+   * Der gelesene Abschnitt wandert in seine Spalte, Titel mit; die anderen Evangelien
+   * kommen danach von der Seite dazu (je weiter weg, desto später). Beim Schliessen rückwärts.
+   * Gestaltung der Bewegung: css/redesign.css (::view-transition-*). */
+  const MORPH_WAIT_MS = 1200;
+
+  function canMorph() {
+    return (
+      typeof document.startViewTransition === "function" &&
+      !(typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    );
+  }
+
+  function nameForMorph(el, name, named) {
+    if (!el) return;
+    el.style.viewTransitionName = name;
+    named.push(el);
+  }
+
+  function clearMorphNames(named) {
+    named.forEach(function (el) {
+      el.style.viewTransitionName = "";
+    });
+    named.length = 0;
+  }
+
+  /** Am Handy gibt es keine Spalte für den Leittext: der Lesetext wird zur ganzen Abschnittsliste. */
+  function readingMorphName() {
+    return isCompactCompareLayout() ? "syn-body" : "lead-text";
+  }
+
+  function readingTextForAland(alandNo) {
+    const title = findReadingTitleForAland(alandNo);
+    const section = title ? title.closest(".gospel-search-event") : null;
+    return section ? section.querySelector(".gospel-search-event__text") : null;
+  }
+
+  /** Benennt im Vergleichsfenster Titel, Spalte des Leittexts und die übrigen Spalten. */
+  function nameSynopsisForMorph(leadId, named) {
+    nameForMorph(document.getElementById("compare-modal-title"), "event-title", named);
+    const grid = document.getElementById("compare-modal-grid");
+    if (!grid) return;
+    const hint = document.getElementById("compare-modal-hint");
+    if (hint && !hint.hidden) nameForMorph(hint, "syn-hint", named);
+    const flow = grid.querySelector(".par--flow");
+    if (!flow) {
+      nameForMorph(grid.querySelector(".par"), "syn-body", named);
+      return;
+    }
+    nameForMorph(flow.querySelector(".par-row--head"), "syn-heads", named);
+    const cells = Array.prototype.slice.call(flow.querySelectorAll(".par-cell[data-par-gospel]"));
+    let leadIndex = cells.findIndex(function (cell) {
+      return cell.getAttribute("data-par-gospel") === leadId;
+    });
+    if (leadIndex === -1) leadIndex = 0;
+    cells.forEach(function (cell, index) {
+      if (index === leadIndex) {
+        nameForMorph(cell, "lead-text", named);
+        return;
+      }
+      const side = index < leadIndex ? "left" : "right";
+      nameForMorph(cell, "syn-" + side + "-" + Math.abs(index - leadIndex), named);
+    });
+  }
+
+  function runMorph(update, nameBefore, nameAfter) {
+    const rootEl = document.documentElement;
+    const named = [];
+    nameBefore(named);
+    rootEl.classList.add("is-view-transition");
+    const transition = document.startViewTransition(function () {
+      clearMorphNames(named);
+      return Promise.resolve(update()).then(function () {
+        nameAfter(named);
+      });
+    });
+    transition.finished
+      .catch(function () {
+        /* übersprungene Transition */
+      })
+      .then(function () {
+        clearMorphNames(named);
+        rootEl.classList.remove("is-view-transition");
+      });
+  }
+
+  function waitAtMost(promise, ms) {
+    return Promise.race([
+      Promise.resolve(promise).catch(function () {}),
+      new Promise(function (resolve) {
+        window.setTimeout(resolve, ms);
+      }),
+    ]);
+  }
+
+  /** Aus der Leseansicht: der sichtbare Abschnitt wird zur Spalte in der Synopse. */
+  function openCompareModalFromReading(row, linkEl, alandNo) {
+    const titleEl = findReadingTitleForAland(alandNo);
+    const textEl = readingTextForAland(alandNo);
+    if (!canMorph() || !isInViewport(textEl)) {
+      openCompareModalAnimated(row, linkEl, titleEl);
+      return;
+    }
+    const leadId = compareLeadGospelId();
+    runMorph(
+      function () {
+        return waitAtMost(openCompareModalForRow(row, linkEl), MORPH_WAIT_MS);
+      },
+      function (named) {
+        if (isInViewport(titleEl)) nameForMorph(titleEl, "event-title", named);
+        nameForMorph(textEl, readingMorphName(), named);
+      },
+      function (named) {
+        nameSynopsisForMorph(leadId, named);
+      },
+    );
+  }
+
   function closeCompareModal() {
     if (!compareModal || !compareModal.classList.contains("is-open")) return;
     const row =
@@ -1962,6 +2080,22 @@
             return x.row_id === compareModalRowId;
           });
     const alandNo = row ? row.aland_no : 0;
+    const readingText = document.body.classList.contains("is-direct-gospel-mode") ? readingTextForAland(alandNo) : null;
+    if (canMorph() && isInViewport(readingText)) {
+      const leadId = compareLeadGospelId();
+      runMorph(
+        closeCompareModalNow,
+        function (named) {
+          nameSynopsisForMorph(leadId, named);
+        },
+        function (named) {
+          const target = findReadingTitleForAland(alandNo);
+          if (isInViewport(target)) nameForMorph(target, "event-title", named);
+          nameForMorph(readingText, readingMorphName(), named);
+        },
+      );
+      return;
+    }
     runTitleTransition(closeCompareModalNow, document.getElementById("compare-modal-title"), function () {
       const target = findReadingTitleForAland(alandNo);
       return isInViewport(target) ? target : null;
@@ -2037,12 +2171,13 @@
     const compareShell = compareModal.querySelector(".compare-modal-shell");
     if (compareShell) compareShell.scrollTop = 0;
 
-    fillCompareGrid(grid, row, "modal");
+    const filled = fillCompareGrid(grid, row, "modal");
     if (compareModalCloseBtn) {
       window.setTimeout(function () {
-        compareModalCloseBtn.focus();
+        compareModalCloseBtn.focus({ preventScroll: true });
       }, 50);
     }
+    return filled;
   }
 
   function openCompareModal(wrap) {
@@ -2834,7 +2969,7 @@
 
   /**
    * Baut die losen Spalten in zugeordnete Abschnitte um (js/synopse.parallel.js):
-   * am Handy Zeilen untereinander, sonst eine Tabelle mit einer Zeile je Abschnitt.
+   * am Handy Zeilen untereinander, sonst Spalten mit durchlaufendem Text.
    */
   function layoutCompareGridParallel(grid, active) {
     const parallel = window.SYNOPSE_PARALLEL;
@@ -2846,7 +2981,7 @@
       return { id: c.id, cls: c.cls, label: c.label, short: witness ? witness.label : c.label };
     });
     return parallel.layout(grid, columns, {
-      mode: isCompactCompareLayout() ? "rows" : "table",
+      mode: isCompactCompareLayout() ? "rows" : "flow",
       preferredLeadId: compareLeadGospelId(),
       label: tOr,
     });
@@ -2957,7 +3092,7 @@
           col.classList.toggle("is-paired", pairIds.indexOf(col.getAttribute("data-gospel")) !== -1);
         });
       }
-      grid.classList.remove("compare-grid--parallel", "par-show-diff");
+      grid.classList.remove("compare-grid--parallel");
       if (alignParallels && layoutCompareGridParallel(grid, active)) {
         const picker = grid.querySelector(".compare-pair-picker");
         if (picker) picker.remove();
@@ -3532,7 +3667,7 @@
         const row = Number.isNaN(alandNo) ? null : rowByAlandNo.get(alandNo);
         if (!row) return;
         e.preventDefault();
-        openCompareModalAnimated(row, synopsisLink, findReadingTitleForAland(alandNo));
+        openCompareModalFromReading(row, synopsisLink, alandNo);
         return;
       }
 

@@ -22,7 +22,7 @@ Statische Website zum parallelen Lesen und Vergleichen von Ereignissen aus Matth
 - `js/synopse.share.js`: Teilen, Link-Erzeugung und Share-Feedback
 - `js/synopse.shell.js`: App-Rahmen – Hauptmenü (Entdecken, Lesen, Suche, Merkliste; am Desktop oben, am Handy schwebend unten), Kreuz im Suchfeld, Kapitelpfeile und Wischen zwischen Kapiteln; die Wirkung der Aktionen legt `js/synopse.js` über Callbacks fest
 - `js/synopse.align.js`: ordnet die Verse paralleler Texte einander zu (Heuristik über gemeinsame Wörter, ohne DOM), damit die Synopse am Handy abschnittsweise untereinander stehen kann
-- `js/synopse.parallel.js` – Synopse als zugeordnete Abschnitte: Tabelle (Desktop) oder Zeilen (Handy), Unterschiede markieren, fast wortgleiche Verse einklappen
+- `js/synopse.parallel.js` – Synopse als Fliesstext in Spalten (Desktop) oder zugeordnete Zeilen (Handy), Unterschiede markieren, fast wortgleiche Verse einklappen
 - `js/synopse.picker.js`: Buch- und Kapitelwahl der Leseansicht (Fenster mit den vier Evangelien, Kapitel als Raster)
 - `data/daily_synopsis.js`: feste Jahresliste für die «Synopse des Tages» auf der Entdecken-Seite (eine Aland-Nummer pro Kalendertag)
 - `js/synopse.translations.js`: Übersetzungszustand, Caches, Quick-Strip und Sprachpicker

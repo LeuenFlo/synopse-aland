@@ -391,33 +391,29 @@
       return byLang;
     }
 
+    var LAST_READING_STORAGE_KEY = "synopse-last-reading-translation";
+
+    /** Erster Platz der Leiste: die gewählte Übersetzung, bei Griechisch die zuletzt gewählte andere. */
+    function quickReadingTranslation() {
+      var active = translationById[activeTranslationId];
+      if (active && active.id !== quickTranslationEl) {
+        try {
+          localStorage.setItem(LAST_READING_STORAGE_KEY, active.id);
+        } catch (e) {}
+        return active;
+      }
+      var stored = null;
+      try {
+        stored = localStorage.getItem(LAST_READING_STORAGE_KEY);
+      } catch (e) {}
+      if (stored && stored !== quickTranslationEl && translationById[stored]) return translationById[stored];
+      return translationById[getPrimaryQuickTranslationId()] || translationById[quickTranslationDe];
+    }
+
     function renderTranslationQuickStrip() {
-      var extraHtml = "";
-      var primaryQuickTranslation = translationById[getPrimaryQuickTranslationId()] || translationById[quickTranslationDe];
+      var primaryQuickTranslation = quickReadingTranslation();
       var greekQuickTranslation = translationById[quickTranslationEl];
-      pinnedQuickTranslationIds.forEach(function (pinId) {
-        var translation = translationById[pinId];
-        if (!translation || isQuickPairTranslationId(pinId)) return;
-        extraHtml +=
-          '<div class="translation-quick__pin-wrap">' +
-          '<button type="button" class="translation-quick__btn translation-quick__btn--extra" data-translation="' +
-          escapeAttr(translation.id) +
-          '" title="' +
-          escapeAttr(localizedTranslationShortLabel(translation)) +
-          '">' +
-          '<span class="translation-quick__primary' + translationLabelClass(translation) + '">' +
-          escapeHtml(localizedTranslationShortLabel(translation)) +
-          "</span>" +
-          "</button>" +
-          '<button type="button" class="translation-quick__unpin" data-remove-pinned-translation="' +
-          escapeAttr(translation.id) +
-          '" aria-label="' +
-          escapeAttr(t("js.translationUi.quickRemove", { label: localizedTranslationShortLabel(translation) })) +
-          '" title="' +
-          escapeAttr(t("js.translationUi.quickRemoveTitle")) +
-          '">×</button>' +
-          "</div>";
-      });
+      /* Leiste = gewählte Übersetzung, Griechisch, Weltkugel für alle weiteren */
       return (
         '<div class="translation-quick" role="group" aria-label="' + escapeAttr(t("js.translationUi.quickAria")) + '">' +
         '<button type="button" class="translation-quick__btn" data-translation="' +
@@ -434,7 +430,15 @@
             "</span>" +
             "</button>"
           : "") +
-        extraHtml +
+        /* Weitere Sprachen und Übersetzungen: öffnet die ganze Liste */
+        '<button type="button" class="translation-quick__globe" data-open-translation-picker aria-haspopup="dialog" ' +
+        'aria-controls="translation-picker-overlay" aria-label="' +
+        escapeAttr(t("js.translationUi.moreLanguages")) +
+        '" title="' +
+        escapeAttr(t("js.translationUi.moreLanguages")) +
+        '">' +
+        '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>' +
+        "</button>" +
         "</div>"
       );
     }

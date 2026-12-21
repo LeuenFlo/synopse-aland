@@ -129,7 +129,6 @@ body.liste-page .liste-page-wrap {
 .chapter-head__step:focus-visible,
 .chapter-head__title:focus-visible,
 .par-chip:focus-visible,
-.par-diff-toggle:focus-visible,
 .par-line__same:focus-visible,
 .chapter-nav__btn:focus-visible,
 .search-clear:focus-visible {
@@ -682,8 +681,7 @@ body.liste-page .compare-modal-grid.compare-grid--parallel {
   gap: 6px;
 }
 
-.par-chip,
-.par-diff-toggle {
+.par-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -722,38 +720,6 @@ body.liste-page .compare-modal-grid.compare-grid--parallel {
   box-shadow: inset 0 0 0 1.5px currentColor;
 }
 
-.par-diff-toggle {
-  margin-left: auto;
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.par-diff-toggle[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-on);
-}
-
-.par-diff-toggle__swatch {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  background: var(--highlight);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
-}
-
-.par-diff {
-  background: transparent;
-  color: inherit;
-  font-weight: inherit;
-}
-
-.par-show-diff .par-diff {
-  padding: 0 2px;
-  border-radius: 3px;
-  background: var(--highlight);
-  font-weight: 600;
-}
-
 body.liste-page .par .verse-line {
   margin: 0;
   padding: 0;
@@ -762,12 +728,13 @@ body.liste-page .par .verse-line {
   color: var(--ink);
 }
 
+/* Verse zur Beobachtung «Achte auf»: ganz hinterlegt */
 body.liste-page .par .verse-line.verse-line--focus {
-  margin: 0;
-  padding: 0 0 0 8px;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: inset 3px 0 0 var(--accent);
+  margin: 0 -4px;
+  padding: 1px 4px;
+  border-radius: 6px;
+  background: var(--highlight);
+  box-shadow: none;
 }
 
 body.liste-page .par .verse-addr {
@@ -1710,4 +1677,280 @@ body.liste-page .compare-modal-translations-box .translation-quick__btn--opens-p
 /* Zugeordnete Abschnitte ersetzen die Farbmarken: nur ein Schalter («Unterschiede») */
 .compare-modal:has(.compare-grid--parallel) .compare-marker-toggle {
   display: none;
+}
+
+/* ---------- Vergleichsfenster: Lesetext-Leiste und Handy ---------- */
+/* Eine Pille: gewählter Lesetext, Griechisch, dann die Weltkugel für alle weiteren Sprachen */
+body.liste-page .compare-modal-translations-box {
+  width: max-content;
+  max-width: 100%;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--chip);
+  box-shadow: none;
+}
+
+body.liste-page .compare-modal-translations-box .translation-buttons {
+  width: auto;
+}
+
+body.liste-page .compare-modal-translations-box .translation-quick {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+  width: auto;
+}
+
+body.liste-page .compare-modal-translations-box .translation-quick__btn {
+  flex: none;
+  min-width: 0;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+body.liste-page .compare-modal-translations-box .translation-quick__btn:hover {
+  color: var(--ink);
+  background: transparent;
+}
+
+body.liste-page .compare-modal-translations-box .translation-quick__btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+body.liste-page .compare-modal-translations-box .translation-quick__btn--opens-picker::after {
+  content: none;
+}
+
+body.liste-page .compare-modal-translations-box .translation-quick__primary {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+.translation-quick__globe {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.translation-quick__globe:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.translation-quick__globe:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Desktop: Pille bündig mit dem Titel (Innenabstand von Panel und Kopf) */
+@media (min-width: 721px) {
+  body.liste-page .compare-translations-bar {
+    padding-left: calc(0.35rem + 0.85rem);
+    padding-top: 6px;
+  }
+}
+
+/* Handy: kein Zahnrad im Vergleich; Lesetext und Sprache stehen unter «Einstellungen» */
+@media (max-width: 720px) {
+  body.liste-page .compare-modal-settings-toggle,
+  body.liste-page .compare-modal-settings {
+    display: none !important;
+  }
+}
+
+/* Desktop-Synopse als Fliesstext: Verse laufen in jeder Spalte durch */
+.par--flow .par-row--flow {
+  padding-top: 16px;
+}
+
+body.liste-page .par--flow .par-cell {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+body.liste-page .par--flow .par-cell .verse-line {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+body.liste-page .par--flow .par-cell .verse-line + .verse-line {
+  margin-top: 0;
+}
+
+body.liste-page .par--flow .par-cell .verse-addr {
+  display: inline;
+  position: static;
+  margin: 0 0.2em 0 0;
+  font-size: 0.68em;
+  font-weight: 700;
+  vertical-align: 0.35em;
+  color: var(--ink-soft);
+}
+
+/* Im Fliesstext läuft die Markierung zeilenweise mit dem Vers */
+body.liste-page .par--flow .par-cell .verse-line.verse-line--focus {
+  margin: 0;
+  padding: 2px 3px;
+  border: 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* «Achte auf» trägt dieselbe Farbe wie die markierten Verse */
+body.liste-page .compare-modal-hint__label {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--highlight);
+}
+
+/* ---------- Übergang Lesetext → Synopse (js/synopse.js, openCompareModalFromReading) ----------
+ * 1. Der gelesene Abschnitt gleitet in seine Spalte (Text bleibt gleich gross, bricht neu um).
+ * 2. Kopfzeile und «Achte auf» blenden ein.
+ * 3. Die anderen Evangelien schieben sich von ihrer Seite dazu, die nächsten zuerst.
+ * Schliessen: dieselben Namen, die Nachbarspalten verschwinden zuerst. */
+::view-transition-group(lead-text) {
+  animation-duration: 0.62s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-image-pair(lead-text) {
+  overflow: clip;
+}
+
+::view-transition-old(lead-text),
+::view-transition-new(lead-text) {
+  width: auto;
+  height: auto;
+  object-fit: none;
+  object-position: left top;
+}
+
+::view-transition-old(lead-text) {
+  animation: morph-fade-out 0.3s ease both;
+}
+
+::view-transition-new(lead-text) {
+  animation: morph-fade-in 0.42s ease 0.12s both;
+}
+
+::view-transition-group(event-title) {
+  animation-duration: 0.55s;
+}
+
+::view-transition-new(syn-heads),
+::view-transition-new(syn-hint),
+::view-transition-new(syn-body) {
+  animation: morph-rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+::view-transition-new(syn-left-1),
+::view-transition-new(syn-left-2),
+::view-transition-new(syn-left-3) {
+  animation: morph-from-left 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(syn-right-1),
+::view-transition-new(syn-right-2),
+::view-transition-new(syn-right-3) {
+  animation: morph-from-right 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(syn-left-1),
+::view-transition-new(syn-right-1) {
+  animation-delay: 0.32s;
+}
+
+::view-transition-new(syn-left-2),
+::view-transition-new(syn-right-2) {
+  animation-delay: 0.46s;
+}
+
+::view-transition-new(syn-left-3),
+::view-transition-new(syn-right-3) {
+  animation-delay: 0.6s;
+}
+
+/* Schliessen: was nur in der Synopse steht, geht schnell */
+::view-transition-old(syn-heads),
+::view-transition-old(syn-hint),
+::view-transition-old(syn-body),
+::view-transition-old(syn-left-1),
+::view-transition-old(syn-left-2),
+::view-transition-old(syn-left-3),
+::view-transition-old(syn-right-1),
+::view-transition-old(syn-right-2),
+::view-transition-old(syn-right-3) {
+  animation: morph-fade-out 0.2s ease both;
+}
+
+@keyframes morph-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes morph-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes morph-rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+@keyframes morph-from-left {
+  from { opacity: 0; transform: translateX(-36px); }
+}
+
+@keyframes morph-from-right {
+  from { opacity: 0; transform: translateX(36px); }
+}
+
+/* «Weiter zum Kontext» unter jeder Spalte des Fliesstexts */
+body.liste-page .par-cell__more {
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+body.liste-page .par-cell__more a.text-col-context-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.liste-page .par-cell__more a::after {
+  content: " ›";
+}
+
+body.liste-page .par-cell__more a:hover {
+  text-decoration: underline;
+}
+
+html[data-theme="dark"] body.liste-page .par-cell__more a.text-col-context-link {
+  color: var(--accent-ink);
 }

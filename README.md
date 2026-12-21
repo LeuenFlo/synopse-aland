@@ -20,6 +20,11 @@ Statische Website zum parallelen Lesen und Vergleichen von Ereignissen aus Matth
 - `js/synopse.discover.js`: Karten «Zum Ausprobieren» im Leerzustand (ausgewählte Karten mit Texten in `js/i18n/de.js` / `en.js` unter `home.discover`, danach die Karten aus `data/insights.json`) und der Hinweis «Achte auf» im Vergleichsfenster
 - `js/synopse.search.js`: Hilfen für Suchfeld, Bibelstellen-Erkennung und Deduplizierung
 - `js/synopse.share.js`: Teilen, Link-Erzeugung und Share-Feedback
+- `js/synopse.shell.js`: App-Rahmen – Hauptmenü (Entdecken, Lesen, Suche, Merkliste; am Desktop oben, am Handy schwebend unten), Kreuz im Suchfeld, Kapitelpfeile und Wischen zwischen Kapiteln; die Wirkung der Aktionen legt `js/synopse.js` über Callbacks fest
+- `js/synopse.align.js`: ordnet die Verse paralleler Texte einander zu (Heuristik über gemeinsame Wörter, ohne DOM), damit die Synopse am Handy abschnittsweise untereinander stehen kann
+- `js/synopse.parallel.js` – Synopse als zugeordnete Abschnitte: Tabelle (Desktop) oder Zeilen (Handy), Unterschiede markieren, fast wortgleiche Verse einklappen
+- `js/synopse.picker.js`: Buch- und Kapitelwahl der Leseansicht (Fenster mit den vier Evangelien, Kapitel als Raster)
+- `data/daily_synopsis.js`: feste Jahresliste für die «Synopse des Tages» auf der Entdecken-Seite (eine Aland-Nummer pro Kalendertag)
 - `js/synopse.translations.js`: Übersetzungszustand, Caches, Quick-Strip und Sprachpicker
 - `js/compare_text.js`: Auflösung der Stellenangaben und Aufbau der Vergleichstexte
 - `js/theme-head.js`: frühe Theme-Initialisierung vor dem Rendern
@@ -34,6 +39,7 @@ Statische Website zum parallelen Lesen und Vergleichen von Ereignissen aus Matth
 - `css/shared.css`: geteilte Footer-, Sources-, FAB- und Feedback-Styles
 - `css/compare.css`: Vergleichsfenster und Vergleichs-Responsive-Logik
 - `css/pages.css`: Seiten-spezifische Bereiche für Landing, Suche und Kapitelwahl
+- `css/redesign.css`: Erscheinungsbild der Suchseite (grauer Grund, weisse Karten, Pillen, Hauptmenü, Leseansicht, abschnittsweise Handy-Synopse); wird nach `synopse.css` geladen und gilt nur für `body.liste-page`
 
 ## Lokal verwenden
 

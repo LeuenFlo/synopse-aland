@@ -49,21 +49,44 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/synopse.css" />
+  <link rel="stylesheet" href="/css/redesign.css" />
 </head>
 <body class="liste-page">
   <div class="wrap liste-page-wrap">
-    <header class="compare-home-header compare-home-header--landing liste-page__header">
-      <button
-        type="button"
-        class="compare-home-info-btn"
-        id="compare-home-info-btn"
-        aria-label="Was ist eine Synopse?"
-        title="Was ist eine Synopse?"
-      >
-        i
-      </button>
-      <h1 class="compare-home-header__mark" id="list-page-title">Synopse der vier Evangelien</h1>
-      <div class="compare-home-header__right">
+    <header class="app-bar liste-page__header">
+      <h1 class="app-bar__mark" id="list-page-title">Synopse der vier Evangelien</h1>
+      <nav class="app-nav" id="app-nav" aria-label="Hauptmenü">
+        <button type="button" class="app-nav__btn" data-nav="discover">
+          <svg class="app-nav__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg>
+          <span class="app-nav__label" id="app-nav-label-discover">Entdecken</span>
+        </button>
+        <button type="button" class="app-nav__btn" data-nav="read">
+          <svg class="app-nav__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20"></path></svg>
+          <span class="app-nav__label" id="app-nav-label-read">Lesen</span>
+        </button>
+        <button type="button" class="app-nav__btn" data-nav="search">
+          <svg class="app-nav__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <span class="app-nav__label" id="app-nav-label-search">Suche</span>
+        </button>
+        <button type="button" class="app-nav__btn" data-nav="bookmarks">
+          <svg class="app-nav__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12v17l-6-4-6 4z"></path></svg>
+          <span class="app-nav__label" id="app-nav-label-bookmarks">Merkliste</span>
+        </button>
+        <button type="button" class="app-nav__btn" data-nav="settings">
+          <svg class="app-nav__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03z"></path></svg>
+          <span class="app-nav__label" id="app-nav-label-settings">Einstellungen</span>
+        </button>
+      </nav>
+      <div class="app-bar__tools">
+        <button
+          type="button"
+          class="compare-home-info-btn"
+          id="compare-home-info-btn"
+          aria-label="Was ist eine Synopse?"
+          title="Was ist eine Synopse?"
+        >
+          i
+        </button>
         <details class="lang-switch">
           <summary class="lang-switch__trigger" aria-label="Language" title="Language">
             <svg class="lang-switch__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -100,6 +123,7 @@
     </header>
 
     <section class="entry-intro" aria-labelledby="entry-title">
+      <p class="entry-intro__welcome" id="entry-welcome">Willkommen</p>
       <h2 class="entry-intro__title" id="entry-title">Die Gute Botschaft <i class="entry-intro__sub">aus vier Perspektiven</i></h2>
       <p class="entry-intro__text" id="entry-text">Lies eine Bibelstelle neben den anderen Evangelien.</p>
     </section>
@@ -119,6 +143,9 @@
                 autocomplete="off"
                 enterkeyhint="search"
               />
+              <button type="button" class="search-clear" id="q-clear" aria-label="Eingabe löschen" title="Eingabe löschen" hidden>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+              </button>
               <div class="search-assist" id="search-assist" hidden></div>
             </div>
           </div>
@@ -144,6 +171,7 @@
       </p>
     </footer>
   </div>
+
 
   <div class="fab-stack">
     <button type="button" class="scroll-top-fab" id="scroll-top-fab" aria-label="Nach oben scrollen" title="Nach oben">
@@ -348,6 +376,11 @@
   <script src="/js/synopse.translations.js"></script>
   <script src="/js/synopse.greek-tools.js"></script>
   <script src="/js/synopse.discover.js"></script>
+  <script src="/js/synopse.align.js"></script>
+  <script src="/js/synopse.parallel.js"></script>
+  <script src="/js/synopse.picker.js"></script>
+  <script src="/data/daily_synopsis.js"></script>
+  <script src="/js/synopse.shell.js"></script>
   <script src="/js/synopse.js"></script>
 </body>
 </html>

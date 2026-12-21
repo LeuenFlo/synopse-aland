@@ -120,6 +120,8 @@
     applyTheme(cur === "dark" ? "light" : "dark");
   }
 
+  window.SYNOPSE_THEME = { apply: applyTheme };
+
   function init() {
     disableHoverRulesForTouch();
     var stored = getStoredTheme();

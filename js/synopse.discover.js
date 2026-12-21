@@ -223,6 +223,8 @@
       // Startseite schon gezeigt? Dann den Knopf «Weitere» nachreichen.
       var root = document.querySelector("[data-discover-root]");
       if (root) root.outerHTML = renderCardsHtml();
+      var dailyHint = document.querySelector("[data-daily-hint]");
+      if (dailyHint) dailyHint.innerHTML = dailyHintHtml(dailyHint.getAttribute("data-daily-hint"));
     });
 
   function currentLang() {
@@ -278,7 +280,10 @@
     if (!obs || !obs.focus) return;
     Object.keys(obs.focus).forEach(function (cls) {
       var wanted = obs.focus[cls];
-      grid.querySelectorAll(".text-col." + cls + " .verse-line").forEach(function (line) {
+      /* lose Spalten oder zugeordnete Abschnitte (js/synopse.parallel.js) */
+      grid.querySelectorAll(
+        window.SYNOPSE_PARALLEL ? window.SYNOPSE_PARALLEL.linesSelector(cls) : ".text-col." + cls + " .verse-line",
+      ).forEach(function (line) {
         var addrEl = line.querySelector(".verse-addr");
         var addr = addrEl ? (addrEl.textContent || "").replace(/\s+/g, "") : "";
         if (wanted.indexOf(addr) !== -1) line.classList.add("verse-line--focus");
@@ -298,9 +303,100 @@
     if (next) next.focus({ preventScroll: true });
   });
 
+  /* ---------- Synopse des Tages: data/daily_synopsis.js, ein Ereignis pro Kalendertag ---------- */
+
+  var GOSPEL_KEYS = [
+    { cls: "mt", inKey: "in_matthew", refKey: "ref_matthew" },
+    { cls: "mk", inKey: "in_mark", refKey: "ref_mark" },
+    { cls: "lk", inKey: "in_luke", refKey: "ref_luke" },
+    { cls: "jn", inKey: "in_john", refKey: "ref_john" },
+  ];
+
+  function rowOfAland(alandNo) {
+    var rows = window.PARALLELS_DATA || [];
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].aland_no === +alandNo) return rows[i];
+    }
+    return null;
+  }
+
+  /** Ereignis für ein Datum (Ortszeit): Tag im Jahr als Stelle in der Liste, jedes Jahr dieselbe Folge. */
+  function dailyRow(date) {
+    var list = window.SYNOPSE_DAILY || [];
+    if (!list.length) return null;
+    var dayOfYear = Math.round(
+      (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(date.getFullYear(), 0, 1)) / 86400000,
+    );
+    return rowOfAland(list[dayOfYear % list.length]);
+  }
+
+  function formatRef(ref) {
+    return String(ref || "")
+      .trim()
+      .split(/\s+/)
+      .map(function (part) {
+        return part.replace(/\./g, ",").replace(/-/g, "–");
+      })
+      .join("; ");
+  }
+
+  function dailyHintHtml(alandNo) {
+    var obs = observationFor(alandNo);
+    if (!obs) return "";
+    return (
+      '<span class="daily__hint"><strong>' +
+      escapeHtml(t("home.discover.hintLabel", "Achte auf")) +
+      "</strong> " +
+      escapeHtml(obs.hint) +
+      "</span>"
+    );
+  }
+
+  function renderDailyHtml() {
+    var today = new Date();
+    var row = dailyRow(today);
+    if (!row) return "";
+    var i18n = window.SYNOPSE_I18N;
+    var title = i18n && typeof i18n.getRowTitle === "function" ? i18n.getRowTitle(row) : row.title_de || row.title;
+    var dateLabel = "";
+    try {
+      dateLabel = today.toLocaleDateString(currentLang() === "la" ? "de" : currentLang(), {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+      });
+    } catch (e) {
+      /* ignore */
+    }
+    var refs = GOSPEL_KEYS.filter(function (g) {
+      return row[g.inKey];
+    })
+      .map(function (g) {
+        return (
+          '<span class="daily__ref daily__ref--' + g.cls + '"><span class="daily__dot" aria-hidden="true"></span>' +
+          GOSPEL_SHORT[g.cls] + " " + escapeHtml(formatRef(row[g.refKey])) + "</span>"
+        );
+      })
+      .join("");
+    return (
+      '<section class="daily" aria-labelledby="daily-label">' +
+      '<a class="daily__card" href="/?p=' + row.aland_no + '" data-discover-aland="' + row.aland_no + '">' +
+      '<span class="daily__eyebrow"><span id="daily-label">' + escapeHtml(t("shell.daily", "Synopse des Tages")) + "</span>" +
+      (dateLabel ? '<span class="daily__date">' + escapeHtml(dateLabel) + "</span>" : "") +
+      "</span>" +
+      '<span class="daily__title">' + escapeHtml(title) + "</span>" +
+      '<span class="daily__refs">' + refs + "</span>" +
+      '<span data-daily-hint="' + row.aland_no + '">' + dailyHintHtml(row.aland_no) + "</span>" +
+      '<span class="daily__cta">' + escapeHtml(t("home.discover.cta", "Vergleichen")) + ' <span aria-hidden="true">→</span></span>' +
+      "</a></section>"
+    );
+  }
+
   /** Abschnitt mit Überschrift; bookmarksHtml (optional) wird als «Deine Merkliste» davor gesetzt. */
   function renderStartHtml(bookmarksHtml) {
-    var out = "";
+    var welcome = document.getElementById("entry-welcome");
+    if (welcome) welcome.textContent = t("shell.welcome", "Willkommen");
+    var out = renderDailyHtml();
     if (bookmarksHtml) {
       out +=
         '<section class="entry-block" aria-labelledby="entry-bookmarks-title">' +
@@ -310,8 +406,8 @@
     }
     out +=
       '<section class="entry-block" aria-labelledby="entry-try-title">' +
-      /* Überschrift nur sichtbar, wenn darüber die Merkliste steht; sonst beginnen die Beispiele direkt */
-      '<h2 class="entry-block__title' + (bookmarksHtml ? "" : " entry-block__title--hidden") + '" id="entry-try-title">' +
+      /* Überschrift nur sichtbar, wenn darüber etwas steht (Synopse des Tages, Merkliste) */
+      '<h2 class="entry-block__title' + (out ? "" : " entry-block__title--hidden") + '" id="entry-try-title">' +
       escapeHtml(t("home.discover.heading", "Zum Ausprobieren")) + "</h2>" +
       renderCardsHtml() +
       "</section>";

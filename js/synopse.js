@@ -567,16 +567,51 @@
     );
   }
 
+  function formatGospelList(labels) {
+    const lang = document.documentElement.lang || "de";
+    try {
+      if (lang !== "la" && typeof Intl !== "undefined" && Intl.ListFormat) {
+        return new Intl.ListFormat(lang, { style: "long", type: "conjunction" }).format(labels);
+      }
+    } catch (e) {
+      /* ignore */
+    }
+    return labels.length > 1 ? labels.slice(0, -1).join(", ") + " et " + labels[labels.length - 1] : labels.join("");
+  }
+
+  /** Zeile unter dem Ereignistitel: «Auch bei Matthäus und Lukas · vergleichen» oder «Nur bei Markus». */
   function renderDirectGospelEventActionContent(event, currentBookId) {
-    const labels = getDirectGospelComparisonLabels(event, currentBookId);
-    if (!labels.length) {
-      return '<span class="gospel-search-event__link-text">' + escapeHtml(t("js.goToEvent")) + "</span>";
+    const others = DIRECT_GOSPEL_WITNESS_KEYS.filter(function (item) {
+      return item.id !== currentBookId && !!(event && event[item.prop]);
+    });
+    if (!others.length) {
+      return (
+        '<span class="gospel-search-event__link-text">' +
+        escapeHtml(tOr("shell.onlyIn", "Nur bei {gospel}", { gospel: getBookLabel(currentBookId) })) +
+        "</span>"
+      );
     }
     return (
-      '<span class="gospel-search-event__link-text">' +
-      escapeHtml(t("js.compareWithLabel")) +
+      '<span class="gospel-search-event__link-dots" aria-hidden="true">' +
+      others
+        .map(function (item) {
+          return '<span class="gospel-dot ' + item.cls + '"></span>';
+        })
+        .join("") +
       "</span>" +
-      renderDirectGospelComparisonWitnesses(event, currentBookId)
+      '<span class="gospel-search-event__link-text">' +
+      escapeHtml(
+        tOr("shell.alsoIn", "Auch bei {gospels}", {
+          gospels: formatGospelList(
+            others.map(function (item) {
+              return getBookLabel(item.id);
+            }),
+          ),
+        }) +
+          " · " +
+          tOr("shell.compare", "vergleichen"),
+      ) +
+      ' <span aria-hidden="true">›</span></span>'
     );
   }
 
@@ -617,12 +652,10 @@
       '<h3 class="gospel-search-event__title">' +
       escapeHtml((event && event.title) || t("js.eventFallback")) +
       "</h3>" +
-      "</div>" +
-      '<div class="gospel-search-event__text">' +
-      renderDirectGospelParagraph(entries, targetVerse) +
-      "</div>" +
       (href
-        ? '<a class="gospel-search-event__link" href="' +
+        ? '<a class="gospel-search-event__link' +
+          (getDirectGospelComparisonLabels(event, currentBookId).length ? "" : " gospel-search-event__link--solo") +
+          '" href="' +
           escapeAttr(href) +
           '" data-aland-no="' +
           escapeAttr(String(event.alandNo || "")) +
@@ -630,6 +663,10 @@
           actionContent +
           "</a>"
         : "") +
+      "</div>" +
+      '<div class="gospel-search-event__text">' +
+      renderDirectGospelParagraph(entries, targetVerse) +
+      "</div>" +
       "</section>"
     );
   }
@@ -676,24 +713,274 @@
     return parts.join("");
   }
 
+  const GOSPEL_BOOK_ORDER = ["matthew", "mark", "luke", "john"];
+  const LAST_CHAPTER_STORAGE_KEY = "synopse-last-chapter";
+  let currentDirectGospelQuery = null;
+  let bookmarksViewActive = false;
+  let settingsViewActive = false;
+  const REOPEN_SETTINGS_KEY = "synopse-reopen-settings";
+  const UI_LANGUAGES = [
+    ["de", "Deutsch"],
+    ["en", "English"],
+    ["fr", "Français"],
+    ["it", "Italiano"],
+    ["es", "Español"],
+    ["el", "Ελληνικά"],
+    ["la", "Latina"],
+  ];
+
+  /** Seite «Einstellungen»: Darstellung, Sprache der Oberfläche, bevorzugter Lesetext. */
+  function renderSettingsView() {
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    const lang = i18n && typeof i18n.getLang === "function" ? i18n.getLang() : "de";
+    const check =
+      '<svg class="settings__check" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    function group(id, title, body) {
+      return (
+        '<section class="settings__group" aria-labelledby="settings-' +
+        id +
+        '"><h3 class="settings__label" id="settings-' +
+        id +
+        '">' +
+        escapeHtml(title) +
+        "</h3>" +
+        body +
+        "</section>"
+      );
+    }
+    const themeHtml =
+      '<div class="settings__segment" role="group">' +
+      [
+        ["light", tOr("shell.themeLight", "Hell")],
+        ["dark", tOr("shell.themeDark", "Dunkel")],
+      ]
+        .map(function (entry) {
+          const on = (entry[0] === "dark") === dark;
+          return (
+            '<button type="button" class="settings__segment-btn" data-set-theme="' +
+            entry[0] +
+            '" aria-pressed="' +
+            (on ? "true" : "false") +
+            '">' +
+            escapeHtml(entry[1]) +
+            "</button>"
+          );
+        })
+        .join("") +
+      "</div>";
+    const langHtml =
+      '<div class="settings__list">' +
+      UI_LANGUAGES.map(function (entry) {
+        const on = entry[0] === lang;
+        return (
+          '<button type="button" class="settings__row" data-set-lang="' +
+          entry[0] +
+          '" lang="' +
+          entry[0] +
+          '" aria-pressed="' +
+          (on ? "true" : "false") +
+          '"><span>' +
+          escapeHtml(entry[1]) +
+          "</span>" +
+          (on ? check : "") +
+          "</button>"
+        );
+      }).join("") +
+      "</div>";
+    const translationHtml =
+      '<div class="settings__list"><button type="button" class="settings__row" data-open-translation-picker aria-haspopup="dialog">' +
+      "<span>" +
+      escapeHtml(translationVerboseLabelForId(effectiveTranslationId("main"))) +
+      '</span><span class="settings__row-action">' +
+      escapeHtml(tOr("shell.change", "Ändern")) +
+      ' <span aria-hidden="true">›</span></span></button></div>';
+    return (
+      '<section class="settings" aria-labelledby="settings-title">' +
+      '<h2 class="settings__title" id="settings-title">' +
+      escapeHtml(tOr("shell.settings", "Einstellungen")) +
+      "</h2>" +
+      group("theme", tOr("shell.appearance", "Darstellung"), themeHtml) +
+      group("translation", tOr("shell.preferredTranslation", "Bevorzugte Bibelübersetzung"), translationHtml) +
+      group("lang", tOr("shell.language", "Sprache"), langHtml) +
+      "</section>"
+    );
+  }
+  let shell = null;
+
+  /** Übersetzung mit Rückfall, solange ein Schlüssel in einer Sprache fehlt. */
+  function tOr(key, fallback, vars) {
+    const value = t(key, vars);
+    return typeof value === "string" && value && value !== key ? value : fallback;
+  }
+
+  function getAdjacentChapter(query, step) {
+    if (!query) return null;
+    const books = getVerseSearchBooks();
+    let bookIndex = GOSPEL_BOOK_ORDER.indexOf(query.book);
+    if (bookIndex === -1) return null;
+    let chapter = query.chapter + step;
+    if (chapter < 1) {
+      bookIndex -= 1;
+      if (bookIndex < 0) return null;
+      const prevBook = books[GOSPEL_BOOK_ORDER[bookIndex]];
+      chapter = prevBook ? prevBook.maxChapter : 1;
+    } else {
+      const book = books[GOSPEL_BOOK_ORDER[bookIndex]];
+      if (book && chapter > book.maxChapter) {
+        bookIndex += 1;
+        if (bookIndex >= GOSPEL_BOOK_ORDER.length) return null;
+        chapter = 1;
+      }
+    }
+    return { book: GOSPEL_BOOK_ORDER[bookIndex], chapter: chapter, verse: 0 };
+  }
+
+  function renderChapterNav(query) {
+    const prev = getAdjacentChapter(query, -1);
+    const next = getAdjacentChapter(query, 1);
+    if (!prev && !next) return "";
+    return (
+      '<nav class="chapter-nav" aria-label="' +
+      escapeAttr(tOr("list.chapterNavigation", "Kapitel-Navigation")) +
+      '">' +
+      (prev
+        ? '<button type="button" class="chapter-nav__btn chapter-nav__btn--prev" data-goto-chapter="' +
+          escapeAttr(prev.book + ":" + prev.chapter) +
+          '"><span aria-hidden="true">‹</span> ' +
+          escapeHtml(formatDirectGospelQueryLabel(prev)) +
+          "</button>"
+        : "<span></span>") +
+      (next
+        ? '<button type="button" class="chapter-nav__btn chapter-nav__btn--next" data-goto-chapter="' +
+          escapeAttr(next.book + ":" + next.chapter) +
+          '">' +
+          escapeHtml(tOr("shell.next", "Weiter") + ": " + formatDirectGospelQueryLabel(next)) +
+          ' <span aria-hidden="true">›</span></button>'
+        : "") +
+      "</nav>"
+    );
+  }
+
+  function renderChapterEventsAside(query) {
+    const events = getDirectGospelChapterEvents(query);
+    if (!events.length) return "";
+    return (
+      '<aside class="chapter-events" aria-label="' +
+      escapeAttr(tOr("shell.inThisChapter", "In diesem Kapitel")) +
+      '">' +
+      '<h3 class="chapter-events__title">' +
+      escapeHtml(tOr("shell.inThisChapter", "In diesem Kapitel")) +
+      "</h3>" +
+      events
+        .map(function (event) {
+          const range =
+            query.chapter + "," + event.startVerse + (event.endVerse > event.startVerse ? "–" + event.endVerse : "");
+          const dots = DIRECT_GOSPEL_WITNESS_KEYS.filter(function (item) {
+            return !!event[item.prop];
+          })
+            .map(function (item) {
+              return '<span class="chapter-events__dot ' + item.cls + '"></span>';
+            })
+            .join("");
+          return (
+            '<a class="chapter-events__item" href="' +
+            escapeAttr(buildContextualPericopeUrl(event.alandNo)) +
+            '" data-aland-no="' +
+            escapeAttr(String(event.alandNo || "")) +
+            '">' +
+            '<span class="chapter-events__name">' +
+            escapeHtml(event.title || t("js.eventFallback")) +
+            "</span>" +
+            '<span class="chapter-events__meta">' +
+            escapeHtml(range) +
+            '<span class="chapter-events__dots" aria-hidden="true">' +
+            dots +
+            "</span></span>" +
+            "</a>"
+          );
+        })
+        .join("") +
+      "</aside>"
+    );
+  }
+
+  function rememberLastChapter(query) {
+    try {
+      localStorage.setItem(LAST_CHAPTER_STORAGE_KEY, query.book + ":" + query.chapter);
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function loadLastChapter() {
+    try {
+      const raw = String(localStorage.getItem(LAST_CHAPTER_STORAGE_KEY) || "").split(":");
+      const book = getVerseSearchBooks()[raw[0]];
+      const chapter = parseInt(raw[1], 10);
+      if (book && chapter >= 1 && chapter <= book.maxChapter) return { book: raw[0], chapter: chapter, verse: 0 };
+    } catch (e) {
+      /* ignore */
+    }
+    return { book: "matthew", chapter: 1, verse: 0 };
+  }
+
+  const CHAPTER_HEAD_ICONS = {
+    prev: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
+    next: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+    down: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  };
+
+  function renderChapterHeadStep(query, step) {
+    const target = getAdjacentChapter(query, step);
+    const dir = step > 0 ? "next" : "prev";
+    const cls = "chapter-head__step chapter-head__step--" + dir;
+    if (!target) return '<span class="' + cls + '" aria-hidden="true"></span>';
+    return (
+      '<button type="button" class="' +
+      cls +
+      '" data-goto-chapter="' +
+      escapeAttr(target.book + ":" + target.chapter) +
+      '" aria-label="' +
+      escapeAttr(
+        (step > 0 ? tOr("shell.next", "Weiter") : tOr("shell.previous", "Zurück")) +
+          ": " +
+          formatDirectGospelQueryLabel(target),
+      ) +
+      '">' +
+      CHAPTER_HEAD_ICONS[dir] +
+      "</button>"
+    );
+  }
+
   function renderDirectGospelResult(query, verses, translationId) {
     const title = formatDirectGospelQueryLabel({ book: query.book, chapter: query.chapter, verse: 0 });
     return (
+      '<div class="reading-layout">' +
       '<article class="gospel-search-result' +
       (translationIsSourceTextForId(translationId) ? " gospel-search-result--greek" : "") +
       '">' +
       '<header class="gospel-search-result__head">' +
-      '<div class="gospel-search-result__head-row">' +
+      '<div class="chapter-head">' +
+      renderChapterHeadStep(query, -1) +
       '<h2 class="gospel-search-result__title">' +
+      '<button type="button" class="chapter-head__title" data-open-book-picker aria-haspopup="dialog" title="' +
+      escapeAttr(tOr("shell.chooseChapter", "Kapitel wählen")) +
+      '">' +
       escapeHtml(title) +
+      CHAPTER_HEAD_ICONS.down +
+      "</button>" +
       "</h2>" +
+      renderChapterHeadStep(query, 1) +
       renderDirectGospelTranslationButton(translationVerboseLabelForId(translationId)) +
       "</div>" +
       "</header>" +
       '<div class="gospel-search-result__body">' +
       renderDirectGospelBody(query, verses) +
       "</div>" +
-      "</article>"
+      renderChapterNav(query) +
+      "</article>" +
+      renderChapterEventsAside(query) +
+      "</div>"
     );
   }
 
@@ -774,6 +1061,8 @@
           return;
         }
         listEl.innerHTML = renderDirectGospelResult(query, verses, translationId);
+        currentDirectGospelQuery = { book: query.book, chapter: query.chapter, verse: 0 };
+        rememberLastChapter(query);
         triggerListReveal();
         if (consumeDirectGospelTargetScroll(query)) {
           scrollToDirectGospelTarget(query);
@@ -1605,7 +1894,81 @@
     }
   }
 
+  /**
+   * Führt update() als View Transition aus: Der Ereignistitel wandert von fromEl
+   * zum Element, das getToEl() nach dem Update liefert; der Rest blendet über.
+   */
+  function runTitleTransition(update, fromEl, getToEl) {
+    const reducedMotion =
+      typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (typeof document.startViewTransition !== "function" || reducedMotion) {
+      update();
+      return;
+    }
+    const rootEl = document.documentElement;
+    if (fromEl) fromEl.style.viewTransitionName = "event-title";
+    rootEl.classList.add("is-view-transition");
+    let toEl = null;
+    const transition = document.startViewTransition(function () {
+      if (fromEl) fromEl.style.viewTransitionName = "";
+      update();
+      toEl = getToEl ? getToEl() : null;
+      if (toEl) toEl.style.viewTransitionName = "event-title";
+    });
+    transition.finished
+      .catch(function () {
+        /* übersprungene Transition */
+      })
+      .then(function () {
+        if (toEl) toEl.style.viewTransitionName = "";
+        rootEl.classList.remove("is-view-transition");
+      });
+  }
+
+  function findReadingTitleForAland(alandNo) {
+    if (!listEl || !alandNo) return null;
+    const link = listEl.querySelector('.gospel-search-event__link[data-aland-no="' + alandNo + '"]');
+    const section = link ? link.closest(".gospel-search-event") : null;
+    if (section) return section.querySelector(".gospel-search-event__title");
+    const card = listEl.querySelector('[data-discover-aland="' + alandNo + '"] .home-discover__title');
+    if (card) return card;
+    return listEl.querySelector('.row-wrap[data-aland-no="' + alandNo + '"] h2');
+  }
+
+  function isInViewport(el) {
+    if (!el) return false;
+    const rect = el.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < (window.innerHeight || 0);
+  }
+
+  function openCompareModalAnimated(row, focusSourceEl, titleEl) {
+    runTitleTransition(
+      function () {
+        openCompareModalForRow(row, focusSourceEl);
+      },
+      isInViewport(titleEl) ? titleEl : null,
+      function () {
+        return document.getElementById("compare-modal-title");
+      },
+    );
+  }
+
   function closeCompareModal() {
+    if (!compareModal || !compareModal.classList.contains("is-open")) return;
+    const row =
+      compareModalRowId === null
+        ? null
+        : data.find(function (x) {
+            return x.row_id === compareModalRowId;
+          });
+    const alandNo = row ? row.aland_no : 0;
+    runTitleTransition(closeCompareModalNow, document.getElementById("compare-modal-title"), function () {
+      const target = findReadingTitleForAland(alandNo);
+      return isInViewport(target) ? target : null;
+    });
+  }
+
+  function closeCompareModalNow() {
     if (!compareModal) return;
     closeTranslationPicker();
     const infoDlg = document.getElementById("translation-info-dialog");
@@ -2458,6 +2821,37 @@
     }
   });
 
+  function isCompactCompareLayout() {
+    return !!(window.matchMedia && window.matchMedia("(max-width: 720px)").matches);
+  }
+
+  /** Leitevangelium: das, aus dem man in der Leseansicht kommt (sonst das erste mit Text). */
+  function compareLeadGospelId() {
+    return document.body.classList.contains("is-direct-gospel-mode") && currentDirectGospelQuery
+      ? currentDirectGospelQuery.book
+      : "";
+  }
+
+  /**
+   * Baut die losen Spalten in zugeordnete Abschnitte um (js/synopse.parallel.js):
+   * am Handy Zeilen untereinander, sonst eine Tabelle mit einer Zeile je Abschnitt.
+   */
+  function layoutCompareGridParallel(grid, active) {
+    const parallel = window.SYNOPSE_PARALLEL;
+    if (!parallel) return false;
+    const columns = active.map(function (c) {
+      const witness = DIRECT_GOSPEL_WITNESS_KEYS.find(function (item) {
+        return item.id === c.id;
+      });
+      return { id: c.id, cls: c.cls, label: c.label, short: witness ? witness.label : c.label };
+    });
+    return parallel.layout(grid, columns, {
+      mode: isCompactCompareLayout() ? "rows" : "table",
+      preferredLeadId: compareLeadGospelId(),
+      label: tOr,
+    });
+  }
+
   async function fillCompareGrid(grid, r, which, options) {
     options = options || {};
     const tid = effectiveTranslationId(which);
@@ -2517,7 +2911,11 @@
         typeof greekCompareTools.suppressesVerseMarkers === "function" &&
         greekCompareTools.suppressesVerseMarkers(which)
       );
-      const markerMap = verseMarkersEnabled && !suppressVerseMarkers ? await getVerseMarkerMap(r, tid, which) : null;
+      /* Im Vergleichsfenster stehen die Parallelen abschnittsweise zugeordnet (Zeilen oder Tabelle) */
+      const alignParallels = which === "modal" && n >= 2 && !useGreekEnhancedMode;
+      /* Zugeordnete Abschnitte zeigen schon, was zusammengehört: dort keine Farbmarken für ähnliche Verse */
+      const markerMap =
+        verseMarkersEnabled && !suppressVerseMarkers && !alignParallels ? await getVerseMarkerMap(r, tid, which) : null;
 
       const colMeta = compareColumnMetaHtmlForTranslation(tid);
       const columnHtml = await Promise.all(
@@ -2540,7 +2938,7 @@
       );
       if (!isCompareRowActive(r, which)) return;
       const pairIds =
-        n > 2
+        n > 2 && !(alignParallels && isCompactCompareLayout())
           ? comparePairFor(
               active,
               columnHtml.map(function (html) {
@@ -2558,6 +2956,11 @@
         grid.querySelectorAll(".text-col[data-gospel]").forEach(function (col) {
           col.classList.toggle("is-paired", pairIds.indexOf(col.getAttribute("data-gospel")) !== -1);
         });
+      }
+      grid.classList.remove("compare-grid--parallel", "par-show-diff");
+      if (alignParallels && layoutCompareGridParallel(grid, active)) {
+        const picker = grid.querySelector(".compare-pair-picker");
+        if (picker) picker.remove();
       }
       grid.dataset.filled = "1";
       if (which === "modal" && window.SYNOPSE_DISCOVER) window.SYNOPSE_DISCOVER.markFocus(grid, r.aland_no);
@@ -2863,6 +3266,11 @@
   let chapterChoiceCollapsed = false;
 
   function filter() {
+    runFilter();
+    if (shell) shell.sync();
+  }
+
+  function runFilter() {
     if (!listEl) return;
     const requestSeq = ++filterRequestSeq;
     const qEl = document.getElementById("q");
@@ -2882,8 +3290,10 @@
           }
         : null;
     /* Handy: nach Antippen eines Kapitels die Kapitelwahl ausblenden (Platz für die Ergebnisse) */
+    /* Leseansicht: Kapitel wählt man im Fenster (Klick auf den Kapiteltitel); die Chips nur beim Tippen im Suchfeld */
+    const hideChapterChoice = directGospelQuery ? document.activeElement !== qEl : chapterChoiceCollapsed;
     renderSearchAssist(
-      chapterChoiceCollapsed && searchAssistState && searchAssistState.mode === "chapters" ? null : searchAssistState,
+      hideChapterChoice && searchAssistState && searchAssistState.mode === "chapters" ? null : searchAssistState,
     );
     const sec = activeSection;
     const explorerTopic = explorerTopicById.get(explorerActiveTopicId) || null;
@@ -2929,18 +3339,37 @@
         listEl.innerHTML = renderFilterLanding();
       } else if (searchAssistState && searchAssistState.mode === "chapters" && !verseQuery) {
         listEl.innerHTML = '<div class="empty">' + t("js.chooseChapterToSeeEvents") + "</div>";
+      } else if (settingsViewActive) {
+        if (countEl) countEl.textContent = "";
+        listEl.innerHTML = renderSettingsView();
+      } else if (bookmarksViewActive) {
+        /* Eigene Ansicht «Merkliste» (Menü), nicht mehr auf der Startseite */
+        if (countEl) countEl.textContent = "";
+        listEl.innerHTML =
+          '<section class="entry-block bookmarks-view" aria-labelledby="bookmarks-view-title">' +
+          '<h2 class="entry-block__title" id="bookmarks-view-title">' +
+          escapeHtml(t("js.yourBookmarks")) +
+          "</h2>" +
+          (favoriteRows.length
+            ? '<div class="list">' +
+              favoriteRows
+                .map(function (row) {
+                  return renderRow(row, { verseQuery: verseQuery, verseCache: verseSnippetCache });
+                })
+                .join("") +
+              "</div>"
+            : '<p class="bookmarks-view__empty">' +
+              escapeHtml(
+                tOr(
+                  "shell.bookmarksEmpty",
+                  "Noch nichts gemerkt. Im Vergleich legst du ein Ereignis mit «Merken» hier ab.",
+                ),
+              ) +
+              "</p>") +
+          "</section>";
       } else if (window.SYNOPSE_DISCOVER) {
         if (countEl) countEl.textContent = "";
-        const bookmarksHtml = favoriteRows.length
-          ? '<div class="list">' +
-            favoriteRows
-              .map(function (row) {
-                return renderRow(row, { verseQuery: verseQuery, verseCache: verseSnippetCache });
-              })
-              .join("") +
-            "</div>"
-          : "";
-        listEl.innerHTML = window.SYNOPSE_DISCOVER.renderStartHtml(bookmarksHtml);
+        listEl.innerHTML = window.SYNOPSE_DISCOVER.renderStartHtml("");
       } else if (favoriteRows.length) {
         listEl.innerHTML = favoriteRows.map(function (row) {
           return renderRow(row, { verseQuery: verseQuery, verseCache: verseSnippetCache });
@@ -3090,10 +3519,12 @@
         const row = Number.isNaN(alandNo) ? null : rowByAlandNo.get(alandNo);
         if (!row) return;
         e.preventDefault();
-        openCompareModalForRow(row, discoverCard);
+        openCompareModalAnimated(row, discoverCard, discoverCard.querySelector(".home-discover__title, .daily__title"));
         return;
       }
-      const synopsisLink = e.target.closest(".gospel-search-event__link[data-aland-no]");
+      const synopsisLink = e.target.closest(
+        ".gospel-search-event__link[data-aland-no], .chapter-events__item[data-aland-no]",
+      );
       if (synopsisLink) {
         const isModifiedClick = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
         if (isModifiedClick) return;
@@ -3101,7 +3532,7 @@
         const row = Number.isNaN(alandNo) ? null : rowByAlandNo.get(alandNo);
         if (!row) return;
         e.preventDefault();
-        openCompareModalForRow(row, synopsisLink);
+        openCompareModalAnimated(row, synopsisLink, findReadingTitleForAland(alandNo));
         return;
       }
 
@@ -3109,7 +3540,10 @@
       if (!head) return;
       const wrap = head.closest(".row-wrap");
       if (!wrap) return;
-      openCompareModal(wrap);
+      const wrapRow = data.find(function (x) {
+        return x.row_id === +wrap.dataset.rowId;
+      });
+      if (wrapRow) openCompareModalAnimated(wrapRow, wrap, wrap.querySelector("h2"));
     });
 
     listEl.addEventListener("keydown", (e) => {
@@ -3140,6 +3574,8 @@
     }
 
     qInput.addEventListener("input", function () {
+      bookmarksViewActive = false;
+      settingsViewActive = false;
       clearContextQueryParamsFromUrl();
       clearPericopeDeepLinkWithoutFiltering();
       clearExplorerSelectionWithoutFiltering();
@@ -3187,8 +3623,8 @@
         if (!book || !chapter) return;
         qInput.value = book.label + " " + chapter;
         chapterChoiceCollapsed = !!(window.matchMedia && window.matchMedia("(max-width: 720px)").matches);
-        filter();
         qInput.blur();
+        filter();
         return;
       }
       const bookBtn = e.target.closest("[data-search-assist-book]");
@@ -3245,8 +3681,158 @@
     });
   }
 
+  function isPhoneLayout() {
+    return !!(window.matchMedia && window.matchMedia("(max-width: 720px)").matches);
+  }
+
+  function resetListContext() {
+    clearContextQueryParamsFromUrl();
+    clearPericopeDeepLinkWithoutFiltering();
+    clearExplorerSelectionWithoutFiltering();
+    clearVerseQueryWithoutFiltering();
+  }
+
+  function getCurrentView() {
+    if (document.body.classList.contains("is-direct-gospel-mode")) return "read";
+    if (settingsViewActive) return "settings";
+    if (bookmarksViewActive) return "bookmarks";
+    return qInput && qInput.value.trim() ? "search" : "discover";
+  }
+
+  /** Öffnet ein Kapitel in der Leseansicht; direction ("next" | "prev") steuert die Einblendung. */
+  function gotoChapter(target, direction) {
+    const book = target ? getVerseSearchBooks()[target.book] : null;
+    if (!book || !qInput || !listEl) return;
+    bookmarksViewActive = false;
+    settingsViewActive = false;
+    resetListContext();
+    qInput.value = book.label + " " + target.chapter;
+    chapterChoiceCollapsed = isPhoneLayout();
+    if (direction) listEl.dataset.slide = direction;
+    else delete listEl.dataset.slide;
+    filter();
+    qInput.blur();
+    window.scrollTo(0, 0);
+  }
+
+  function stepChapter(step) {
+    const target = getAdjacentChapter(currentDirectGospelQuery, step);
+    if (target) gotoChapter(target, step > 0 ? "next" : "prev");
+  }
+
+  function navigateTo(view) {
+    if (!qInput || !listEl) return;
+    if (view === "read") {
+      if (getCurrentView() !== "read") gotoChapter(loadLastChapter(), "");
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    bookmarksViewActive = view === "bookmarks";
+    settingsViewActive = view === "settings";
+    if (view === "search") {
+      if (getCurrentView() === "read") qInput.value = "";
+      filter();
+      window.scrollTo(0, 0);
+      qInput.focus();
+      return;
+    }
+    resetListContext();
+    qInput.value = "";
+    delete listEl.dataset.slide;
+    filter();
+    window.scrollTo(0, 0);
+  }
+
+  /* Buch- und Kapitelwahl (js/synopse.picker.js): öffnet sich über den Kapiteltitel */
+  const bookPicker =
+    window.SYNOPSE_PICKER && typeof window.SYNOPSE_PICKER.createPicker === "function"
+      ? window.SYNOPSE_PICKER.createPicker({
+          label: tOr,
+          getBooks: function () {
+            const books = getVerseSearchBooks();
+            return DIRECT_GOSPEL_WITNESS_KEYS.filter(function (item) {
+              return !!books[item.id];
+            }).map(function (item) {
+              return { id: item.id, cls: item.cls, label: books[item.id].label, maxChapter: books[item.id].maxChapter };
+            });
+          },
+          getCurrent: function () {
+            return getCurrentView() === "read" ? currentDirectGospelQuery : loadLastChapter();
+          },
+          onPick: function (bookId, chapter) {
+            gotoChapter({ book: bookId, chapter: chapter }, "");
+          },
+        })
+      : null;
+
+  document.addEventListener("click", function (e) {
+    if (bookPicker && e.target.closest("[data-open-book-picker]")) {
+      bookPicker.open();
+      return;
+    }
+    const themeBtn = e.target.closest("[data-set-theme]");
+    if (themeBtn && window.SYNOPSE_THEME) {
+      window.SYNOPSE_THEME.apply(themeBtn.getAttribute("data-set-theme"));
+      if (settingsViewActive) filter();
+      return;
+    }
+    const langBtn = e.target.closest("[data-set-lang]");
+    if (langBtn && i18n && typeof i18n.setLang === "function") {
+      /* setLang lädt die Seite neu; danach wieder die Einstellungen zeigen */
+      try {
+        sessionStorage.setItem(REOPEN_SETTINGS_KEY, "1");
+      } catch (err) {
+        /* ignore */
+      }
+      i18n.setLang(langBtn.getAttribute("data-set-lang"));
+    }
+  });
+
+  if (listEl && window.SYNOPSE_SHELL && typeof window.SYNOPSE_SHELL.createShell === "function") {
+    shell = window.SYNOPSE_SHELL.createShell({
+      searchInput: qInput,
+      swipeArea: listEl,
+      label: tOr,
+      getView: getCurrentView,
+      onNavigate: navigateTo,
+      onClearSearch: function () {
+        bookmarksViewActive = false;
+        settingsViewActive = false;
+        resetListContext();
+        qInput.value = "";
+        chapterChoiceCollapsed = false;
+        filter();
+        qInput.focus();
+      },
+      onGotoChapter: function (bookId, chapter, direction) {
+        gotoChapter({ book: bookId, chapter: chapter }, direction);
+      },
+      onStepChapter: stepChapter,
+      canStepChapter: function () {
+        return (
+          getCurrentView() === "read" &&
+          !(compareModal && compareModal.classList.contains("is-open")) &&
+          !(translationPickerOverlay && !translationPickerOverlay.hidden)
+        );
+      },
+      onLayoutChange: function () {
+        if (compareModal && compareModal.classList.contains("is-open") && compareModalRowId !== null) {
+          refillCompareGrid("modal", { skipSwap: true });
+        }
+      },
+    });
+  }
+
   const DEFAULT_ALAND_NO = 18;
   if (listEl) {
+    try {
+      if (sessionStorage.getItem(REOPEN_SETTINGS_KEY)) {
+        sessionStorage.removeItem(REOPEN_SETTINGS_KEY);
+        settingsViewActive = true;
+      }
+    } catch (e) {
+      /* ignore */
+    }
     try {
       if (consumeDirectGospelScrollHash()) {
         directGospelTargetScrollRequested = true;

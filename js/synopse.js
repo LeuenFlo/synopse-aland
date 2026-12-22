@@ -3526,6 +3526,18 @@
 
     const searchTerms = textQuery ? buildSearchTerms(textQuery) : null;
     const scores = new Map();
+    /* Rang des Titels: Ereignistitel vor Abschnitt (Unterzeile) und Bibelstellen */
+    const titleRanks = new Map();
+    const escapedQuery = textQuery ? textQuery.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : "";
+    const wordStartPattern = textQuery ? new RegExp("(^|[^a-z0-9])" + escapedQuery) : null;
+    const wholeWordPattern = textQuery ? new RegExp("(^|[^a-z0-9])" + escapedQuery + "([^a-z0-9]|$)") : null;
+    function titleRankOf(r) {
+      const titleHay = normalizeSearchToken([r.title, r.title_de, getRowTitle(r)].join(" "));
+      if (wholeWordPattern.test(titleHay)) return 4;
+      if (wordStartPattern.test(titleHay)) return 3;
+      if (titleHay.includes(textQuery)) return 2;
+      return scoreSearchRow(titleHay, searchTerms) >= 100 ? 1 : 0;
+    }
     let usedFuzzy = false;
     const candidates = data.filter((r) => {
       if (!matchesPreset(r, activePreset)) return false;
@@ -3551,10 +3563,14 @@
       );
       if (hay.includes(textQuery)) {
         scores.set(r, 1000);
+        titleRanks.set(r, titleRankOf(r));
         return true;
       }
       const score = scoreSearchRow(hay, searchTerms);
-      if (score > 0) scores.set(r, score);
+      if (score > 0) {
+        scores.set(r, score);
+        titleRanks.set(r, titleRankOf(r));
+      }
       return score > 0;
     });
     let out = candidates;
@@ -3586,7 +3602,11 @@
           return { r: r, i: i };
         })
         .sort(function (a, b) {
-          return (scores.get(b.r) || 0) - (scores.get(a.r) || 0) || a.i - b.i;
+          return (
+            (titleRanks.get(b.r) || 0) - (titleRanks.get(a.r) || 0) ||
+            (scores.get(b.r) || 0) - (scores.get(a.r) || 0) ||
+            a.i - b.i
+          );
         })
         .map(function (x) {
           return x.r;

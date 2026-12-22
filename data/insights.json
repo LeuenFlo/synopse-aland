@@ -465,7 +465,7 @@
     "card": null
   },
   "8": {
-    "hint": "die Besucher: Bei Matthäus kommen Weise aus dem Osten, geführt von einem Stern, finden das Kind in einem Haus und bringen Gold, Weihrauch und Myrrhe. Bei Lukas kommen Hirten vom Feld, geschickt von einem Engel, und finden das Kind in der Krippe.",
+    "hint": "die Besucher: Bei Matthäus kommen Weise aus dem Osten, fragen zuerst in Jerusalem nach dem neugeborenen König und werden dann vom Stern nach Bethlehem geführt. Sie finden das Kind in einem Haus und bringen Gold, Weihrauch und Myrrhe. Bei Lukas kommen Hirten vom Feld, geschickt von einem Engel, und finden das Kind in der Krippe.",
     "focus": {
       "mt": [
         "2,1",
@@ -498,7 +498,7 @@
     }
   },
   "13": {
-    "hint": "die Stimme in der Wüste: Bei Matthäus, Markus und Lukas bezieht der Erzähler das Jesajawort auf Johannes. Bei Johannes sagt der Täufer es selbst von sich. Lukas datiert das Auftreten genau nach Kaiser und Fürsten. Spätere Handschriften lesen bei Markus statt «Jesaja» «die Propheten», und manche ältere Übersetzungen folgen ihnen.",
+    "hint": "die Stimme in der Wüste: Bei Matthäus, Markus und Lukas bezieht der Erzähler das Jesajawort auf Johannes. Bei Johannes sagt der Täufer es selbst von sich. Lukas datiert das Auftreten genau nach Kaiser und Fürsten. Spätere Handschriften lesen bei Markus statt «Jesaja» «die Propheten», und manche ältere Übersetzungen folgen ihnen. Nur Lukas führt das Jesajawort weiter, bis alle Menschen «das Heil Gottes sehen».",
     "focus": {
       "mt": [
         "3,3"
@@ -508,7 +508,8 @@
       ],
       "lk": [
         "3,1",
-        "3,4"
+        "3,4",
+        "3,6"
       ],
       "jn": [
         "1,23"
@@ -603,7 +604,7 @@
     }
   },
   "32": {
-    "hint": "die erste Botschaft: Bei Matthäus ist das Himmelreich nahe, bei Markus das Reich Gottes, und nur Markus fügt an, die Zeit sei erfüllt und man solle an die gute Botschaft glauben. Lukas nennt keinen Wortlaut, nur dass alle Jesus lobten. Matthäus erzählt dazu den Umzug nach Kapernaum mit einem Jesajawort.",
+    "hint": "die erste Botschaft: Bei Matthäus ist das Himmelreich nahe, bei Markus das Reich Gottes, und nur Markus fügt an, die Zeit sei erfüllt und man solle an die gute Botschaft glauben. Lukas nennt keinen Wortlaut, nur dass alle Jesus lobten. Matthäus erzählt dazu den Umzug nach Kapernaum mit einem Jesajawort. Johannes sagt schon hier, dass ein Prophet in seiner Heimat keine Anerkennung findet; die anderen bringen dieses Wort erst in Nazareth (Nr. 33).",
     "focus": {
       "mt": [
         "4,13",
@@ -685,7 +686,7 @@
     "same": [
       87
     ],
-    "hint": "die Heilung: Bei Matthäus berührt Jesus ihre Hand, bei Markus fasst er sie bei der Hand und richtet sie auf. Bei Lukas tritt er zu ihr und spricht das Fieber streng an (ἐπετίμησεν), mit demselben Wort, mit dem er kurz zuvor den unreinen Geist zum Schweigen bringt.",
+    "hint": "die Heilung: Bei Matthäus und Markus nimmt Jesus die Frau bei der Hand, nur Markus sagt, dass er sie aufrichtet. Bei Lukas berührt er sie nicht: Er beugt sich über sie und bedroht das Fieber, mit demselben Wort, mit dem er kurz zuvor den unreinen Geist bedroht hat (Lk 4,35).",
     "focus": {
       "mt": [
         "8,15"
@@ -724,7 +725,7 @@
     "note": "Gegensatz «alle bringen / viele geheilt» (Mk) gegen «viele bringen / alle geheilt» (Mt) bewusst weggelassen: Luther 1912 übersetzt beide Stellen mit «allerlei»."
   },
   "39": {
-    "hint": "wer Jesus sucht: Bei Markus betet Jesus allein im Dunkeln, und Simon und die andern eilen ihm nach. Bei Lukas sucht ihn die Volksmenge und will ihn festhalten. Bei Markus sagt Jesus, dazu sei er ausgegangen (ἐξῆλθον), bei Lukas, dazu sei er gesandt (ἀπεστάλην).",
+    "hint": "wer Jesus sucht: Bei Markus betet Jesus allein im Dunkeln, und Simon und die andern eilen ihm nach. Bei Lukas sucht ihn die Volksmenge und will ihn festhalten. Bei Markus sagt Jesus, dazu sei er ausgezogen (ἐξῆλθον), bei Lukas, dazu sei er gesandt (ἀπεστάλην).",
     "focus": {
       "mk": [
         "1,35",
@@ -776,7 +777,7 @@
     "same": [
       92
     ],
-    "hint": "den Weg zu Jesus: Bei Markus decken die Träger das Dach ab und brechen eine Öffnung hinein, bei Lukas lassen sie den Mann durch die Ziegel hinab. Matthäus erwähnt das Dach gar nicht. Und am Schluss: Bei Matthäus loben die Leute Gott, dass er solche Vollmacht «den Menschen» gegeben hat.",
+    "hint": "den Weg zu Jesus: Bei Markus decken die Träger das Dach ab und brechen eine Öffnung hinein, bei Lukas lassen sie den Mann durch die Ziegel hinab. Matthäus erwähnt das Dach gar nicht. Und am Schluss: Bei Matthäus loben die Leute Gott, dass er solche Vollmacht «den Menschen» gegeben hat. Johannes erzählt eine ganz andere Heilung am Teich Bethesda, doch Jesus sagt dort fast dasselbe: «Steh auf, nimm dein Bett» (Joh 5,8).",
     "focus": {
       "mt": [
         "9,2",
@@ -787,6 +788,9 @@
       ],
       "lk": [
         "5,19"
+      ],
+      "jn": [
+        "5,8"
       ]
     },
     "card": {
@@ -840,7 +844,7 @@
     "same": [
       112
     ],
-    "hint": "wer die Frage stellt: Bei Matthäus fragen die Gegner Jesus, ob man am Sabbat heilen darf, bei Markus und Lukas stellt Jesus selbst die Frage. Nur Markus erzählt, dass Jesus sie voll Zorn und betrübt über ihre Herzenshärte ansah. Nur Lukas sagt, dass es die rechte Hand war (bei Menge: der rechte Arm).",
+    "hint": "wer die Frage stellt: Bei Matthäus fragen die Gegner Jesus, ob man am Sabbat heilen darf, bei Markus und Lukas stellt Jesus selbst die Frage. Nur Markus erzählt, dass Jesus sie voll Zorn und betrübt über die Verstocktheit ihres Herzens ansah; manche Übersetzungen ergänzen das Wort «zornig» bei Lukas in Klammern. Nur Lukas sagt, dass es die rechte Hand war (bei Menge: der rechte Arm).",
     "focus": {
       "mt": [
         "12,10"
@@ -918,7 +922,7 @@
     "same": [
       218
     ],
-    "hint": "die Anwendung: Nur Matthäus sagt «Ihr seid das Salz der Erde». Markus schliesst mit der Mahnung, Salz in sich zu haben und Frieden untereinander zu halten. Lukas sagt, das fade Salz tauge nicht einmal für den Acker oder den Misthaufen. Bei Markus fehlt ein Teil von Vers 49 in alten Handschriften.",
+    "hint": "die Anwendung: Nur Matthäus sagt «Ihr seid das Salz der Erde». Markus schliesst mit der Mahnung, Salz in sich zu haben und Frieden untereinander zu halten. Lukas sagt, das fade Salz tauge nicht einmal für den Acker oder den Düngerhaufen. Bei Markus fehlt ein Teil von Vers 49 in alten Handschriften.",
     "focus": {
       "mt": [
         "5,13"
@@ -934,7 +938,7 @@
     "card": null
   },
   "53": {
-    "hint": "den Anfang: Nur Matthäus sagt «Ihr seid das Licht der Welt» und spricht von der Stadt auf dem Berg und den guten Werken. Markus und Lukas haben nur das Bild von der Lampe, die man nicht versteckt, und nennen neben dem Gefäss auch das Bett als Versteck.",
+    "hint": "den Anfang: Nur Matthäus sagt «Ihr seid das Licht der Welt» und spricht von der Stadt auf dem Berg und den guten Werken. Markus und Lukas haben nur das Bild von der Lampe, die man nicht versteckt. Als Versteck nennen sie neben dem Scheffel (Markus) oder dem Gefäss (Lukas) auch das Bett.",
     "focus": {
       "mt": [
         "5,14",
@@ -995,7 +999,7 @@
     "note": "πορνείας: Menge/Zürcher «Unzucht», Elberfelder «Hurerei», Luther 1912 «Ehebruch»; darum kein Zitat. Karte entfernt: Thema doppelt mit einer anderen Karte."
   },
   "58": {
-    "hint": "die Reihenfolge der Kleider: Bei Matthäus will dir jemand vor Gericht das Untergewand nehmen, und du gibst ihm auch den Mantel. Bei Lukas nimmt dir jemand den Mantel, und du verweigerst ihm auch das Untergewand nicht. Nur Matthäus nennt die rechte Wange und die zweite Meile.",
+    "hint": "die Reihenfolge der Kleider: Bei Matthäus will dir jemand vor Gericht den Rock (das Untergewand) nehmen, und du überlässt ihm auch den Mantel. Bei Lukas nimmt dir jemand den Mantel weg, und du verweigerst ihm auch den Rock nicht. Nur Matthäus nennt die rechte Wange und die zweite Meile.",
     "focus": {
       "mt": [
         "5,39",
@@ -1161,7 +1165,7 @@
     "card": null
   },
   "72": {
-    "hint": "den Anlass: Bei Lukas fragt jemand, ob nur wenige gerettet werden. Matthäus stellt zwei Eingänge und zwei Wege gegenüber, einen breiten ins Verderben und einen schmalen ins Leben. Bei Lukas gibt es nur den engen Eingang, und Jesus sagt, viele würden hineinwollen und es nicht schaffen.",
+    "hint": "den Anlass: Bei Lukas fragt jemand, ob nur wenige gerettet werden. Matthäus stellt zwei Pforten und zwei Wege gegenüber, einen breiten ins Verderben und einen schmalen ins Leben. Bei Lukas gibt es nur die enge Pforte, und Jesus sagt, viele würden hineinwollen und es nicht schaffen.",
     "focus": {
       "mt": [
         "7,13",
@@ -1181,11 +1185,12 @@
     "same": [
       82
     ],
-    "hint": "die Anwendung: Bei Matthäus warnt das Bild vom Baum und seinen Früchten vor falschen Propheten, die harmlos wie Schafe auftreten. Nur Matthäus sagt, ein Baum ohne gute Früchte werde abgehauen und ins Feuer geworfen. Bei Lukas ist es eine allgemeine Regel: Der Mund redet, wovon das Herz voll ist.",
+    "hint": "die zwei Stellen bei Matthäus: In der Bergpredigt warnt das Bild vom Baum vor falschen Propheten in Schafskleidern, später richtet es sich gegen die Pharisäer, mit dem Satz, dass der Mund redet, wovon das Herz voll ist. Lukas hat beides in einem Stück. Der Satz vom Baum, der abgehauen und ins Feuer geworfen wird (Mt 7,19), ist wörtlich der des Täufers (Mt 3,10, Nr. 14).",
     "focus": {
       "mt": [
         "7,15",
-        "7,19"
+        "7,19",
+        "12,34"
       ],
       "lk": [
         "6,45"

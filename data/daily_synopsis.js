@@ -24,3 +24,20 @@ window.SYNOPSE_DAILY = [
   120, 66, 118, 313, 59, 55, 294, 50, 125, 276, 309, 330, 147, 75, 229, 348, 109, 266, 345, 340,
   256, 291, 286, 8, 37, 346,
 ];
+
+/**
+ * Schaufenster: die 48 spannendsten Vergleiche (48 = 6 × 8 Karten pro «Weitere Beispiele»).
+ * - «Zum Ausprobieren» auf der Startseite zeigt genau diese, in dieser Reihenfolge
+ *   (die ersten 12 sind die Karten aus js/synopse.discover.js, die übrigen haben ihre Karte in data/insights.json).
+ * - Die «Synopse des Tages» läuft ab dem Startdatum jeden Tag eine weiter und beginnt nach 48 Tagen von vorn.
+ *   Solange diese Liste gesetzt ist, wird SYNOPSE_DAILY oben nicht verwendet.
+ */
+window.SYNOPSE_SHOWCASE = {
+  start: "2026-12-22",
+  alands: [
+    347, 352, 6, 185, 25, 333, 264, 254, 18, 51, 85, 123,
+    8, 158, 147, 269, 311, 343, 44, 114, 346, 91, 353, 307,
+    43, 90, 330, 344, 49, 146, 20, 331, 95, 172, 33, 348,
+    182, 50, 119, 266, 37, 144, 103, 117, 30, 70, 163, 142,
+  ],
+};

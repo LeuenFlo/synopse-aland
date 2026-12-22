@@ -142,6 +142,26 @@
     }).filter(function (c) {
       return c.title;
     });
+    /* Schaufenster gesetzt: nur diese Ereignisse, in seiner Reihenfolge */
+    var showcase = window.SYNOPSE_SHOWCASE && window.SYNOPSE_SHOWCASE.alands;
+    if (showcase && showcase.length) {
+      var byAland = Object.create(null);
+      pool.forEach(function (c) {
+        byAland[c.aland] = c;
+      });
+      var ordered = [];
+      showcase.forEach(function (aland) {
+        if (byAland[aland]) {
+          ordered.push(byAland[aland]);
+          return;
+        }
+        var item = insights && currentLang() === "de" ? insights[String(aland)] : null;
+        if (item && item.card && item.card.title) {
+          ordered.push({ aland: aland, gospels: gospelsOfAland(aland), title: item.card.title, text: item.card.text || "", quotes: "" });
+        }
+      });
+      return ordered;
+    }
     if (insights && currentLang() === "de") {
       var seen = Object.create(null);
       CARDS.forEach(function (c) {
@@ -335,6 +355,16 @@
 
   /** Ereignis für ein Datum (Ortszeit): Tag im Jahr als Stelle in der Liste, jedes Jahr dieselbe Folge. */
   function dailyRow(date) {
+    /* Schaufenster (data/daily_synopsis.js): ab dem Startdatum jeden Tag das nächste, dann von vorn */
+    var showcase = window.SYNOPSE_SHOWCASE;
+    if (showcase && showcase.start && showcase.alands && showcase.alands.length) {
+      var p = String(showcase.start).split("-");
+      var dayIndex = Math.round(
+        (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(+p[0], +p[1] - 1, +p[2])) / 86400000,
+      );
+      var n = showcase.alands.length;
+      return rowOfAland(showcase.alands[((dayIndex % n) + n) % n]);
+    }
     var list = window.SYNOPSE_DAILY || [];
     if (!list.length) return null;
     var dayOfYear = Math.round(

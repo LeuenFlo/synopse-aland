@@ -3728,19 +3728,23 @@
 
     syncSearchPlaceholder();
 
-    /* Tippender Platzhalter: zeigt im leeren Suchfeld abwechselnd Beispiele (Stelle, Kapitel, Geschichte).
+    /* Tippender Platzhalter: zeigt im leeren Suchfeld abwechselnd Beispiele (Stelle oder Geschichte).
+     * Nur Stellen, an denen der Vergleich etwas zeigt: letzte Worte, Vaterunser, Engel am Grab, Stammbaum,
+     * Petrusbekenntnis, Kreuzesinschrift usw. (alle aus dem Schaufenster in data/daily_synopsis.js).
      * Nur Deutsch, nur ohne «Bewegung reduzieren»; hält an, solange das Feld fokussiert oder gefüllt ist. */
     const TYPING_EXAMPLES = [
-      "Joh 3,16",
+      "Mt 27,46",
       "Vaterunser",
-      "Lukas 15",
-      "Sämann",
-      "Mk 4,35",
-      "Auf dem Wasser gehen",
-      "Matthäus 5",
-      "Emmaus",
-      "Lk 2,1",
+      "Mk 16,5",
+      "Seligpreisungen",
+      "Lk 3,23",
+      "Tempelreinigung",
+      "Mt 16,16",
       "Bartimäus",
+      "Joh 19,19",
+      "Verleugnung",
+      "Taufe Jesu",
+      "Hauptmann von Kapernaum",
     ];
     const reducedMotionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
     let typingTimer = 0;

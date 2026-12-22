@@ -3727,6 +3727,126 @@
     }
 
     syncSearchPlaceholder();
+
+    /* Tippender Platzhalter: zeigt im leeren Suchfeld abwechselnd Beispiele (Stelle, Kapitel, Geschichte).
+     * Nur Deutsch, nur ohne «Bewegung reduzieren»; hält an, solange das Feld fokussiert oder gefüllt ist. */
+    const TYPING_EXAMPLES = [
+      "Joh 3,16",
+      "Vaterunser",
+      "Lukas 15",
+      "Sämann",
+      "Mk 4,35",
+      "Auf dem Wasser gehen",
+      "Matthäus 5",
+      "Emmaus",
+      "Lk 2,1",
+      "Bartimäus",
+    ];
+    const reducedMotionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let typingTimer = 0;
+    let typingRunning = false;
+    /* Die Startseite fokussiert das Feld beim Laden; erst ein Klick oder eine Taste zählt als Benutzung */
+    let searchEngaged = false;
+
+    function typingAllowed() {
+      const lang =
+        window.SYNOPSE_I18N && typeof window.SYNOPSE_I18N.getLang === "function" ? window.SYNOPSE_I18N.getLang() : "de";
+      return (
+        lang === "de" &&
+        !reducedMotionMedia.matches &&
+        !qInput.value &&
+        !(searchEngaged && document.activeElement === qInput) &&
+        document.visibilityState !== "hidden"
+      );
+    }
+
+    function stopTypingPlaceholder() {
+      if (typingTimer) window.clearTimeout(typingTimer);
+      typingTimer = 0;
+      if (typingRunning) {
+        typingRunning = false;
+        syncSearchPlaceholder();
+      }
+    }
+
+    function startTypingPlaceholder() {
+      if (typingRunning || !typingAllowed()) return;
+      typingRunning = true;
+      let exampleIndex = 0;
+      let length = 0;
+      let phase = "type";
+      let blinks = 0;
+
+      function step() {
+        if (!typingAllowed()) {
+          stopTypingPlaceholder();
+          return;
+        }
+        const word = TYPING_EXAMPLES[exampleIndex];
+        let delay = 90;
+        if (phase === "type") {
+          length += 1;
+          qInput.placeholder = word.slice(0, length) + "|";
+          if (length >= word.length) {
+            phase = "hold";
+            blinks = 0;
+            delay = 450;
+          } else {
+            delay = 70 + Math.random() * 70;
+          }
+        } else if (phase === "hold") {
+          /* Cursor blinkt ein paar Mal, dann wird gelöscht */
+          blinks += 1;
+          qInput.placeholder = word + (blinks % 2 ? " " : "|");
+          delay = 450;
+          if (blinks >= 4) phase = "erase";
+        } else if (phase === "erase") {
+          length -= 1;
+          qInput.placeholder = word.slice(0, Math.max(length, 0)) + "|";
+          delay = 35;
+          if (length <= 0) {
+            phase = "pause";
+            blinks = 0;
+          }
+        } else {
+          blinks += 1;
+          qInput.placeholder = blinks % 2 ? " " : "|";
+          delay = 400;
+          if (blinks >= 2) {
+            phase = "type";
+            exampleIndex = (exampleIndex + 1) % TYPING_EXAMPLES.length;
+          }
+        }
+        typingTimer = window.setTimeout(step, delay);
+      }
+
+      qInput.placeholder = "|";
+      typingTimer = window.setTimeout(step, 900);
+    }
+
+    function engageSearch() {
+      searchEngaged = true;
+      stopTypingPlaceholder();
+    }
+    qInput.addEventListener("pointerdown", engageSearch);
+    qInput.addEventListener("keydown", engageSearch);
+    qInput.addEventListener("focus", function () {
+      /* Fokus per Tab-Taste oder Antippen: anhalten; der Autofokus beim Laden zählt nicht */
+      if (document.readyState === "complete" && typingRunning) engageSearch();
+    });
+    qInput.addEventListener("blur", function () {
+      searchEngaged = false;
+      window.setTimeout(startTypingPlaceholder, 600);
+    });
+    qInput.addEventListener("input", function () {
+      if (qInput.value) stopTypingPlaceholder();
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") stopTypingPlaceholder();
+      else startTypingPlaceholder();
+    });
+    window.setTimeout(startTypingPlaceholder, 1200);
+
     if (typeof placeholderMedia.addEventListener === "function") {
       placeholderMedia.addEventListener("change", syncSearchPlaceholder);
     } else if (typeof placeholderMedia.addListener === "function") {

@@ -2277,7 +2277,7 @@ html[data-theme="dark"] .hero-motif__cta {
   color: var(--ink);
 }
 
-/* Jesus am Kreuz, links und rechts die drei letzten Worte */
+/* Das Kreuz in der Mitte, links und rechts die drei letzten Worte */
 .hero-words {
   --h: clamp(190px, 36vh, 340px);
   display: grid;
@@ -2291,47 +2291,21 @@ html[data-theme="dark"] .hero-motif__cta {
   align-items: start;
 }
 
+/* Bildausschnitt mit Rundbogen, wie ein kleines Altarbild */
 .hero-words__figure {
   grid-area: figure;
-  position: relative;
   height: var(--h);
-  aspect-ratio: 477 / 700;
+  aspect-ratio: 570 / 720;
+  overflow: hidden;
+  border-radius: 999px 999px 16px 16px;
+  box-shadow: 0 0 0 1px var(--line, rgba(0, 0, 0, 0.08)), 0 18px 34px -20px rgba(13, 30, 40, 0.55);
 }
 
 .hero-words__figure img {
-  position: relative;
   display: block;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 8px 10px rgba(20, 30, 40, 0.22));
-}
-
-/* schlichtes Kreuz hinter der freigestellten Figur */
-.hero-words__figure::before,
-.hero-words__figure::after {
-  content: "";
-  position: absolute;
-  border-radius: 3px;
-  background: #a58463;
-}
-
-html[data-theme="dark"] .hero-words__figure::before,
-html[data-theme="dark"] .hero-words__figure::after {
-  background: #6e5844;
-}
-
-.hero-words__figure::before {
-  top: -5%;
-  bottom: -2%;
-  left: 45.5%;
-  width: 7%;
-}
-
-.hero-words__figure::after {
-  top: 9%;
-  left: -5%;
-  right: -5%;
-  height: 4.6%;
+  object-fit: cover;
 }
 
 .hero-word {

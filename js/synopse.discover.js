@@ -62,8 +62,8 @@
   /* Vielfaches von 4: das Raster hat 4, 2 oder 1 Spalte, so bleibt keine Reihe halb leer */
   var PAGE_SIZE = 8;
   var shownCount = PAGE_SIZE;
-  /* Motiv unter dem Suchfeld der Startseite: Jesus am Kreuz (Velázquez, 1632; freigestellt mit
-   * scripts/cutout_sticker.swift) mit den drei überlieferten letzten Worten. Der Klick öffnet den Vergleich. */
+  /* Motiv unter dem Suchfeld der Startseite: ein leeres Kreuz (Caspar David Friedrich, «Kreuz an der Ostsee»,
+   * Ausschnitt) mit den drei überlieferten letzten Worten. Der Klick öffnet den Vergleich. */
   var HERO_MOTIF_ALAND = 347;
   var heroMotifLang = "";
 
@@ -428,14 +428,14 @@
     );
   }
 
-  /** Jesus am Kreuz, daneben die drei überlieferten letzten Worte. */
+  /** Das Kreuz, daneben die drei überlieferten letzten Worte. */
   function lastWordsMotifHtml() {
     var base = "home.discover.cards.lastWords.";
     return (
       '<a class="hero-motif hero-motif--words" href="/?p=' + HERO_MOTIF_ALAND + '" data-discover-aland="' + HERO_MOTIF_ALAND + '">' +
       '<span class="hero-words">' +
       wordHtml("a", ["mt", "mk"], t(base + "quotes.mt", "Mein Gott, warum hast du mich verlassen?"), t("home.motifs.words.refMt", "Mt 27,46 · Mk 15,34")) +
-      '<span class="hero-words__figure"><img src="/portraits/motive/kreuz.webp" alt="" width="477" height="700" decoding="async" /></span>' +
+      '<span class="hero-words__figure"><img src="/portraits/motive/kreuz-ostsee.webp" alt="" width="570" height="720" decoding="async" /></span>' +
       wordHtml("b", ["lk"], t(base + "quotes.lk", "Vater, in deine Hände befehle ich meinen Geist!"), t("home.motifs.words.refLk", "Lk 23,46")) +
       wordHtml("c", ["jn"], t(base + "quotes.jn", "Es ist vollbracht!"), t("home.motifs.words.refJn", "Joh 19,30")) +
       "</span>" +

@@ -1,5 +1,5 @@
 {
-  "_info": "Beobachtungen pro Ereignis (Aland-Nummer). hint: Satz nach «Achte auf». focus: hervorgehobene Verse je Evangelium (Kapitel,Vers). card: Vorschlag für «Zum Ausprobieren» oder null. same: Aland-Dubletten mit denselben Stellen. note: interner Prüfhinweis, wird nicht angezeigt. Wortlaut geprüft gegen Menge.",
+  "_info": "Beobachtungen pro Ereignis (Aland-Nummer). hint: Satz nach «Achte auf». focus: hervorgehobene Verse je Evangelium (Kapitel,Vers). card: Vorschlag für «Zum Ausprobieren» oder null. same: Aland-Dubletten mit denselben Stellen. fact: spannender Fakt, wird unter der Beobachtung gezeigt. note: interner Prüfhinweis, wird nicht angezeigt. Wortlaut geprüft gegen Menge.",
   "20": {
     "hint": "die Reihenfolge der Versuchungen. Bei Matthäus endet alles auf dem hohen Berg, bei Lukas auf der Zinne des Tempels in Jerusalem. Markus sagt in zwei Versen nur, dass Jesus versucht wurde, und erwähnt als Einziger die wilden Tiere.",
     "focus": {
@@ -18,7 +18,8 @@
     "card": {
       "title": "Welche Versuchung kam zuletzt?",
       "text": "Matthäus und Lukas erzählen dieselben drei Versuchungen, aber nicht in derselben Reihenfolge."
-    }
+    },
+    "fact": "Alle drei Antworten Jesu stammen aus dem 5. Buch Mose (Dtn 8,3; 6,16; 6,13). Der Teufel antwortet mit einem Psalmwort (Ps 91,11–12)."
   },
   "44": {
     "same": [
@@ -40,16 +41,18 @@
     "card": {
       "title": "Hiess er Matthäus oder Levi?",
       "text": "Derselbe Zöllner, dieselbe Szene, zwei Namen."
-    }
+    },
+    "fact": "Das Wort von der Barmherzigkeit stammt aus Hosea 6,6. Nur Matthäus lässt Jesus es zitieren, und zwar zweimal: hier und beim Ährenraufen (Mt 12,7)."
   },
   "147": {
-    "hint": "Petrus: Nur bei Matthäus steigt er aus dem Boot und geht auf dem Wasser. Und auf das Ende: Bei Matthäus fallen die Jünger nieder und bekennen «Du bist wahrhaftig Gottes Sohn», bei Markus heisst es, ihr Herz war verhärtet.",
+    "hint": "das Ende der Szene: Bei Matthäus werfen sich die Männer im Boot nieder und sagen: «Du bist wahrhaftig Gottes Sohn!» Bei Markus geraten sie ausser sich, denn «ihr Herz war verhärtet». Bei Johannes ist das Boot sogleich am Land. Nur Matthäus erzählt vorher, wie Petrus auf dem Wasser geht.",
     "focus": {
       "mt": [
         "14,29",
         "14,33"
       ],
       "mk": [
+        "6,51",
         "6,52"
       ],
       "jn": [
@@ -59,10 +62,11 @@
     "card": {
       "title": "Ging Petrus auf dem Wasser?",
       "text": "Drei Evangelien erzählen, wie Jesus über den See kommt. Nur eines lässt Petrus aussteigen."
-    }
+    },
+    "fact": "Die «vierte Nachtwache» ist nach römischer Einteilung die Zeit von etwa 3 bis 6 Uhr morgens. Die 25 bis 30 Stadien bei Johannes (Joh 6,19) sind rund 5 Kilometer, ein Stadion misst etwa 185 Meter."
   },
   "158": {
-    "hint": "die Antwort des Petrus: Bei Markus sagt er nur «Du bist Christus», bei Lukas «der Gesalbte Gottes», bei Matthäus zusätzlich «der Sohn des lebendigen Gottes». Nur bei Matthäus antwortet Jesus darauf: «Du bist Petrus, und auf diesen Felsen will ich meine Gemeinde bauen.»",
+    "hint": "das Bekenntnis des Petrus: Bei Markus «Du bist Christus!», bei Lukas «Für Christus, den Gottgesalbten!», bei Matthäus dazu «der Sohn des lebendigen Gottes», bei Johannes «der Heilige Gottes». Nur bei Matthäus antwortet Jesus: «Du bist Petrus», und «auf diesem Felsen will ich meine Gemeinde erbauen».",
     "focus": {
       "mt": [
         "16,16",
@@ -81,7 +85,8 @@
     "card": {
       "title": "Wo steht «Auf diesem Felsen»?",
       "text": "Drei Evangelien erzählen das Bekenntnis des Petrus. Nur eines enthält den berühmten Satz über den Felsen."
-    }
+    },
+    "fact": "Cäsarea Philippi lag an einer Jordanquelle am Fuss des Hermon, an einem alten Heiligtum des Gottes Pan (heute Banias). Der Vierfürst Philippus baute den Ort aus und benannte ihn zu Ehren des Kaisers."
   },
   "161": {
     "hint": "die Zeitangabe («sechs Tage» bei Matthäus und Markus, «etwa acht Tage» bei Lukas) und auf das Gespräch: Nur Lukas verrät, worüber Mose und Elia mit Jesus reden, nämlich über seinen bevorstehenden Tod in Jerusalem.",
@@ -100,20 +105,20 @@
     "card": {
       "title": "Worüber sprachen Mose und Elia mit Jesus?",
       "text": "Matthäus und Markus schweigen darüber. Lukas verrät es."
-    }
+    },
+    "fact": "Für «Lebensausgang» steht in Lk 9,31 das griechische Wort exodos, dasselbe Wort, das dem 2. Buch Mose in der griechischen Bibel seinen Namen gibt."
   },
   "90": {
     "same": [
       136
     ],
-    "hint": "die Anrede: Bei Matthäus rufen die Jünger «Herr» (κύριε), bei Markus «Lehrer» (διδάσκαλε), bei Lukas «Meister» (ἐπιστάτα). Nur bei Markus werfen sie Jesus vor, es kümmere ihn nicht, dass sie untergehen. Und der Tadel kommt bei Matthäus vor dem Wunder, bei Markus und Lukas danach.",
+    "hint": "den Tadel: Bei Matthäus spricht Jesus ihn noch mitten im Sturm aus und nennt die Jünger «ihr Kleingläubigen». Bei Markus und Lukas stillt er zuerst den Sturm und fragt danach nach ihrem Glauben: «Habt ihr immer noch keinen Glauben?» bei Markus, «Wo ist nun euer Glaube (geblieben)?» bei Lukas.",
     "focus": {
       "mt": [
-        "8,25",
         "8,26"
       ],
       "mk": [
-        "4,38",
+        "4,39",
         "4,40"
       ],
       "lk": [
@@ -130,30 +135,31 @@
     "same": [
       137
     ],
-    "hint": "die Zahl: Bei Matthäus kommen zwei Besessene, bei Markus und Lukas einer. Nur Markus und Lukas erzählen, dass der Geheilte bei Jesus bleiben wollte und stattdessen nach Hause geschickt wurde. Auch der Name der Gegend ist in den alten Handschriften verschieden überliefert.",
+    "hint": "die Zahl: Bei Matthäus kommen zwei Besessene aus den Gräbern. Bei Markus und Lukas ist es ein einziger Mann, der sich «Legion» nennt. Nur bei ihnen bittet der Geheilte danach, bei Jesus bleiben zu dürfen, und wird nach Hause geschickt, um zu erzählen, was an ihm geschehen ist.",
     "focus": {
       "mt": [
         "8,28"
       ],
       "mk": [
         "5,2",
-        "5,18",
-        "5,19"
+        "5,9",
+        "5,18"
       ],
       "lk": [
         "8,27",
-        "8,38",
-        "8,39"
+        "8,30",
+        "8,38"
       ]
     },
     "card": {
       "title": "Warum sieht Matthäus doppelt?",
       "text": "Zwei Besessene, wo Markus und Lukas von einem erzählen. Es ist nicht das einzige Mal."
     },
-    "note": "Bezug zu Bartimäus (264): auch dort zwei Blinde bei Matthäus."
+    "note": "Bezug zu Bartimäus (264): auch dort zwei Blinde bei Matthäus.",
+    "fact": "Gadara lag rund 10 km südöstlich des Sees, Gerasa über 50 km entfernt. Schon in alten Handschriften wechseln die Namen deshalb, auch zu «Gergesa», das Menge bei Lukas setzt."
   },
   "119": {
-    "hint": "die Deutung des Zeichens: Bei Matthäus sind es die drei Tage und Nächte im Bauch des Fisches, ein Bild für Tod und Auferstehung. Bei Lukas ist Jona selbst das Zeichen für die Leute von Ninive. Bei Markus gibt es gar kein Zeichen.",
+    "hint": "die Deutung des Zeichens: Bei Matthäus sind es die «drei Tage und drei Nächte» Jonas im Riesenfisch, denen die drei Tage des Menschensohns «im Inneren der Erde» entsprechen. Bei Lukas ist Jona selbst den Leuten von Ninive zum Zeichen geworden. Bei Markus heisst es: «Nimmermehr wird diesem Geschlecht ein Zeichen gegeben werden!»",
     "focus": {
       "mt": [
         "12,40"
@@ -169,7 +175,8 @@
       "title": "Was ist das Zeichen des Jona?",
       "text": "Für Matthäus der Fisch, für Lukas die Predigt in Ninive, für Markus: gar keins."
     },
-    "note": "Stellenangabe Mt «12.38-42 16.1-2a,4» wird seit der Parser-Korrektur richtig als Mt 16,4 gelesen."
+    "note": "Stellenangabe Mt «12.38-42 16.1-2a,4» wird seit der Parser-Korrektur richtig als Mt 16,4 gelesen.",
+    "fact": "Für Menges «Riesenfisch» steht in Mt 12,40 das griechische κῆτος, «Seeungeheuer». Matthäus übernimmt es aus der griechischen Übersetzung von Jona 2,1; das Hebräische sagt nur «ein grosser Fisch»."
   },
   "169": {
     "same": [
@@ -188,7 +195,8 @@
     "card": {
       "title": "Wer ist das verlorene Schaf?",
       "text": "Dasselbe Gleichnis, zwei Antworten: ein Kleiner in der Gemeinde oder ein Sünder, der umkehrt."
-    }
+    },
+    "fact": "Mt 18,11 steht bei Menge in eckigen Klammern: Der Vers fehlt in den ältesten Handschriften und ist wohl aus Lk 19,10 übernommen."
   },
   "253": {
     "hint": "Jesu Gefühle: Nur Markus erzählt, dass Jesus über seine Jünger unwillig wurde, mit einem starken Wort (ἠγανάκτησεν, «er wurde empört»), und dass er die Kinder in die Arme schloss. Matthäus und Lukas lassen beides weg.",
@@ -207,7 +215,8 @@
     "card": {
       "title": "Wurde Jesus ärgerlich?",
       "text": "Nur Markus erzählt, dass Jesus sich über seine Jünger ärgerte. Die anderen lassen es weg."
-    }
+    },
+    "fact": "Lukas nennt die Kinder mit einem eigenen Wort βρέφη, das sonst Säuglinge und ganz kleine Kinder bezeichnet; Matthäus und Markus sagen παιδία, «Kinder»."
   },
   "269": {
     "hint": "die Tiere: Bei Matthäus bringen die Jünger eine Eselin und ihr Füllen, und Matthäus zitiert ein Prophetenwort, in dem beide vorkommen. Markus, Lukas und Johannes erzählen nur von einem jungen Esel. Nur bei Lukas sagt Jesus: «Wenn diese schwiegen, würden die Steine schreien.»",
@@ -231,10 +240,11 @@
     "card": {
       "title": "Ein Esel oder zwei?",
       "text": "Matthäus erwähnt eine Eselin und ihr Füllen. Die anderen nur ein Tier."
-    }
+    },
+    "fact": "Der Ruf «Hosianna» ist hebräisch und heisst «Hilf doch!»; zusammen mit «Gepriesen sei, der da kommt im Namen des Herrn» stammt er aus Psalm 118,25–26, einem Psalm, der an den Wallfahrtsfesten gesungen wurde."
   },
   "280": {
-    "hint": "die Fragesteller: Bei Matthäus und Markus kommen Pharisäer zusammen mit Anhängern des Herodes. Bei Lukas sind es «Aufpasser», die Jesus an den Statthalter ausliefern wollen. Die Antwort Jesu ist dagegen in allen drei Berichten fast wörtlich gleich.",
+    "hint": "die Fragesteller: Bei Markus kommen einige Pharisäer mit Anhängern des Herodes, bei Matthäus schicken die Pharisäer «ihre Jünger nebst den Anhängern des Herodes». Bei Lukas sind es «Aufpasser», die Jesus «der Gewalt des Statthalters überliefern» wollen. Die Antwort Jesu ist in allen drei Berichten fast wörtlich gleich.",
     "focus": {
       "mt": [
         "22,16",
@@ -249,17 +259,18 @@
         "20,25"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Der Denar zur Zeit Jesu zeigte meist Kaiser Tiberius mit der Umschrift «TI CAESAR DIVI AVG F AVGVSTVS», also «Tiberius Caesar, Sohn des vergöttlichten Augustus». Ein Denar war der übliche Tageslohn eines Arbeiters (Mt 20,2)."
   },
   "182": {
     "same": [
       282
     ],
-    "hint": "die Frage und auf die Antwort: Bei Matthäus und Markus fragt der Schriftgelehrte nach dem höchsten Gebot, und Jesus antwortet. Bei Lukas fragt er, wie man ewiges Leben erbt, und gibt die Antwort selbst. Nur bei Markus lobt Jesus ihn, er sei nicht fern vom Reich Gottes.",
+    "hint": "den Fragesteller und seine Frage: Bei Matthäus und Lukas will ein Gesetzeslehrer Jesus versuchen, bei Markus fragt ein Schriftgelehrter, der Jesu Antworten treffend fand. Matthäus und Markus fragen nach dem obersten Gebot, Lukas nach dem ewigen Leben, und dort gibt der Fragende die Antwort selbst. Nur bei Markus sagt Jesus: «Du bist nicht weit vom Reiche Gottes entfernt.»",
     "focus": {
       "mt": [
-        "22,36",
-        "22,37"
+        "22,35",
+        "22,36"
       ],
       "mk": [
         "12,28",
@@ -273,7 +284,8 @@
     "card": {
       "title": "Wer nannte das höchste Gebot?",
       "text": "Bei Matthäus und Markus Jesus. Bei Lukas der Gesetzeslehrer selbst."
-    }
+    },
+    "fact": "Nur Markus lässt Jesus mit dem «Höre, Israel» aus 5. Mose 6,4 beginnen, dem Schma Israel, das fromme Juden bis heute morgens und abends beten. Das zweite Gebot stammt aus 3. Mose 19,18."
   },
   "307": {
     "hint": "den Grund: Bei Matthäus fragt Judas selbst «Was wollt ihr mir geben?» und erhält dreissig Silberstücke. Bei Markus geht er zuerst hin, und erst danach versprechen sie ihm Geld. Lukas nennt einen anderen Grund: Der Satan fuhr in Judas.",
@@ -292,7 +304,8 @@
     "card": {
       "title": "Warum verriet Judas Jesus?",
       "text": "Matthäus erzählt von Geld, Lukas vom Satan. Markus lässt die Frage offen."
-    }
+    },
+    "fact": "Dreissig Silberstücke sind nach Ex 21,32 der Ersatzpreis für einen getöteten Sklaven, und nach Sach 11,12 der Lohn des verachteten Hirten; auf Sacharja bezieht sich Matthäus später ausdrücklich (Mt 27,9–10)."
   },
   "311": {
     "hint": "die Reihenfolge: Bei Lukas reicht Jesus zuerst einen Becher, dann das Brot und nach dem Mahl noch einmal einen Becher. Nur bei Lukas heisst es «Das tut zu meinem Gedächtnis». Die eckigen Klammern bei Menge zeigen, dass dieser Teil in einigen alten Handschriften fehlt.",
@@ -313,7 +326,8 @@
       "title": "Wie viele Becher gab es beim Abendmahl?",
       "text": "Bei Matthäus und Markus einen. Bei Lukas zwei."
     },
-    "note": "Eckige Klammern nur in Menge; Elberfelder, Luther und Zürcher haben den Text ohne Kennzeichnung. Der Hinweis nennt Menge ausdrücklich."
+    "note": "Eckige Klammern nur in Menge; Elberfelder, Luther und Zürcher haben den Text ohne Kennzeichnung. Der Hinweis nennt Menge ausdrücklich.",
+    "fact": "Der eingeklammerte Text Lk 22,19b–20 stimmt fast wörtlich mit dem Abendmahlsbericht des Paulus in 1 Kor 11,23–25 überein, dem ältesten schriftlichen Bericht, mit «zu meinem Gedächtnis» und «der neue Bund in meinem Blut»."
   },
   "315": {
     "hint": "das, was Jesus Petrus mitgibt: Nur bei Lukas sagt er, er habe für ihn gebetet, dass sein Glaube nicht aufhört, und gibt ihm einen Auftrag für die Zeit danach. Bei Markus ist auch hier vom zweimaligen Hahnenschrei die Rede.",
@@ -334,7 +348,8 @@
     "card": {
       "title": "Hat Jesus Petrus aufgegeben?",
       "text": "Alle vier sagen die Verleugnung voraus. Nur Lukas erzählt, was Jesus Petrus trotzdem mitgibt."
-    }
+    },
+    "fact": "Das Wort vom Hirten, der geschlagen wird, und den zerstreuten Schafen (Mt 26,31; Mk 14,27) zitiert den Propheten Sacharja (Sach 13,7)."
   },
   "339": {
     "hint": "eine Stimme, die nur Matthäus kennt: Die Frau des Pilatus warnt ihn nach einem Traum vor «diesem Gerechten». Und bei Lukas versucht Pilatus dreimal, Jesus freizugeben.",
@@ -351,7 +366,8 @@
       "title": "Wer warnte Pilatus?",
       "text": "Nur Matthäus erzählt von einem Traum, der Pilatus erreichte, bevor er urteilte."
     },
-    "note": "Barabbas («Räuber» bei Johannes) weggelassen: Luther 1912 übersetzt Joh 18,40 mit «Mörder»."
+    "note": "Barabbas («Räuber» bei Johannes) weggelassen: Luther 1912 übersetzt Joh 18,40 mit «Mörder».",
+    "fact": "Einige Handschriften nennen den Gefangenen in Mt 27,16–17 «Jesus Barabbas»; der aramäische Name Bar-Abba bedeutet «Sohn des Vaters»."
   },
   "341": {
     "hint": "das Händewaschen: Nur bei Matthäus wäscht Pilatus sich vor dem Volk die Hände und erklärt sich für unschuldig. Markus nennt einen nüchternen Grund für das Urteil: Er wollte dem Volk den Willen tun.",
@@ -373,7 +389,8 @@
       "title": "Woher kommt «die Hände in Unschuld waschen»?",
       "text": "Aus einer Szene, die nur Matthäus erzählt."
     },
-    "note": "Mt 27,25 bewusst nicht hervorgehoben (belastete Wirkungsgeschichte)."
+    "note": "Mt 27,25 bewusst nicht hervorgehoben (belastete Wirkungsgeschichte).",
+    "fact": "Das Händewaschen als Unschuldsbeteuerung kennt das Alte Testament: Nach Dtn 21,6–7 waschen die Ältesten ihre Hände und sprechen «Unsere Hände haben dieses Blut nicht vergossen»."
   },
   "344": {
     "hint": "die Inschrift am Kreuz: «Der König der Juden» (Markus), «Dieser ist Jesus, der König der Juden» (Matthäus), «Jesus von Nazareth, der König der Juden» (Johannes). Lukas zitiert sie erst einige Verse später (23,38) und überliefert hier dafür das Gebet «Vater, vergib ihnen».",
@@ -394,17 +411,18 @@
     "card": {
       "title": "Was stand auf dem Kreuz?",
       "text": "Jedes Evangelium zitiert die Inschrift ein bisschen anders."
-    }
+    },
+    "fact": "Das Gebet «Vater, vergib ihnen» (Lk 23,34) fehlt in einigen der ältesten Handschriften, etwa im Papyrus 75 und im Codex Vaticanus; Menge druckt es ohne Kennzeichnung."
   },
   "114": {
     "same": [
       267,
       306
     ],
-    "hint": "die Frau und den Ort: Bei Matthäus und Markus salbt eine namenlose Frau in Bethanien Jesus das Haupt. Bei Johannes ist es Maria, die Schwester des Lazarus, und sie salbt die Füsse. Lukas erzählt eine ganz andere Szene im Haus eines Pharisäers: Eine stadtbekannte Sünderin salbt Jesus die Füsse. Und wer protestiert? Die Jünger, «einige» oder Judas.",
+    "hint": "den Gastgeber und den Einwand: In Bethanien heisst der Gastgeber Simon der Aussätzige, bei Lukas heisst der Pharisäer ebenfalls Simon. Doch der Einwand ist ein anderer: Bei Matthäus (die Jünger), Markus («einige») und Johannes (Judas) geht es um Geld für die Armen. Bei Lukas denkt der Pharisäer, ein Prophet müsste wissen, dass sie eine Sünderin ist.",
     "focus": {
       "mt": [
-        "26,7",
+        "26,6",
         "26,8"
       ],
       "mk": [
@@ -412,18 +430,19 @@
         "14,4"
       ],
       "lk": [
-        "7,37",
-        "7,38"
+        "7,39",
+        "7,40"
       ],
       "jn": [
-        "12,3",
-        "12,4"
+        "12,4",
+        "12,5"
       ]
     },
     "card": {
       "title": "Wer salbte Jesus?",
       "text": "Eine namenlose Frau, eine Sünderin oder Maria von Bethanien? Und war es der Kopf oder die Füsse?"
-    }
+    },
+    "fact": "Dreihundert Denare (Mk 14,5; Joh 12,5) waren viel Geld: Nach Mt 20,2 verdiente ein Tagelöhner einen Denar am Tag, die Salbe kostete also etwa den Lohn eines Arbeitsjahres."
   },
   "1": {
     "hint": "die vier ganz verschiedenen Anfänge: Matthäus beginnt mit einem Stammbaum, Markus mit dem Anfang der guten Botschaft von Jesus. Lukas schreibt eine Widmung an Theophilus und beruft sich auf Augenzeugen. Johannes geht bis zum Anfang aller Dinge zurück: «Im Anfang war das Wort».",
@@ -446,7 +465,8 @@
     "card": {
       "title": "Wo fängt die Geschichte von Jesus an?",
       "text": "Bei Abraham, bei Johannes dem Täufer, bei Augenzeugen oder vor aller Zeit? Jedes Evangelium antwortet anders."
-    }
+    },
+    "fact": "Der Name Theophilus bedeutet «Gottesfreund». An denselben Theophilus richtet Lukas auch sein zweites Buch, die Apostelgeschichte (Apg 1,1)."
   },
   "7": {
     "hint": "den Blickwinkel: Matthäus erzählt von Josef, der sich von Maria trennen will, bis ein Engel ihm im Traum erscheint. Er gibt dem Kind den Namen Jesus. Lukas erzählt nichts davon, dafür von der Volkszählung, der Reise nach Bethlehem und der Krippe.",
@@ -462,7 +482,8 @@
         "2,7"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Der jüdische Geschichtsschreiber Josephus datiert eine Schätzung unter Quirinius ins Jahr 6 n. Chr. Herodes der Grosse, unter dem Jesus nach Mt 2,1 geboren wurde, starb aber schon 4 v. Chr.; wie Lk 2,2 dazu passt, ist eine alte Streitfrage."
   },
   "8": {
     "hint": "die Besucher: Bei Matthäus kommen Weise aus dem Osten, fragen zuerst in Jerusalem nach dem neugeborenen König und werden dann vom Stern nach Bethlehem geführt. Sie finden das Kind in einem Haus und bringen Gold, Weihrauch und Myrrhe. Bei Lukas kommen Hirten vom Feld, geschickt von einem Engel, und finden das Kind in der Krippe.",
@@ -479,7 +500,8 @@
     "card": {
       "title": "Hirten oder Weise?",
       "text": "Matthäus erzählt nur von den Weisen, Lukas nur von den Hirten. Erst die Krippenfiguren stellen beide zusammen."
-    }
+    },
+    "fact": "Das griechische Wort für die Weisen, μάγοι (magoi), bezeichnete ursprünglich persische Priester und Sterndeuter. Dass es drei Könige waren, steht nicht im Text; die Zahl drei wurde später aus den drei Gaben erschlossen."
   },
   "11": {
     "hint": "das Wort «zurück»: Bei Lukas kehrt die Familie nach Nazareth zurück, in ihre eigene Stadt. Bei Matthäus lässt sie sich dort nieder, weil Josef dem neuen König Archelaus in Judäa ausweichen will und im Traum eine Weisung erhält.",
@@ -495,10 +517,11 @@
     "card": {
       "title": "Heimkehr oder Umzug?",
       "text": "Bei Lukas ist Nazareth schon die Stadt der Familie. Bei Matthäus wird sie es erst nach einem Traum."
-    }
+    },
+    "fact": "Archelaus, ein Sohn Herodes des Grossen, regierte Judäa nur von 4 v. Chr. bis 6 n. Chr. Dann setzte ihn Kaiser Augustus ab, und Judäa kam unter römische Statthalter."
   },
   "13": {
-    "hint": "die Stimme in der Wüste: Bei Matthäus, Markus und Lukas bezieht der Erzähler das Jesajawort auf Johannes. Bei Johannes sagt der Täufer es selbst von sich. Lukas datiert das Auftreten genau nach Kaiser und Fürsten. Spätere Handschriften lesen bei Markus statt «Jesaja» «die Propheten», und manche ältere Übersetzungen folgen ihnen. Nur Lukas führt das Jesajawort weiter, bis alle Menschen «das Heil Gottes sehen».",
+    "hint": "die Stimme in der Wüste: Bei Matthäus, Markus und Lukas bezieht der Erzähler das Jesajawort auf Johannes, bei Johannes sagt der Täufer es selbst von sich. Markus stellt unter dem Namen Jesaja zuerst ein Wort aus Maleachi voran (Mk 1,2); spätere Handschriften schreiben darum «die Propheten». Nur Lukas führt das Zitat weiter, bis alle Menschen «das Heil Gottes sehen».",
     "focus": {
       "mt": [
         "3,3"
@@ -507,7 +530,6 @@
         "1,2"
       ],
       "lk": [
-        "3,1",
         "3,4",
         "3,6"
       ],
@@ -516,7 +538,8 @@
       ]
     },
     "card": null,
-    "note": "Korrigiert: Die ältesten Handschriften haben «Jesaja», spätere «die Propheten» (so Luther 1912)."
+    "note": "Korrigiert: Die ältesten Handschriften haben «Jesaja», spätere «die Propheten» (so Luther 1912).",
+    "fact": "Das fünfzehnte Regierungsjahr des Kaisers Tiberius (Lk 3,1) entspricht etwa dem Jahr 28/29 n. Chr. Es ist eine der genauesten Zeitangaben im ganzen Neuen Testament."
   },
   "14": {
     "hint": "die fast wörtliche Übereinstimmung der Strafpredigt bei Matthäus und Lukas. Verschieden ist nur, wen Johannes anspricht: bei Matthäus viele Pharisäer und Sadduzäer, bei Lukas die Volksmengen, die sich taufen lassen wollen.",
@@ -528,7 +551,8 @@
         "3,7"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Im Hebräischen klingen «Steine» (abanim) und «Söhne» (banim) fast gleich; viele Ausleger hören darum in Mt 3,9 und Lk 3,8 ein Wortspiel."
   },
   "16": {
     "hint": "die Taufe mit Feuer: Matthäus und Lukas kündigen eine Taufe mit heiligem Geist und Feuer an, Markus nur mit Geist, und Johannes spricht hier gar nicht davon. Nur bei Lukas fragt sich das Volk, ob Johannes selbst der Christus sei. Bei Johannes steht der Kommende schon unerkannt mitten unter ihnen.",
@@ -547,7 +571,8 @@
         "1,26"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Schuhe lösen war Sklavenarbeit. Ein rabbinischer Satz (Babylonischer Talmud, Ketubbot 96a) sagt, ein Schüler solle seinem Lehrer alle Dienste eines Sklaven tun, nur nicht die Schuhe lösen."
   },
   "17": {
     "hint": "den Zeitpunkt: Lukas erzählt von der Verhaftung des Täufers schon hier, noch bevor Jesus getauft wird. Matthäus und Markus holen sie erst viel später als Rückblick nach. Sie nennen den Bruder des Herodes beim Namen Philippus, Lukas spricht dafür von allem Bösen, das Herodes getan hat.",
@@ -563,7 +588,8 @@
         "3,20"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Josephus berichtet ebenfalls, dass Herodes Antipas den Täufer gefangen nehmen und töten liess, und nennt den Ort: die Festung Machärus östlich des Toten Meeres (Altertümer 18,116–119)."
   },
   "19": {
     "hint": "die Richtung und die Namen: Matthäus beginnt bei Abraham und geht abwärts bis Jesus, Lukas beginnt bei Jesus und geht hinauf bis Adam und Gott. Ab David folgen beide verschiedenen Linien: bei Matthäus über Salomo, bei Lukas über Nathan. Josefs Vater heisst bei Matthäus Jakob, bei Lukas Eli.",
@@ -579,7 +605,8 @@
       ]
     },
     "card": null,
-    "note": "Karte entfernt: Thema doppelt mit einer anderen Karte."
+    "note": "Karte entfernt: Thema doppelt mit einer anderen Karte.",
+    "fact": "Nathan, über den Lukas die Linie führt, ist ein Sohn Davids und Bathsebas (2 Sam 5,14; 1 Chr 3,5) und damit ein Bruder Salomos."
   },
   "30": {
     "hint": "den Anlass: Bei Matthäus und Markus geht Jesus nach Galiläa, nachdem Johannes gefangen genommen ist. Lukas sagt nur, er sei in der Kraft des Geistes gegangen. Bei Johannes hören die Pharisäer, dass Jesus mehr Jünger tauft als Johannes, und der Erzähler fügt sofort an, Jesus habe gar nicht selbst getauft.",
@@ -601,13 +628,13 @@
     "card": {
       "title": "Hat Jesus selbst getauft?",
       "text": "Johannes sagt erst, Jesus taufe mehr Jünger als der Täufer. Gleich danach korrigiert er sich."
-    }
+    },
+    "fact": "Kurz zuvor hatte Joh 3,22 noch ausdrücklich gesagt, dass Jesus in Judäa «taufte». Der Einschub Joh 4,2 berichtigt das nachträglich."
   },
   "32": {
-    "hint": "die erste Botschaft: Bei Matthäus ist das Himmelreich nahe, bei Markus das Reich Gottes, und nur Markus fügt an, die Zeit sei erfüllt und man solle an die gute Botschaft glauben. Lukas nennt keinen Wortlaut, nur dass alle Jesus lobten. Matthäus erzählt dazu den Umzug nach Kapernaum mit einem Jesajawort. Johannes sagt schon hier, dass ein Prophet in seiner Heimat keine Anerkennung findet; die anderen bringen dieses Wort erst in Nazareth (Nr. 33).",
+    "hint": "die erste Botschaft: Bei Matthäus ist das Himmelreich nahe, bei Markus das Reich Gottes, und nur Markus sagt dazu «Die Zeit ist erfüllt» und ruft zum Glauben an die Heilsbotschaft. Lukas nennt keinen Wortlaut, nur dass Jesus von allen gepriesen wurde. Johannes bringt schon hier das Wort, dass ein Prophet in seiner Heimat keine Anerkennung findet; die anderen erst in Nazareth (Nr. 33).",
     "focus": {
       "mt": [
-        "4,13",
         "4,17"
       ],
       "mk": [
@@ -620,7 +647,8 @@
         "4,44"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das Wort «Himmelreich» (wörtlich «Königsherrschaft der Himmel») gebraucht nur Matthäus, über dreissigmal. «Himmel» steht dabei nach jüdischer Sitte ehrfürchtig für Gott."
   },
   "33": {
     "same": [
@@ -642,7 +670,8 @@
     "card": {
       "title": "Konnte Jesus keine Wunder tun?",
       "text": "Markus sagt es so. Matthäus formuliert es vorsichtiger."
-    }
+    },
+    "fact": "Jesus liest Jes 61,1–2 und hört mitten im Satz auf: Den folgenden «Tag der Vergeltung unseres Gottes» liest er nicht mehr vor (Lk 4,19)."
   },
   "34": {
     "hint": "die fast wörtliche Übereinstimmung der beiden Berichte. Nur Markus erwähnt, dass Jakobus und Johannes ihren Vater zusammen mit den Tagelöhnern im Boot zurücklassen.",
@@ -654,7 +683,8 @@
         "1,20"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "1986 kam bei Niedrigwasser am Nordwestufer des Sees Genezareth ein Fischerboot aus der Zeit um Christi Geburt zum Vorschein, gut 8 Meter lang und 2,3 Meter breit. Es zeigt, wie Fischerboote am See damals aussahen."
   },
   "35": {
     "hint": "die fast wörtliche Übereinstimmung: Beide betonen die Vollmacht, mit der Jesus lehrt. Nur Markus fügt den Vergleich hinzu: nicht wie die Schriftgelehrten.",
@@ -666,7 +696,8 @@
         "4,32"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "In Kapernaum steht heute eine Synagoge aus hellem Kalkstein aus dem 4. oder 5. Jahrhundert. Darunter liegen Fundamente aus dunklem Basalt, die viele Archäologen einer älteren Synagoge aus dem 1. Jahrhundert zuschreiben."
   },
   "36": {
     "hint": "das Ende der Austreibung: Bei Markus zerrt der Geist den Mann hin und her und fährt mit lautem Schrei aus. Bei Lukas wirft er ihn mitten unter die Leute, aber ohne ihm zu schaden. Nur bei Markus sprechen die Staunenden von einer neuen Lehre.",
@@ -680,7 +711,8 @@
         "4,36"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Der Titel «der Heilige Gottes» kommt in den Evangelien nur hier (Mk 1,24; Lk 4,34) und im Bekenntnis des Petrus Joh 6,69 vor."
   },
   "37": {
     "same": [
@@ -702,7 +734,8 @@
       "title": "Kann man ein Fieber zurechtweisen?",
       "text": "Bei Lukas spricht Jesus das Fieber an wie einen bösen Geist. Bei den anderen genügt seine Hand."
     },
-    "note": "Mt 8,15 «diente ihm» (Luther 1912: «ihnen») deshalb nicht verwendet."
+    "note": "Mt 8,15 «diente ihm» (Luther 1912: «ihnen») deshalb nicht verwendet.",
+    "fact": "In Kapernaum fanden Ausgräber unter einer achteckigen Kirche aus dem 5. Jahrhundert ein Wohnhaus aus dem 1. Jahrhundert, das schon früh als Haus des Petrus verehrt wurde."
   },
   "38": {
     "same": [
@@ -722,7 +755,8 @@
       ]
     },
     "card": null,
-    "note": "Gegensatz «alle bringen / viele geheilt» (Mk) gegen «viele bringen / alle geheilt» (Mt) bewusst weggelassen: Luther 1912 übersetzt beide Stellen mit «allerlei»."
+    "note": "Gegensatz «alle bringen / viele geheilt» (Mk) gegen «viele bringen / alle geheilt» (Mt) bewusst weggelassen: Luther 1912 übersetzt beide Stellen mit «allerlei».",
+    "fact": "Es war ein Sabbat (Mk 1,21), und der Sabbat endete mit dem Sonnenuntergang. Erst danach durfte man Kranke tragen; darum kommen die Leute «als die Sonne untergegangen war» (Mk 1,32)."
   },
   "39": {
     "hint": "wer Jesus sucht: Bei Markus betet Jesus allein im Dunkeln, und Simon und die andern eilen ihm nach. Bei Lukas sucht ihn die Volksmenge und will ihn festhalten. Bei Markus sagt Jesus, dazu sei er ausgezogen (ἐξῆλθον), bei Lukas, dazu sei er gesandt (ἀπεστάλην).",
@@ -736,7 +770,8 @@
         "4,43"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Der «einsame Ort» heisst griechisch ἔρημος τόπος, wörtlich «Wüstenort». Dasselbe Wort ἔρημος steht für die Wüste, in der Johannes tauft und Jesus versucht wird (Mk 1,4.12)."
   },
   "40": {
     "hint": "das, was Jesus tut: Bei Matthäus lehrt, predigt und heilt er jede Krankheit, bei Markus predigt er und treibt böse Geister aus, bei Lukas predigt er nur. Und der Ort bei Lukas: Manche Übersetzungen lesen Galiläa, andere das jüdische Land (Judäa). Alte Handschriften weichen hier ab.",
@@ -752,7 +787,8 @@
       ]
     },
     "card": null,
-    "note": "Lk 4,44: Menge und Zürcher «jüdischen Landes», Elberfelder und Luther 1912 «Galiläa» (Textvariante)."
+    "note": "Lk 4,44: Menge und Zürcher «jüdischen Landes», Elberfelder und Luther 1912 «Galiläa» (Textvariante).",
+    "fact": "Die ältesten Handschriften, darunter Sinaiticus und Vaticanus, lesen in Lk 4,44 «Judäa», spätere «Galiläa». Lukas gebraucht «Judäa» auch sonst für das ganze jüdische Land (Lk 1,5; 23,5)."
   },
   "42": {
     "same": [
@@ -771,17 +807,17 @@
         "5,16"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Statt «hatte Mitleid» (Mk 1,41) liest eine alte Handschrift (Codex Bezae) «wurde zornig». Matthäus und Lukas haben an dieser Stelle keines der beiden Worte."
   },
   "43": {
     "same": [
       92
     ],
-    "hint": "den Weg zu Jesus: Bei Markus decken die Träger das Dach ab und brechen eine Öffnung hinein, bei Lukas lassen sie den Mann durch die Ziegel hinab. Matthäus erwähnt das Dach gar nicht. Und am Schluss: Bei Matthäus loben die Leute Gott, dass er solche Vollmacht «den Menschen» gegeben hat. Johannes erzählt eine ganz andere Heilung am Teich Bethesda, doch Jesus sagt dort fast dasselbe: «Steh auf, nimm dein Bett» (Joh 5,8).",
+    "hint": "den Weg zu Jesus: Bei Markus decken die Träger das Dach ab und brechen eine Öffnung hinein, bei Lukas lassen sie den Mann «durch die Ziegel» hinab. Matthäus erwähnt das Dach gar nicht. Johannes erzählt eine ganz andere Heilung am Teich Bethesda, doch Jesus sagt dort fast dasselbe: «Steh auf, nimm dein Bett» (Joh 5,8).",
     "focus": {
       "mt": [
-        "9,2",
-        "9,8"
+        "9,2"
       ],
       "mk": [
         "2,4"
@@ -796,7 +832,8 @@
     "card": {
       "title": "Wo ist das Loch im Dach?",
       "text": "Markus und Lukas erzählen, wie der Gelähmte von oben herabgelassen wird. Bei Matthäus fehlt die ganze Szene."
-    }
+    },
+    "fact": "Häuser in Galiläa hatten flache Dächer aus Balken, Zweigen und gestampftem Lehm, die man aufgraben konnte, wie Markus es beschreibt. Lukas spricht von Ziegeln, wie man sie von griechisch-römischen Häusern kannte."
   },
   "45": {
     "same": [
@@ -815,7 +852,8 @@
         "5,39"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Weinschläuche waren genähte Ziegenhäute. Junger Wein gärt noch und dehnt sich aus; ein alter, schon gedehnter und spröder Schlauch platzt dabei."
   },
   "46": {
     "same": [
@@ -838,7 +876,8 @@
     "card": {
       "title": "Für wen ist der Sabbat da?",
       "text": "Nur Markus überliefert Jesu kurze Antwort darauf. Matthäus und Lukas lassen sie weg."
-    }
+    },
+    "fact": "Nach 1 Sam 21,2–7 gab nicht Abjathar David die Schaubrote, sondern dessen Vater Ahimelech. Matthäus und Lukas lassen den Namen weg."
   },
   "47": {
     "same": [
@@ -859,7 +898,8 @@
       ]
     },
     "card": null,
-    "note": "Menge setzt bei Lk 6,10 «(zornig)» in Klammern; im griechischen Text steht es nicht. Darum heisst es «nur Markus»."
+    "note": "Menge setzt bei Lk 6,10 «(zornig)» in Klammern; im griechischen Text steht es nicht. Darum heisst es «nur Markus».",
+    "fact": "Die Gemeinschaft von Qumran verbot ausdrücklich, ein Tier, das am Sabbat in eine Grube gefallen ist, herauszuziehen (Damaskusschrift 11,13–14). Auf genau diesen Fall beruft sich Jesus in Mt 12,11."
   },
   "48": {
     "hint": "die Einzelheiten bei Markus: Jesus lässt ein Boot bereithalten, damit ihn die Menge nicht erdrückt, und die unreinen Geister rufen, er sei der Sohn Gottes. Bei Lukas wollen alle ihn berühren, weil eine Kraft von ihm ausgeht. Matthäus berichtet nur kurz von den Scharen und den Heilungen.",
@@ -876,7 +916,8 @@
         "6,19"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Idumäa (Mk 3,8), das alte Edom südlich von Judäa, wird im Neuen Testament nur hier genannt. Von dort stammte die Familie des Herodes."
   },
   "49": {
     "hint": "die Namenslisten: Bei Matthäus und Markus steht Thaddäus, bei Lukas an dieser Stelle ein Judas, Sohn des Jakobus. Nur Lukas erzählt, dass Jesus die ganze Nacht betete, bevor er die Zwölf wählte, und nur Markus nennt den Beinamen «Donnersöhne» für Jakobus und Johannes.",
@@ -897,7 +938,8 @@
       "title": "Wer war der zwölfte Apostel?",
       "text": "Vergleiche die drei Namenslisten Wort für Wort. Ein Name stimmt nicht überein."
     },
-    "note": "Mt 10,3: Menge «Lebbäus (mit dem Beinamen Thaddäus)» ist Textvariante; Hinweis nennt nur Thaddäus, wie im griechischen Text."
+    "note": "Mt 10,3: Menge «Lebbäus (mit dem Beinamen Thaddäus)» ist Textvariante; Hinweis nennt nur Thaddäus, wie im griechischen Text.",
+    "fact": "«Kananäer» heisst nicht «aus Kanaan», sondern kommt vom aramäischen qan'an, «Eiferer». Lukas übersetzt es: Simon «mit dem Beinamen ›der Eiferer‹» (Lk 6,15)."
   },
   "50": {
     "hint": "den Ort der Rede: Bei Matthäus steigt Jesus auf den Berg und setzt sich, um zu lehren. Bei Lukas steigt er vom Berg herab und spricht auf einem ebenen Platz. Bei Markus folgt auf den Berg keine Rede, sondern die Berufung der Zwölf.",
@@ -916,7 +958,8 @@
     "card": {
       "title": "Bergpredigt oder Feldrede?",
       "text": "Matthäus lässt Jesus auf dem Berg sprechen, Lukas in der Ebene."
-    }
+    },
+    "fact": "Die Bergpredigt bei Matthäus umfasst drei Kapitel (Mt 5,3–7,27, 107 Verse), die Rede auf dem ebenen Platz bei Lukas nur 30 Verse (Lk 6,20–49)."
   },
   "52": {
     "same": [
@@ -935,7 +978,8 @@
         "14,35"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das griechische Wort für «fade werden» bei Matthäus und Lukas (μωραίνω) heisst sonst «töricht werden»; verwandt ist μωρός, «Narr» (Mt 5,22)."
   },
   "53": {
     "hint": "den Anfang: Nur Matthäus sagt «Ihr seid das Licht der Welt» und spricht von der Stadt auf dem Berg und den guten Werken. Markus und Lukas haben nur das Bild von der Lampe, die man nicht versteckt. Als Versteck nennen sie neben dem Scheffel (Markus) oder dem Gefäss (Lukas) auch das Bett.",
@@ -951,7 +995,8 @@
         "8,16"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Der «Scheffel» ist griechisch μόδιος, das römische Kornmass modius, ein Gefäss von knapp 9 Litern."
   },
   "54": {
     "hint": "den Rahmen: Bei Matthäus sagt Jesus, er sei nicht gekommen, das Gesetz aufzulösen, sondern zu erfüllen. Bei Lukas reichen Gesetz und Propheten bis Johannes, danach wird das Reich Gottes verkündet. Den Satz, dass vom Gesetz nicht der kleinste Strich vergeht, haben beide.",
@@ -965,7 +1010,8 @@
         "16,17"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das Jota (Mt 5,18) ist der kleinste Buchstabe des griechischen Alphabets, wie das Jod im Hebräischen. Das «Strichlein» (κεραία, wörtlich «Hörnchen») ist ein kleiner Haken, der ähnliche hebräische Buchstaben unterscheidet."
   },
   "55": {
     "hint": "den Zusammenhang: Bei Matthäus steht das Wort über den Weg zum Richter in einer Rede über Zorn und Versöhnung mit dem Bruder. Bei Lukas steht es allein, eingeleitet mit der Frage, warum ihr nicht selbst beurteilt, was recht ist. Auch die Münze am Schluss ist verschieden: Lukas nennt eine noch kleinere (λεπτὸν).",
@@ -979,7 +1025,8 @@
         "12,59"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Wo Menge «Dummkopf» schreibt (Mt 5,22), steht im griechischen Text ein aramäisches Schimpfwort: «Raka», etwa «Hohlkopf»."
   },
   "56": {
     "hint": "die Ausnahme: Nur Matthäus nennt beim Scheidungsverbot einen Ausnahmefall, die Unzucht (πορνείας). Bei Lukas gilt das Wort ohne Ausnahme. Markus nennt an dieser Stelle Hand, Fuss und Auge, die man lieber verlieren soll, Matthäus nur Auge und Hand.",
@@ -996,7 +1043,8 @@
       ]
     },
     "card": null,
-    "note": "πορνείας: Menge/Zürcher «Unzucht», Elberfelder «Hurerei», Luther 1912 «Ehebruch»; darum kein Zitat. Karte entfernt: Thema doppelt mit einer anderen Karte."
+    "note": "πορνείας: Menge/Zürcher «Unzucht», Elberfelder «Hurerei», Luther 1912 «Ehebruch»; darum kein Zitat. Karte entfernt: Thema doppelt mit einer anderen Karte.",
+    "fact": "Über den Scheidungsgrund aus Dtn 24,1 stritten die Schulen Schammais und Hillels: Für Schammai war nur Unzucht ein Grund, für Hillel schon ein angebranntes Essen (Mischna Gittin 9,10)."
   },
   "58": {
     "hint": "die Reihenfolge der Kleider: Bei Matthäus will dir jemand vor Gericht den Rock (das Untergewand) nehmen, und du überlässt ihm auch den Mantel. Bei Lukas nimmt dir jemand den Mantel weg, und du verweigerst ihm auch den Rock nicht. Nur Matthäus nennt die rechte Wange und die zweite Meile.",
@@ -1010,7 +1058,8 @@
         "6,29"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "«Nötigen» (Mt 5,41) heisst griechisch ἀγγαρεύω, ein persisches Lehnwort für den Zwangsdienst: Soldaten durften Einheimische zwingen, Lasten zu tragen. Dasselbe Wort steht bei Simon von Kyrene, der das Kreuz tragen muss (Mt 27,32)."
   },
   "59": {
     "hint": "das Ziel am Schluss: Bei Matthäus sollt ihr vollkommen sein (τέλειοι) wie der himmlische Vater, bei Lukas barmherzig (οἰκτίρμονες) wie euer Vater. Matthäus begründet mit Sonne und Regen für Gute und Böse, Lukas mit dem Ausleihen, ohne etwas zurückzuerwarten.",
@@ -1027,7 +1076,8 @@
     "card": {
       "title": "Vollkommen oder barmherzig?",
       "text": "Derselbe Schlusssatz endet bei Matthäus und Lukas mit einem anderen Wort."
-    }
+    },
+    "fact": "Das Gebot der Nächstenliebe steht in Lev 19,18; den Zusatz «und deinen Feind hassen» enthält das Alte Testament nicht. Die Gemeinderegel von Qumran verlangt dagegen, alle «Söhne der Finsternis» zu hassen (1QS 1,10)."
   },
   "62": {
     "hint": "die Länge: Bei Lukas ist das Gebet kürzer. Es beginnt nur mit «Vater», und die Bitte um Gottes Willen und um Erlösung vom Bösen fehlen. Alte Handschriften weichen hier ab, darum ist es in manchen Übersetzungen länger. Nur Lukas erzählt, dass ein Jünger Jesus bat, sie beten zu lehren.",
@@ -1045,7 +1095,8 @@
       ]
     },
     "card": null,
-    "note": "Luther 1912 hat Lk 11,2-4 in der langen Fassung (Textus receptus); deshalb der Handschriftenhinweis. Schulden/Sünden weggelassen, um Platz zu sparen. Karte entfernt: Thema doppelt mit einer anderen Karte."
+    "note": "Luther 1912 hat Lk 11,2-4 in der langen Fassung (Textus receptus); deshalb der Handschriftenhinweis. Schulden/Sünden weggelassen, um Platz zu sparen. Karte entfernt: Thema doppelt mit einer anderen Karte.",
+    "fact": "Den Lobpreis «Denn dein ist das Reich und die Kraft und die Herrlichkeit in Ewigkeit» haben die ältesten Handschriften von Mt 6,13 nicht; Menge lässt ihn weg. Eine kürzere Form steht in der frühchristlichen Didache (8,2)."
   },
   "64": {
     "same": [
@@ -1061,7 +1112,8 @@
         "12,33"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Wo Menge «Rost» schreibt, steht griechisch βρῶσις, wörtlich «Frass» oder «Verzehren»; gemeint sein kann auch Wurmfrass."
   },
   "65": {
     "same": [
@@ -1077,7 +1129,8 @@
         "11,36"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Für «richtig» und «nichts taugt» stehen griechisch ἁπλοῦς (einfach, lauter) und πονηρός (böse). Ein «böses Auge» ist in der Bibel ein neidisches, missgünstiges Auge (Dtn 15,9; Mt 20,15)."
   },
   "66": {
     "same": [
@@ -1092,7 +1145,8 @@
         "16,13"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "«Mammon» ist ein aramäisches Wort für Besitz und Vermögen. Der griechische Text übernimmt es unübersetzt (μαμωνᾶς)."
   },
   "67": {
     "same": [
@@ -1111,7 +1165,8 @@
         "12,32"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Raben gehören nach Lev 11,15 zu den unreinen Vögeln. Dennoch heisst es in Ps 147,9 und Ijob 38,41, dass Gott gerade den jungen Raben ihr Futter gibt."
   },
   "68": {
     "same": [
@@ -1129,7 +1184,8 @@
         "6,38"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Der «Schoss» (κόλπος) ist der Bausch des Gewandes über dem Gürtel. Darin konnte man Korn und andere Waren tragen wie in einer Tasche."
   },
   "70": {
     "same": [
@@ -1162,7 +1218,8 @@
         "6,31"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Rabbi Hillel, eine Generation vor Jesus, fasste die Tora negativ zusammen: «Was dir verhasst ist, das tu deinem Nächsten nicht. Das ist die ganze Tora, alles andere ist Auslegung» (Babylonischer Talmud, Schabbat 31a). Ähnlich Tobit 4,15."
   },
   "72": {
     "hint": "den Anlass: Bei Lukas fragt jemand, ob nur wenige gerettet werden. Matthäus stellt zwei Pforten und zwei Wege gegenüber, einen breiten ins Verderben und einen schmalen ins Leben. Bei Lukas gibt es nur die enge Pforte, und Jesus sagt, viele würden hineinwollen und es nicht schaffen.",
@@ -1179,7 +1236,8 @@
     "card": {
       "title": "Werden nur wenige gerettet?",
       "text": "Bei Lukas stellt jemand Jesus genau diese Frage. Die Antwort ist keine Zahl."
-    }
+    },
+    "fact": "Das Bild der zwei Wege ist alt: «Ich lege euch den Weg des Lebens und den Weg des Todes vor» (Jer 21,8; vgl. Dtn 30,15). Auch die frühchristliche Didache beginnt mit den zwei Wegen."
   },
   "73": {
     "same": [
@@ -1196,7 +1254,8 @@
         "6,45"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Die Redewendung vom «Wolf im Schafspelz» geht auf Mt 7,15 zurück."
   },
   "74": {
     "hint": "worauf sich die Abgewiesenen berufen: Bei Matthäus auf prophetische Reden, ausgetriebene Dämonen und Wunder im Namen Jesu. Bei Lukas darauf, dass sie mit ihm gegessen und getrunken haben und er auf ihren Strassen gelehrt hat. Bei beiden bekommen sie zu hören, sie sollen weggehen.",
@@ -1210,7 +1269,8 @@
         "13,27"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das «Hinweg von mir» greift in beiden Evangelien Ps 6,9 auf, wo der Beter alle Übeltäter von sich wegschickt."
   },
   "75": {
     "hint": "den Bau: Bei Matthäus baut der eine auf Fels, der andere auf Sand, und Regen, Wasser und Winde treffen das Haus. Bei Lukas gräbt der eine tief und legt das Fundament auf den Fels, der andere baut ohne Fundament auf die Erde; dort kommt eine Flut. Nur Matthäus nennt die beiden Männer klug und töricht.",
@@ -1224,7 +1284,8 @@
         "6,49"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "In Palästina sind viele Bachtäler (Wadis) den grössten Teil des Jahres trocken; bei starkem Winterregen füllen sie sich innert kurzer Zeit mit reissendem Wasser."
   },
   "76": {
     "hint": "den Zeitpunkt: Bei Matthäus staunen die Leute am Ende der Bergpredigt, bei Markus über Jesu ersten Auftritt in der Synagoge von Kapernaum. Die Begründung ist fast wörtlich gleich: Er lehrt mit Vollmacht, nicht wie die Schriftgelehrten.",
@@ -1236,10 +1297,11 @@
         "1,21"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Mit «Als Jesus diese Rede beendet hatte» schliesst Matthäus alle fünf grossen Reden ab (Mt 7,28; 11,1; 13,53; 19,1; 26,1)."
   },
   "77": {
-    "hint": "den Schauplatz: Bei Matthäus steigt Jesus auf einen Berg und setzt sich, bevor er lehrt. Bei Lukas steigt er vom Berg herab und bleibt auf einem ebenen Platz stehen. Markus erzählt vom See, wo ein Boot für Jesus bereitliegen soll, und danach vom Berg, auf den er die zu sich ruft, die er will.",
+    "hint": "den Schauplatz: Bei Matthäus steigt Jesus ins Gebirge hinauf und setzt sich, bevor er lehrt. Bei Lukas ist er vom Berg herabgestiegen und bleibt auf einem ebenen Platz stehen. Markus erzählt vom See, wo ein Boot für Jesus bereitliegen soll, und danach vom Berg, auf den er die zu sich ruft, die er will.",
     "focus": {
       "mt": [
         "5,1"
@@ -1253,34 +1315,36 @@
       ]
     },
     "card": null,
-    "note": "Karte entfernt: Thema doppelt mit einer anderen Karte."
+    "note": "Karte entfernt: Thema doppelt mit einer anderen Karte.",
+    "fact": "Jüdische Lehrer lehrten im Sitzen; so setzt sich Jesus auch in der Synagoge von Nazareth, bevor er auslegt (Lk 4,20), und Mt 23,2 spricht vom «Stuhl des Mose»."
   },
   "80": {
-    "hint": "das Ziel am Schluss: Bei Matthäus sollen die Hörer «vollkommen» sein (τέλειοι) wie der Vater im Himmel, bei Lukas «barmherzig» (οἰκτίρμονες) wie der Vater. Matthäus vergleicht mit Zöllnern, Lukas mit Sündern. Nur Lukas sagt, man solle ausleihen, ohne etwas zurückzuerwarten.",
+    "hint": "das Ziel am Schluss: Bei Matthäus sollen die Hörer «vollkommen» sein (τέλειοι) wie ihr himmlischer Vater, bei Lukas «barmherzig» (οἰκτίρμονες) wie ihr Vater. Auch der Vergleich davor ist verschieden: Matthäus nennt Zöllner und Heiden, Lukas in drei Sätzen die Sünder.",
     "focus": {
       "mt": [
         "5,46",
+        "5,47",
         "5,48"
       ],
       "lk": [
         "6,32",
-        "6,35",
         "6,36"
       ]
     },
     "card": null,
-    "note": "Karte entfernt: Thema doppelt mit einer anderen Karte."
+    "note": "Karte entfernt: Thema doppelt mit einer anderen Karte.",
+    "fact": "Die «Meile» in Mt 5,41 ist die römische Meile von rund 1,5 km."
   },
   "83": {
-    "hint": "den Anfang: Bei Lukas fragt Jesus seine Hörer direkt, warum sie ihn «Herr, Herr» nennen und doch nicht tun, was er sagt. Bei Matthäus spricht er vom Eingang ins Himmelreich und vom Willen seines Vaters. Beim Hausbau gräbt nur bei Lukas der Bauherr tief; bei Matthäus steht das Haus auf Fels oder auf Sand.",
+    "hint": "den Anfang: Bei Lukas fragt Jesus seine Hörer direkt, warum sie ihn «Herr, Herr» nennen und doch nicht tun, was er sagt, und geht gleich zum Hausbau über. Bei Matthäus spricht er vom Eingang ins Himmelreich und schiebt die Szene am Gerichtstag ein (Mt 7,22–23), die Lukas erst viel später bringt (Lk 13,25–27).",
     "focus": {
       "mt": [
         "7,21",
-        "7,24"
+        "7,22"
       ],
       "lk": [
         "6,46",
-        "6,48"
+        "6,47"
       ]
     },
     "card": null
@@ -1301,20 +1365,20 @@
         "9,62"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Die Bitte, sich zuerst zu verabschieden, erinnert an Elisa, der vom Pflügen weg berufen wird und zuerst Vater und Mutter küssen darf (1 Kön 19,19–21)."
   },
   "95": {
     "same": [
       138
     ],
-    "hint": "den Zustand der Tochter: Bei Matthäus sagt der Vater gleich zu Beginn, sie sei soeben gestorben. Bei Markus und Lukas liegt sie im Sterben, und erst unterwegs kommt die Nachricht von ihrem Tod. Nur Markus erzählt, dass es der Frau bei den Ärzten immer schlechter ging.",
+    "hint": "den Zustand der Tochter: Bei Matthäus sagt der Vater gleich zu Beginn, sie sei «soeben gestorben», und bittet Jesus, ihr die Hand aufzulegen, damit sie wieder zum Leben erwacht. Bei Markus und Lukas liegt sie im Sterben, und erst unterwegs, nach der Heilung der Frau, kommt die Nachricht von ihrem Tod.",
     "focus": {
       "mt": [
         "9,18"
       ],
       "mk": [
         "5,23",
-        "5,26",
         "5,35"
       ],
       "lk": [
@@ -1325,7 +1389,8 @@
     "card": {
       "title": "Tot oder im Sterben?",
       "text": "Bei Matthäus ist das Mädchen schon tot, als der Vater kommt. Markus und Lukas erzählen den Ablauf anders."
-    }
+    },
+    "fact": "«Talitha kumi» (Mk 5,41) ist Aramäisch, die Alltagssprache Jesu. Markus bewahrt solche Worte öfter und übersetzt sie, etwa «Effatha» (Mk 7,34) und «Abba» (Mk 14,36)."
   },
   "96": {
     "hint": "die Zahl: Matthäus erzählt zweimal von zwei Blinden, Markus und Lukas von einem einzigen. Nur Markus nennt seinen Namen: Bartimäus. Bei Matthäus und Markus geschieht es, als Jesus Jericho verlässt, bei Lukas, als er sich der Stadt nähert.",
@@ -1342,7 +1407,8 @@
       ]
     },
     "card": null,
-    "note": "Karte entfernt: Thema doppelt mit einer anderen Karte."
+    "note": "Karte entfernt: Thema doppelt mit einer anderen Karte.",
+    "fact": "Jericho liegt rund 250 Meter unter dem Meeresspiegel. Der Weg hinauf nach Jerusalem überwindet auf etwa 25 km über 1000 Höhenmeter."
   },
   "97": {
     "hint": "wer den Vorwurf erhebt: Bei Matthäus sind es Pharisäer, bei Markus Schriftgelehrte aus Jerusalem, bei Lukas einfach «einige» aus der Menge. Matthäus erzählt die Heilung zweimal; beim zweiten Mal ist der Mann blind und stumm, und die Leute fragen, ob Jesus der Sohn Davids sei.",
@@ -1359,10 +1425,11 @@
         "11,15"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Der Name Beelzebul erinnert an Baal-Sebub, den Gott der Philisterstadt Ekron (2 Kön 1,2); daher kommt die Form «Beelzebub» der lateinischen Bibel und Luthers."
   },
   "98": {
-    "hint": "den Zusammenhang: Das Wort von der grossen Ernte und den wenigen Arbeitern ist bei Matthäus und Lukas fast gleich. Matthäus bringt es vor der Aussendung der Zwölf, Lukas erst vor der Aussendung weiterer Jünger. Bei Markus führt das Mitleid mit den Schafen ohne Hirten dazu, dass Jesus die Menge lange lehrt.",
+    "hint": "wie Matthäus zwei Worte verbindet: das Mitleid mit den Schafen ohne Hirten, das Markus vor der Speisung der Fünftausend bringt, und das Wort von der grossen Ernte und den wenigen Arbeitern, das Lukas erst vor der Aussendung weiterer Jünger hat. Bei Matthäus leitet beides die Aussendung der Zwölf ein.",
     "focus": {
       "mt": [
         "9,36",
@@ -1376,13 +1443,14 @@
       ]
     },
     "card": null,
-    "note": "«weitere Jünger» bezieht sich auf Lk 10,1 (ausserhalb des Stellenbereichs); Zahl 70/72 bewusst weggelassen, weil Handschriften schwanken."
+    "note": "«weitere Jünger» bezieht sich auf Lk 10,1 (ausserhalb des Stellenbereichs); Zahl 70/72 bewusst weggelassen, weil Handschriften schwanken.",
+    "fact": "Mt 9,35 wiederholt fast wörtlich Mt 4,23. Die beiden Sätze rahmen Bergpredigt und Wundertaten (Mt 5 bis 9): Jesus lehrt, verkündigt und heilt."
   },
   "99": {
-    "hint": "die Ausrüstung: Bei Markus dürfen die Zwölf einen Stock mitnehmen und Sandalen tragen. Bei Matthäus sind Schuhwerk und Stock ausdrücklich verboten, bei Lukas der Stock ebenfalls. Nur Matthäus sagt ausserdem, sie sollten nicht zu den Heiden und in keine Stadt der Samariter gehen.",
+    "hint": "die Ausrüstung: Bei Markus dürfen die Zwölf einen Stock mitnehmen und sollen Sandalen tragen. Bei Matthäus sind Schuhe und Stock ausdrücklich verboten, bei Lukas der Stock ebenfalls. Einig sind sich alle drei: kein Ranzen, kein Geld und nicht zwei Röcke.",
     "focus": {
       "mt": [
-        "10,5",
+        "10,9",
         "10,10"
       ],
       "mk": [
@@ -1397,7 +1465,7 @@
     "note": "Karte entfernt: Thema doppelt mit einer anderen Karte."
   },
   "100": {
-    "hint": "die Frage, wer den Verfolgten vor Gericht die Worte gibt: Bei Matthäus redet der Geist ihres Vaters in ihnen, bei Markus der heilige Geist. Lukas hat beides: einmal lehrt sie der heilige Geist, einmal sagt Jesus, er selbst werde ihnen Worte und Weisheit geben. Matthäus bringt die Warnung schon bei der Aussendung der Zwölf.",
+    "hint": "die Frage, wer den Verfolgten vor Gericht die Worte gibt: Bei Matthäus redet der Geist ihres Vaters in ihnen, bei Markus der heilige Geist. Lukas hat beides: einmal lehrt sie der heilige Geist, einmal sagt Jesus, er selbst werde ihnen «Redegabe und Weisheit» verleihen. Matthäus bringt die Warnung schon bei der Aussendung der Zwölf.",
     "focus": {
       "mt": [
         "10,19",
@@ -1411,31 +1479,33 @@
         "21,15"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Die Geisselung in der Synagoge (Mt 10,17) folgte Dtn 25,3, das höchstens vierzig Schläge erlaubt. Paulus schreibt, er habe fünfmal «vierzig weniger einen» erhalten (2 Kor 11,24)."
   },
   "101": {
     "same": [
       196
     ],
-    "hint": "die Preise und das Gericht: Bei Matthäus werden zwei Sperlinge verkauft, bei Lukas fünf für den doppelten Preis. Bei Matthäus bekennt sich Jesus selbst vor seinem Vater im Himmel zu denen, die ihn bekennen. Bei Lukas tut es der Menschensohn vor den Engeln Gottes.",
+    "hint": "wer sich im Gericht zu den Bekennern stellt: Bei Matthäus sagt Jesus «zu dem werde auch ich mich vor meinem himmlischen Vater bekennen». Bei Lukas spricht er vom Menschensohn, der sich «vor den Engeln Gottes» bekennt, und beim Verleugnen sagt er nur, der Betreffende werde vor den Engeln Gottes verleugnet werden.",
     "focus": {
       "mt": [
-        "10,29",
-        "10,32"
+        "10,32",
+        "10,33"
       ],
       "lk": [
-        "12,6",
-        "12,8"
+        "12,8",
+        "12,9"
       ]
     },
     "card": {
       "title": "Wie viel kostet ein Sperling?",
       "text": "Bei Matthäus kauft man zwei, bei Lukas fünf für das Doppelte. Nachrechnen lohnt sich."
     },
-    "note": "Münzbezeichnungen schwanken je Übersetzung (Menge Mt: «ein paar Pfennige»); daher nur das Verhältnis 1:2 genannt (griechisch ἀσσαρίου / ἀσσαρίων δύο)."
+    "note": "Münzbezeichnungen schwanken je Übersetzung (Menge Mt: «ein paar Pfennige»); daher nur das Verhältnis 1:2 genannt (griechisch ἀσσαρίου / ἀσσαρίων δύο).",
+    "fact": "Im Griechischen kosten bei Matthäus zwei Sperlinge ein As (assarion), bei Lukas fünf Sperlinge zwei As: wer doppelt kaufte, bekam einen dazu. Ein As war der sechzehnte Teil eines Denars, des Tageslohns eines Arbeiters (Mt 20,2)."
   },
   "102": {
-    "hint": "das Bild: Bei Matthäus bringt Jesus nicht Frieden, sondern das Schwert (μάχαιραν). Bei Lukas bringt er Entzweiung (διαμερισμόν), und er rechnet vor: fünf in einem Haus, drei gegen zwei und zwei gegen drei.",
+    "hint": "das Bild: Bei Matthäus bringt Jesus nicht Frieden, sondern «das Schwert» (μάχαιραν). Bei Lukas bringt er «Zwiespalt» (διαμερισμόν), und er rechnet vor: fünf in einem Haus, drei gegen zwei und zwei gegen drei.",
     "focus": {
       "mt": [
         "10,34"
@@ -1445,7 +1515,8 @@
         "12,52"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Die Reihe Sohn gegen Vater, Tochter gegen Mutter, Schwiegertochter gegen Schwiegermutter stammt aus Mi 7,6; Menge setzt sie in Mt 10,35–36 deshalb als Zitat."
   },
   "103": {
     "hint": "das harte Wort bei Lukas: Wer Vater und Mutter, Frau, Kinder und Geschwister nicht hasst (μισεῖ), kann nicht Jesu Jünger sein. Bei Matthäus geht es darum, wen man mehr liebt: Wer Vater oder Mutter mehr liebt als Jesus, ist seiner nicht wert. Markus hat nur das Wort vom Kreuz und vom Leben, das man verliert.",
@@ -1463,13 +1534,13 @@
     "card": {
       "title": "Soll man seine Eltern hassen?",
       "text": "So sagt es Jesus bei Lukas. Matthäus macht daraus eine Frage der grösseren Liebe."
-    }
+    },
+    "fact": "«Hassen» kann im hebräischen Sprachgebrauch «weniger lieben, zurücksetzen» heissen: Jakob liebt Rahel mehr als Lea, und gleich danach heisst es, Lea sei «gehasst» (Gen 29,30–31)."
   },
   "104": {
-    "hint": "den Becher Wasser: Bei Matthäus bekommt ihn einer der Geringen, weil er ein Jünger ist, und das Wasser ist kalt. Bei Markus bekommen ihn die Jünger, weil sie zu Christus gehören. Lukas spricht stattdessen vom Hören: Wer euch hört, hört mich, und wer euch ablehnt, lehnt mich ab.",
+    "hint": "den Becher Wasser: Bei Matthäus bekommt ihn «einer von diesen geringen Leuten», weil er ein Jünger heisst, und es ist ein Becher «frischen» Wassers. Bei Markus bekommen ihn die Jünger selbst, weil sie «Christus angehören». Lukas und Johannes haben keinen Becher, nur die Kette: Wer euch hört oder aufnimmt, der hört oder nimmt mich auf.",
     "focus": {
       "mt": [
-        "10,40",
         "10,42"
       ],
       "mk": [
@@ -1477,17 +1548,22 @@
       ],
       "lk": [
         "10,16"
+      ],
+      "jn": [
+        "13,20"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Im griechischen Text von Mt 10,42 steht das Wort «Wasser» gar nicht: Wörtlich heisst es «einen Becher Kaltes» (ποτήριον ψυχροῦ)."
   },
   "106": {
-    "hint": "die Szene bei Lukas: Dort wird die Frage des Johannes zweimal wiederholt, und gerade in jener Stunde heilt Jesus viele, bevor er antwortet. So sehen die Boten selbst, was sie berichten sollen. Nur Matthäus erwähnt hier, dass Johannes im Gefängnis sitzt.",
+    "hint": "die Szene bei Lukas: Die Frage des Johannes steht dort zweimal wörtlich, erst als Auftrag, dann im Mund der Boten, und «in eben jener Stunde» heilt Jesus viele, bevor er antwortet. So sehen die Boten selbst, was sie berichten sollen. Nur Matthäus erwähnt hier, dass Johannes im Gefängnis sitzt.",
     "focus": {
       "mt": [
         "11,2"
       ],
       "lk": [
+        "7,19",
         "7,20",
         "7,21"
       ]
@@ -1495,19 +1571,21 @@
     "card": null
   },
   "107": {
-    "hint": "die Einschübe: Nur Matthäus sagt ausdrücklich, Johannes sei Elia, der kommen soll. Nur Lukas erzählt, dass das Volk und die Zöllner sich von Johannes taufen liessen, die Pharisäer und Gesetzeslehrer aber nicht. Beim Schlusssatz über die Weisheit weichen bei Matthäus alte Handschriften ab: «Werke» oder «Kinder».",
+    "hint": "das, was auf den Satz vom Kleinsten im Reich folgt: Bei Matthäus kommt das Wort vom Himmelreich, das sich «mit Gewalt Bahn» bricht, und «Er ist Elia, der da kommen soll». Lukas bringt das Gewaltwort erst in Lk 16,16 und erzählt hier, dass Volk und Zöllner sich von Johannes taufen liessen, Pharisäer und Gesetzeslehrer aber nicht.",
     "focus": {
       "mt": [
-        "11,14",
-        "11,19"
+        "11,12",
+        "11,14"
       ],
       "lk": [
         "7,29",
-        "7,30"
+        "7,30",
+        "16,16"
       ]
     },
     "card": null,
-    "note": "Mt 11,19: Menge/Zürcher «Werke», Elberfelder/Luther «Kinder» (Textvariante); daher kein Kontrast zu Lk 7,35 behauptet."
+    "note": "Mt 11,19: Menge/Zürcher «Werke», Elberfelder/Luther «Kinder» (Textvariante); daher kein Kontrast zu Lk 7,35 behauptet.",
+    "fact": "In Mt 11,19 lesen die ältesten Handschriften (Sinaiticus, Vaticanus) «durch ihre Werke»; viele spätere Handschriften haben «Kinder» wie in Lk 7,35. Darum steht in manchen Bibeln auch bei Matthäus «Kinder»."
   },
   "108": {
     "hint": "die Stellung von Sodom: Bei Matthäus kommt der Vergleich am Schluss und gilt Kapernaum. Bei Lukas steht er am Anfang und gilt jeder Stadt, die die ausgesandten Jünger nicht aufnimmt. Nur Matthäus leitet ein: Jesus tadelt die Städte, in denen die meisten seiner Wunder geschehen waren.",
@@ -1520,7 +1598,8 @@
         "10,12"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Chorazin wird in der ganzen Bibel nur in diesem Weheruf genannt (Mt 11,21; Lk 10,13). Seine Ruinen mit einer Synagoge aus Basalt liegen rund 3 km nördlich von Kapernaum."
   },
   "109": {
     "hint": "die fast wörtliche Übereinstimmung: Das Lob an den Vater und das Wort über Vater und Sohn lauten bei Matthäus und Lukas nahezu gleich. Nur Lukas sagt, dass Jesus dabei im Geist jubelte.",
@@ -1533,10 +1612,11 @@
       ]
     },
     "card": null,
-    "note": "Elberfelder Lk 10,21 «im Geiste» ohne «heilig» (Textvariante), daher nur «im Geist»."
+    "note": "Elberfelder Lk 10,21 «im Geiste» ohne «heilig» (Textvariante), daher nur «im Geist».",
+    "fact": "Der Satz «niemand erkennt den Sohn als nur der Vater, und niemand erkennt den Vater als nur der Sohn» klingt wie Johannes (vgl. Joh 10,15) und gilt deshalb in der Forschung als besonders «johanneisches» Wort in den ersten drei Evangelien."
   },
   "113": {
-    "hint": "das Schweigegebot: Bei Markus rufen die unreinen Geister, Jesus sei der Sohn Gottes, und er verbietet ihnen, ihn bekannt zu machen. Matthäus deutet das Schweigen mit einem langen Jesajawort über den Knecht Gottes, der nicht schreit. Nur Lukas sagt, eine Kraft sei von Jesus ausgegangen und habe alle geheilt.",
+    "hint": "das Schweigegebot: Bei Markus rufen die unreinen Geister «Du bist der Sohn Gottes!», und Jesus verbietet ihnen, ihn offenbar zu machen. Bei Matthäus gilt das Verbot den Geheilten, und er deutet es mit dem langen Jesajawort vom Knecht, der «nicht zanken noch schreien» wird. Lukas hat kein Schweigegebot: Bei ihm geht eine Kraft von Jesus aus und heilt alle.",
     "focus": {
       "mt": [
         "12,16",
@@ -1553,7 +1633,7 @@
     "card": null
   },
   "117": {
-    "hint": "die Ankläger und ein Bild: Bei Matthäus sind es Pharisäer, bei Markus Schriftgelehrte aus Jerusalem, bei Lukas einige aus der Menge. Und Jesus treibt die Geister bei Matthäus durch den Geist Gottes aus (Πνεύματι), bei Lukas durch den Finger Gottes (δακτύλῳ).",
+    "hint": "die Ankläger und ein Bild: Bei Matthäus sind es Pharisäer, bei Markus Schriftgelehrte aus Jerusalem, bei Lukas einige aus der Menge. Jesus treibt die Geister bei Matthäus «durch den Geist Gottes» aus (πνεύματι), bei Lukas «durch Gottes Finger» (δακτύλῳ). Bei Markus fehlt dieser Satz.",
     "focus": {
       "mt": [
         "12,24",
@@ -1570,7 +1650,8 @@
     "card": {
       "title": "Geist oder Finger Gottes?",
       "text": "Derselbe Satz Jesu, zwei verschiedene Bilder für Gottes Kraft."
-    }
+    },
+    "fact": "«Gottes Finger» erinnert an Ex 8,15: Dort müssen die Zauberer des Pharao bei der Mückenplage eingestehen, hier sei der Finger Gottes am Werk."
   },
   "118": {
     "hint": "die Begründung: Nur Markus erklärt, warum Jesus das sagt: weil man behauptete, er habe einen unreinen Geist. Matthäus und Lukas unterscheiden dafür: Ein Wort gegen den Menschensohn wird vergeben, eine Lästerung gegen den heiligen Geist nicht. Dieser Satz über den Menschensohn fehlt bei Markus.",
@@ -1589,7 +1670,8 @@
     "card": {
       "title": "Warum gerade diese Sünde?",
       "text": "Markus nennt in einem kurzen Nachsatz den Anlass. Matthäus und Lukas lassen ihn weg."
-    }
+    },
+    "fact": "Das Scheltwort «Schlangenbrut» (Mt 12,34) braucht Matthäus dreimal: im Mund des Täufers (Mt 3,7), hier und in der Rede gegen die Pharisäer (Mt 23,33)."
   },
   "120": {
     "same": [
@@ -1624,7 +1706,8 @@
         "8,21"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Die Worte «[und deine Schwestern]» in Mk 3,32 setzt Menge in eckige Klammern: Sie fehlen in vielen alten Handschriften, darunter Sinaiticus und Vaticanus."
   },
   "122": {
     "hint": "die Zahlen: Bei Matthäus bringt der gute Boden hundert-, sechzig- und dreissigfach, bei Markus dieselben Zahlen in umgekehrter Reihenfolge, bei Lukas nur hundertfach. Nur bei Lukas verdorrt die Saat auf dem Fels, weil ihr die Feuchtigkeit fehlt, nicht wegen der Sonne.",
@@ -1640,10 +1723,11 @@
         "8,8"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Hundertfältige Ernte ist schon im Alten Testament ein Zeichen besonderen Segens: Isaak erntet im Land der Philister das Hundertfache seiner Saat (Gen 26,12)."
   },
   "124": {
-    "hint": "die Frage, wer das Wort wegnimmt: bei Matthäus der Böse, bei Markus der Satan, bei Lukas der Teufel. Und der gute Boden: Bei Matthäus hört man das Wort und versteht es (συνιείς), bei Markus nimmt man es an, bei Lukas hält man es in einem guten Herzen fest und bringt mit Ausdauer Frucht.",
+    "hint": "die Frage, wer das Wort wegnimmt: bei Matthäus der Böse, bei Markus der Satan, bei Lukas der Teufel. Und der gute Boden: Bei Matthäus hört man das Wort und versteht es (συνιείς), bei Markus nimmt man es auf, bei Lukas hält man es «in einem feinen und guten Herzen» fest und bringt «mit Beharrlichkeit» Frucht.",
     "focus": {
       "mt": [
         "13,19",
@@ -1659,7 +1743,8 @@
       ]
     },
     "card": null,
-    "note": "Luther 1912 übersetzt Mt 13,19 «der Arge»; im Hinweis unzitiert als «der Böse» beschrieben."
+    "note": "Luther 1912 übersetzt Mt 13,19 «der Arge»; im Hinweis unzitiert als «der Böse» beschrieben.",
+    "fact": "«Fein und gut» heisst griechisch καλὸς καὶ ἀγαθός. Mit genau dieser Wendung beschrieben die Griechen seit der Klassik ihr Ideal des edlen, rechtschaffenen Menschen (Kalokagathie)."
   },
   "125": {
     "hint": "das Hören: Bei Markus mahnt Jesus, darauf zu achten, was man hört (τί), bei Lukas, wie man hört (πῶς). Nur Lukas sagt, dass dem, der nicht hat, sogar das genommen wird, was er zu haben meint. Matthäus bringt diese Sprüche verstreut an anderen Stellen.",
@@ -1677,10 +1762,9 @@
     "same": [
       209
     ],
-    "hint": "den Ort und das Ende: Bei Matthäus sät ein Mann das Senfkorn auf seinen Acker, bei Lukas in seinen Garten, bei Markus ist nur von der Erde die Rede. Bei Matthäus und Lukas wird daraus ein Baum, bei Markus die grösste Gartenpflanze mit grossen Zweigen, in deren Schatten die Vögel nisten. Lukas sagt nichts davon, dass das Korn so klein ist.",
+    "hint": "das, was aus dem Senfkorn wird: Bei Markus wird es «grösser als alle anderen Gartengewächse» und treibt grosse Zweige, unter seinem Schatten nisten die Vögel. Bei Lukas wird es «zu einem Baume», in dessen Zweigen sie nisten. Matthäus hat beides: grösser als die Gartengewächse und ein Baum. Lukas erwähnt nicht, wie klein das Korn ist.",
     "focus": {
       "mt": [
-        "13,31",
         "13,32"
       ],
       "mk": [
@@ -1691,7 +1775,8 @@
         "13,19"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Die Vögel, die in den Zweigen nisten, sind ein altes Bild: In Ez 17,23 und Dan 4 steht ein grosser Baum, in dem die Vögel wohnen, für ein Reich, das viele Völker umfasst."
   },
   "129": {
     "same": [
@@ -1706,10 +1791,11 @@
         "13,20"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "«Drei Scheffel» sind griechisch drei Sata, zusammen rund 40 Liter Mehl, genug Brot für weit über hundert Menschen. Dieselbe Menge backt Sara für die drei Gäste Abrahams (Gen 18,6)."
   },
   "130": {
-    "hint": "den Schluss: Matthäus sieht in der Rede in Gleichnissen ein Prophetenwort erfüllt. Markus sagt stattdessen, Jesus habe so geredet, wie die Leute es zu hören vermochten, und seinen Jüngern unter sich alles ausgelegt.",
+    "hint": "den Schluss: Matthäus sieht in der Rede in Gleichnissen ein Prophetenwort erfüllt: «Ich will meinen Mund zu Gleichnissen auftun». Markus sagt stattdessen, Jesus habe so geredet, wie die Leute es «zu verstehen vermochten», und seinen Jüngern unter sich alles ausgelegt.",
     "focus": {
       "mt": [
         "13,35"
@@ -1719,7 +1805,8 @@
         "4,34"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das «Prophetenwort» in Mt 13,35 stammt aus Ps 78,2, einem Psalm Asafs. Einige alte Handschriften schreiben trotzdem «durch den Propheten Jesaja»."
   },
   "142": {
     "hint": "die Ausrüstung: Bei Markus dürfen die Jünger einen Stock mitnehmen und Sandalen tragen. Bei Lukas ist auch der Stock verboten, bei Matthäus Stock und Schuhe. Nur Markus erzählt, dass Jesus sie zu zweit aussendet und dass sie Kranke mit Öl salben.",
@@ -1741,7 +1828,8 @@
       "title": "Mit oder ohne Wanderstock?",
       "text": "Bei Markus erlaubt Jesus den Jüngern einen Stock. Bei Matthäus und Lukas nicht."
     },
-    "note": "Mt 10,10 hervorgehoben, seit der Stellen-Parser «10.1,7-11,14» richtig auflöst."
+    "note": "Mt 10,10 hervorgehoben, seit der Stellen-Parser «10.1,7-11,14» richtig auflöst.",
+    "fact": "Krankensalbung mit Öl erwähnt das Neue Testament sonst nur noch in Jak 5,14: Dort sollen die Ältesten der Gemeinde über einem Kranken beten und ihn «mit Öl gesalbt» haben."
   },
   "143": {
     "hint": "Herodes: Bei Matthäus sagt er selbst zu seinen Dienern, Jesus sei der auferweckte Johannes. Bei Markus sagen es zuerst andere, und Herodes stimmt zu. Bei Lukas ist er ratlos, fragt, wer dieser sei, und will Jesus sehen. Markus nennt ihn König, die beiden anderen Vierfürst (τετραάρχης).",
@@ -1758,7 +1846,8 @@
         "9,9"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "In Mk 6,14 schwanken die Handschriften zwischen «er (Herodes) sagte» und «man sagte». Menge folgt «man sagte», wie heute auch der Nestle-Aland-Text."
   },
   "144": {
     "hint": "die Rollen: Bei Matthäus will Herodes den Täufer töten und fürchtet nur das Volk. Bei Markus ist es Herodias, die ihn töten will, während Herodes Johannes für gerecht und heilig hält, ihn schützt und ihm gern zuhört. Lukas erwähnt nur kurz die Gefangennahme.",
@@ -1777,7 +1866,8 @@
     "card": {
       "title": "Wer wollte Johannes tot sehen?",
       "text": "Bei Matthäus ist es Herodes selbst. Bei Markus seine Frau, während Herodes dem Täufer sogar gern zuhörte."
-    }
+    },
+    "fact": "Nach dem jüdischen Geschichtsschreiber Flavius Josephus wurde Johannes in der Festung Machärus östlich des Toten Meeres hingerichtet; Josephus nennt auch den Namen der Tochter der Herodias: Salome."
   },
   "145": {
     "hint": "die Ruhepause: Nur Markus erzählt, dass Jesus die zurückgekehrten Apostel an einen einsamen Ort zum Ausruhen einlädt, weil so viele Leute kamen und gingen, dass sie nicht einmal Zeit zum Essen hatten. Lukas nennt dafür den Ort: Bethsaida.",
@@ -1789,14 +1879,14 @@
         "9,10"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Bethsaida («Haus des Fischfangs») lag am Nordufer des Sees Gennesaret nahe der Jordanmündung. Der Vierfürst Philippus baute den Ort zur Stadt aus und nannte ihn nach einer Frau des Kaiserhauses «Julias»."
   },
   "146": {
-    "hint": "die Brote: Bei Matthäus, Markus und Lukas haben die Jünger die fünf Brote und zwei Fische. Bei Johannes gehören sie einem Knaben, und es sind Gerstenbrote. Nur Matthäus sagt, Frauen und Kinder seien nicht mitgezählt. Und nur bei Johannes will die Menge Jesus danach zum König machen.",
+    "hint": "die Frage, woher die Brote kommen: Bei Matthäus, Markus und Lukas haben die Jünger selbst fünf Brote und zwei Fische. Bei Johannes fragt Jesus Philippus, woher man Brote kaufen solle, und Andreas weist auf einen Knaben hin, der «fünf Gerstenbrote und zwei Fische» bei sich hat.",
     "focus": {
       "mt": [
-        "14,17",
-        "14,21"
+        "14,17"
       ],
       "mk": [
         "6,38"
@@ -1805,14 +1895,15 @@
         "9,13"
       ],
       "jn": [
-        "6,9",
-        "6,15"
+        "6,5",
+        "6,9"
       ]
     },
     "card": {
       "title": "Wem gehörten die fünf Brote?",
       "text": "Bei drei Evangelisten den Jüngern. Johannes erzählt von einem Knaben."
-    }
+    },
+    "fact": "Die Speisung der Fünftausend ist das einzige Wunder Jesu, das alle vier Evangelien erzählen. Die «zweihundert Denare» (Mk 6,37; Joh 6,7) entsprechen etwa zweihundert Tageslöhnen eines Arbeiters (vgl. Mt 20,2)."
   },
   "148": {
     "hint": "das Ziel der Überfahrt: Bei Matthäus und Markus landet Jesus in Gennesaret, wo die Kranken nur sein Gewand berühren wollen. Bei Johannes sucht die Menge ihn in Kapernaum und fragt, wann er hergekommen sei. Nur Markus erzählt, wie man Kranke auf Bahren herumträgt und auf die Plätze legt.",
@@ -1830,7 +1921,8 @@
         "6,25"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Die «Quaste» (griechisch kraspedon) meint die Schaufäden, die fromme Juden nach 4. Mose 15,38–39 an den vier Zipfeln des Obergewandes trugen, hebräisch Zizit."
   },
   "150": {
     "hint": "den Schluss: Matthäus endet damit, dass Essen mit ungewaschenen Händen nicht unrein macht. Markus geht weiter: Nichts, was von aussen in den Menschen hineingeht, kann ihn unrein machen, und ein Nachsatz spricht davon, dass alle Speisen gereinigt werden (καθαρίζων). Nur Markus erklärt ausserdem die Waschbräuche und das Wort Korban.",
@@ -1845,7 +1937,8 @@
       ]
     },
     "card": null,
-    "note": "Mk 7,19 wird verschieden übersetzt (Menge/Luther: der natürliche Weg, der alle Speisen reinigt bzw. ausfegt; Zürcher: damit erklärte er alle Speisen für rein). Hinweis bewusst offen formuliert. Mk 7,3 nur als Erklärung der Bräuche erwähnt, ohne Wertung."
+    "note": "Mk 7,19 wird verschieden übersetzt (Menge/Luther: der natürliche Weg, der alle Speisen reinigt bzw. ausfegt; Zürcher: damit erklärte er alle Speisen für rein). Hinweis bewusst offen formuliert. Mk 7,3 nur als Erklärung der Bräuche erwähnt, ohne Wertung.",
+    "fact": "Mk 7,16 («Wer Ohren hat zu hören, der höre!») steht bei Menge in eckigen Klammern: Der Vers fehlt in den ältesten Handschriften, etwa im Codex Sinaiticus und im Codex Vaticanus."
   },
   "151": {
     "hint": "das Gespräch: Nur bei Matthäus schweigt Jesus zuerst, die Jünger wollen die Frau wegschicken, und Jesus sagt, er sei nur zu den verlorenen Schafen Israels gesandt. Bei Markus sagt er, zuerst (πρῶτον) sollen die Kinder satt werden. Matthäus lässt Jesus ihren grossen Glauben loben, Markus ihr Wort.",
@@ -1863,7 +1956,8 @@
     "card": {
       "title": "Warum antwortete Jesus ihr nicht?",
       "text": "Nur Matthäus erzählt, dass Jesus die Frau zuerst keiner Antwort würdigt. Am Ende lobt er ihren Glauben."
-    }
+    },
+    "fact": "«Syrophönizierin» (Mk 7,26) bezeichnet eine Phönizierin aus der römischen Provinz Syrien, im Unterschied zu den Phöniziern Nordafrikas um Karthago. Matthäus wählt mit «kanaanäisch» den alten biblischen Namen für die Bewohner des Landes."
   },
   "152": {
     "hint": "die Art der Heilung: Matthäus fasst viele Heilungen in wenigen Sätzen zusammen. Markus erzählt von einem einzigen Tauben, den Jesus beiseite nimmt: Er legt ihm die Finger in die Ohren, berührt mit Speichel seine Zunge, seufzt und sagt ein fremdes Wort, das Markus übersetzt: «Tu dich auf!»",
@@ -1876,22 +1970,23 @@
         "7,34"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das griechische Wort für den Mann, der «kaum lallen konnte» (mogilalos, Mk 7,32), kommt im Neuen Testament nur hier vor; in der griechischen Bibel des Alten Testaments steht es nur in Jes 35,6, wo die Zunge des Stummen jubeln wird."
   },
   "153": {
-    "hint": "den Ort am Schluss: Bei Matthäus fährt Jesus in die Gegend von Magadan (in manchen Handschriften und Übersetzungen Magdala), bei Markus nach Dalmanutha. Nur Matthäus zählt viertausend Männer, Frauen und Kinder nicht mitgerechnet. Markus erzählt, dass Jesus die Fische eigens segnet.",
+    "hint": "die Fische: Bei Matthäus antworten die Jünger gleich: «Sieben und ein paar kleine Fische», und Jesus nimmt Brote und Fische zusammen. Bei Markus sagen sie nur «Sieben»; die Fische kommen erst nach dem Brotbrechen zur Sprache, und Jesus spricht eigens den Segen über sie.",
     "focus": {
       "mt": [
-        "15,38",
-        "15,39"
+        "15,34",
+        "15,36"
       ],
       "mk": [
-        "8,7",
-        "8,9",
-        "8,10"
+        "8,5",
+        "8,7"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Weder Magadan (Mt 15,39) noch Dalmanutha (Mk 8,10) lässt sich sicher lokalisieren; spätere Handschriften ersetzen Magadan durch das bekannte Magdala."
   },
   "154": {
     "hint": "die Antwort: Bei Matthäus und Lukas wird kein Zeichen gegeben ausser dem Zeichen des Jona. Bei Markus seufzt Jesus tief und sagt, diesem Geschlecht werde überhaupt kein Zeichen gegeben. Bei Matthäus und Lukas spricht er zudem vom Himmel, den sie deuten können, die Zeit aber nicht.",
@@ -1909,7 +2004,8 @@
       ]
     },
     "card": null,
-    "note": "Mt 16,2b-3 fehlt in einigen alten Handschriften; Menge setzt keine Klammern, daher nicht erwähnt. Karte entfernt: Thema doppelt mit einer anderen Karte."
+    "note": "Mt 16,2b-3 fehlt in einigen alten Handschriften; Menge setzt keine Klammern, daher nicht erwähnt. Karte entfernt: Thema doppelt mit einer anderen Karte.",
+    "fact": "Die Wetterregeln bei Lukas passen genau zu Palästina: Wolken aus dem Westen kommen vom Mittelmeer und bringen Regen, der Südwind weht aus der Wüste und bringt Hitze (Lk 12,54–55)."
   },
   "155": {
     "hint": "die Deutung des Sauerteigs: Bei Matthäus warnt Jesus vor dem Sauerteig der Pharisäer und Sadduzäer, und die Jünger verstehen, dass ihre Lehre gemeint ist. Bei Lukas ist es die Heuchelei. Markus nennt die Pharisäer und Herodes und erklärt nichts: Die Szene endet mit der Frage, ob sie immer noch nicht verstehen.",
@@ -1929,10 +2025,11 @@
     "card": {
       "title": "Was ist der Sauerteig?",
       "text": "Matthäus und Lukas geben zwei verschiedene Antworten. Markus lässt die Frage offen."
-    }
+    },
+    "fact": "Menge unterscheidet «Körbe» und «Körbchen» (Mt 16,9–10; Mk 8,19–20): Im Griechischen stehen zwei verschiedene Wörter, kophinos bei den Fünftausend und spyris bei den Viertausend, genau wie in den beiden Speisungsberichten."
   },
   "159": {
-    "hint": "Petrus: Nur Matthäus gibt seinen Einspruch wörtlich wieder, und nur dort nennt Jesus ihn ein Ärgernis (σκάνδαλον). Markus betont, dass Jesus ganz offen sprach und beim Tadel die Jünger ansah. Lukas erzählt den Wortwechsel mit Petrus gar nicht.",
+    "hint": "Petrus: Nur Matthäus gibt seinen Einspruch wörtlich wieder («Nimmermehr darf dir das widerfahren!»), und nur dort nennt Jesus ihn einen «Fallstrick» (σκάνδαλον). Markus betont, dass Jesus «ganz offen» sprach und beim Tadel seine Jünger anblickte. Lukas erzählt den Wortwechsel mit Petrus gar nicht.",
     "focus": {
       "mt": [
         "16,22",
@@ -1946,10 +2043,11 @@
         "9,22"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Dies ist die erste von drei Leidensankündigungen, die alle drei ersten Evangelien in gleicher Abfolge bringen (bei Markus 8,31; 9,31; 10,33–34)."
   },
   "160": {
-    "hint": "kleine Zusätze: Nur Lukas sagt, man solle sein Kreuz täglich (καθ᾽ ἡμέραν) auf sich nehmen. Nur Markus spricht davon, das Leben um Jesu und um des Evangeliums willen zu verlieren. Und das Versprechen am Schluss lautet verschieden: den Menschensohn in seinem Reich kommen sehen (Matthäus) oder das Reich Gottes (Markus, Lukas).",
+    "hint": "kleine Zusätze: Nur Lukas sagt, man solle sein Kreuz «Tag für Tag» auf sich nehmen. Nur Markus sagt «um meinetwillen und um der Heilsbotschaft willen». Und das Versprechen am Schluss: den Menschensohn in seiner Königsherrschaft kommen sehen (Matthäus), das Reich Gottes mit Macht (Markus), das Reich Gottes (Lukas).",
     "focus": {
       "mt": [
         "16,28"
@@ -1963,7 +2061,8 @@
         "9,27"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "«Den Tod schmecken» ist eine semitische Redewendung für «sterben»; sie begegnet im Neuen Testament auch in Joh 8,52 und Hebr 2,9."
   },
   "162": {
     "hint": "den Schluss: Nur Matthäus sagt ausdrücklich, dass die Jünger verstanden, Jesus habe von Johannes dem Täufer gesprochen. Markus nennt keinen Namen, verweist aber zweimal auf die Schrift: über den Menschensohn und über Elia stehe geschrieben, was geschehen müsse.",
@@ -1976,7 +2075,8 @@
         "9,13"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Die Erwartung, Elia komme vor dem Tag des Herrn, stammt aus den letzten Versen des Alten Testaments (Mal 3,23–24); dort soll er die Herzen der Väter den Söhnen zuwenden, daher «alles wieder in den rechten Stand bringen»."
   },
   "163": {
     "hint": "das Gespräch mit dem Vater, das nur Markus erzählt: Jesus fragt, seit wann der Junge leidet, und der Vater ruft, er glaube, und bittet um Hilfe gegen seinen Unglauben. Auch die Erklärung danach unterscheidet sich: Bei Matthäus liegt es am mangelnden Glauben der Jünger, bei Markus fehlt das Gebet. Lukas erwähnt, dass es der einzige Sohn war.",
@@ -1996,7 +2096,8 @@
       "title": "Kann man glauben und zugleich zweifeln?",
       "text": "Ein Vater sagt bei Markus beides in einem Atemzug. Matthäus und Lukas erzählen diese Szene nicht."
     },
-    "note": "Mt 17,20: Menge «Kleinglaube», Luther/Elberfelder «Unglaube» (Textvariante), daher «mangelnder Glaube». Mt 17,21 steht bei Menge in eckigen Klammern; nicht erwähnt."
+    "note": "Mt 17,20: Menge «Kleinglaube», Luther/Elberfelder «Unglaube» (Textvariante), daher «mangelnder Glaube». Mt 17,21 steht bei Menge in eckigen Klammern; nicht erwähnt.",
+    "fact": "Menges «fallsüchtig» (Mt 17,15) gibt das griechische selēniazetai wieder, wörtlich «mondsüchtig»: In der Antike brachte man Krampfanfälle mit dem Mond in Verbindung."
   },
   "164": {
     "hint": "die Reaktion der Jünger: Bei Matthäus werden sie tief betrübt, haben also verstanden. Bei Markus und Lukas verstehen sie das Wort nicht und fürchten sich zu fragen. Lukas fügt hinzu, es sei vor ihnen verborgen gewesen, und er erwähnt hier weder Tötung noch Auferstehung.",
@@ -2012,7 +2113,8 @@
         "9,45"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das griechische Wort für «überliefert» (paradidōmi) ist dasselbe, das die Evangelien später für den Verrat durch Judas verwenden."
   },
   "166": {
     "hint": "wer das Gespräch beginnt: Bei Matthäus fragen die Jünger offen, wer der Grösste sei. Bei Markus fragt Jesus, worüber sie unterwegs gesprochen haben, und sie schweigen. Bei Lukas kennt Jesus ihre Gedanken. Nur Markus erzählt, dass Jesus das Kind in die Arme nahm, nur Matthäus sagt, man müsse werden wie die Kinder.",
@@ -2030,7 +2132,8 @@
         "9,47"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das griechische Wort für «in die Arme schliessen» kommt im ganzen Neuen Testament nur zweimal vor, beide Male bei Markus und beide Male mit Kindern (Mk 9,36; 10,16)."
   },
   "167": {
     "hint": "ein kleines Fürwort im Schlusssatz: Bei Markus sagt Jesus, wer nicht gegen «uns» (ἡμῶν) sei, sei für uns. Bei Lukas steht im griechischen Text «euch» (ὑμῶν), hier weichen alte Handschriften ab. Markus gibt ausserdem einen Grund an: Wer in Jesu Namen ein Wunder tut, wird nicht so schnell schlecht von ihm reden.",
@@ -2044,7 +2147,8 @@
       ]
     },
     "card": null,
-    "note": "Luther 1912 hat in Lk 9,50 «uns» (andere Textgrundlage); daher der Hinweis auf abweichende Handschriften."
+    "note": "Luther 1912 hat in Lk 9,50 «uns» (andere Textgrundlage); daher der Hinweis auf abweichende Handschriften.",
+    "fact": "An anderer Stelle steht das umgekehrte Wort: «Wer nicht mit mir ist, der ist gegen mich» (Mt 12,30; Lk 11,23)."
   },
   "168": {
     "hint": "den Abschluss bei Markus: Nach den Worten über Hand, Fuss und Auge folgt das Bild vom Wurm, der nicht stirbt, und der rätselhafte Satz, jeder werde mit Feuer gesalzen. Matthäus und Lukas haben das Salzwort an ganz anderer Stelle. Die Verse 44 und 46 fehlen in alten Handschriften, darum sind sie in manchen Übersetzungen leer.",
@@ -2065,7 +2169,8 @@
       "title": "Mit Feuer gesalzen?",
       "text": "Diesen Satz kennt nur Markus. Er steht mitten zwischen harten Warnungen und einem Ruf zum Frieden."
     },
-    "note": "Mk 9,44 und 9,46 sind bei Menge leer (Textvarianten); Luther 1912 hat dort Text. Der Hinweis spricht deshalb nur von alten Handschriften."
+    "note": "Mk 9,44 und 9,46 sind bei Menge leer (Textvarianten); Luther 1912 hat dort Text. Der Hinweis spricht deshalb nur von alten Handschriften.",
+    "fact": "«Wo ihr Wurm nicht stirbt und das Feuer nicht erlischt» (Mk 9,48) zitiert den allerletzten Vers des Jesajabuches (Jes 66,24)."
   },
   "170": {
     "hint": "den Weg, den Matthäus beschreibt: zuerst unter vier Augen, dann mit Zeugen, zuletzt vor der Gemeinde. Bei Lukas ist es ein einziger Satz, und er endet mit dem Vergeben, wenn der Bruder es bereut. Das Wort vom Binden und Lösen hat bei Johannes eine Entsprechung im Vergeben und Behalten der Sünden.",
@@ -2083,7 +2188,8 @@
         "20,23"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das Wort «Gemeinde» (ekklēsia) steht in den Evangelien nur zweimal, beide Male bei Matthäus (Mt 16,18; 18,17). Die «zwei oder drei Zeugen» zitieren 5. Mose 19,15."
   },
   "172": {
     "hint": "die Zahlen: Bei Matthäus fragt Petrus, ob siebenmal genüge, und Jesus antwortet mit einer viel grösseren Zahl (ἑβδομηκοντάκις ἑπτά), die man als 77 oder als 70 mal 7 verstehen kann. Bei Lukas gibt es keine Frage des Petrus: Siebenmal am Tag soll man vergeben, wenn der andere jedes Mal umkehrt.",
@@ -2099,7 +2205,8 @@
     "card": {
       "title": "Wie oft muss man vergeben?",
       "text": "Lukas nennt sieben Mal an einem Tag. Bei Matthäus wird die Zahl so gross, dass niemand mehr mitzählt."
-    }
+    },
+    "fact": "Genau dieselbe griechische Zahl steht in der Septuaginta in 1. Mose 4,24, wo Lamech sich «siebenundsiebzigmal» rächen will; dort meint sie eindeutig 77."
   },
   "174": {
     "same": [
@@ -2117,10 +2224,11 @@
         "9,51"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Mit Lk 9,51 beginnt der lukanische Reisebericht, der bis etwa Lk 19,27 reicht; fast zehn Kapitel, mit vielem, das nur Lukas überliefert."
   },
   "177": {
-    "hint": "die Zahl: Nur Lukas erzählt, dass Jesus nach den Zwölf noch siebzig weitere aussendet, zu zweit. In manchen alten Handschriften sind es zweiundsiebzig. Viele Worte kennt Matthäus aus der Aussendung der Zwölf; das Bild von den Schlangen und Tauben hat nur er, das Verbot, unterwegs jemanden zu grüssen, nur Lukas.",
+    "hint": "die Zahl: Nur Lukas erzählt, dass Jesus nach den Zwölf noch «siebzig andere» aussendet, «paarweise»; in manchen alten Handschriften sind es zweiundsiebzig. Vieles davon hat Matthäus in der Aussendung der Zwölf. Nur er hat «klug wie die Schlangen und ohne Falsch wie die Tauben», nur Lukas die Mahnung, sich unterwegs mit niemand in lange Begrüssungen einzulassen.",
     "focus": {
       "mt": [
         "10,16"
@@ -2134,7 +2242,8 @@
       "title": "Wie viele hat Jesus ausgesandt?",
       "text": "Nur Lukas kennt eine zweite, viel grössere Aussendung. Und schon die alten Handschriften sind sich bei der Zahl nicht einig."
     },
-    "note": "Menge: siebzig; der griechische Text des Dossiers (OpenGNT) hat zweiundsiebzig. Hinweis nennt beides als Handschriftenfrage."
+    "note": "Menge: siebzig; der griechische Text des Dossiers (OpenGNT) hat zweiundsiebzig. Hinweis nennt beides als Handschriftenfrage.",
+    "fact": "Die Völkertafel in 1. Mose 10 zählt im hebräischen Text 70 Völker, in der griechischen Septuaginta 72; dieselbe Schwankung zeigen die Handschriften in Lk 10,1."
   },
   "178": {
     "hint": "den Rahmen: Bei Matthäus stehen die Weherufe für sich, eingeleitet mit dem Satz, die Städte hätten trotz der Wunder nicht umgekehrt. Bei Lukas sind sie Teil der Rede an die ausgesandten Jünger. Nur Matthäus vergleicht Kapernaum zusätzlich mit Sodom, das noch stünde, hätte es diese Wunder gesehen.",
@@ -2163,10 +2272,11 @@
         "13,20"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Der Gedanke entspricht einem jüdischen Rechtsgrundsatz, der in der Mischna (Berakhot 5,5) überliefert ist: «Der Gesandte eines Menschen ist wie er selbst.»"
   },
   "181": {
-    "hint": "die fast wörtliche Übereinstimmung im Dankgebet. Nur Lukas sagt, dass Jesus dabei im Geist jubelte. Und in der Seligpreisung danach nennt Matthäus Propheten und Gerechte, Lukas Propheten und Könige.",
+    "hint": "die fast wörtliche Übereinstimmung im Dankgebet: Gott hat dies «vor Weisen und Klugen verborgen und es Unmündigen geoffenbart». Nur Lukas sagt, dass Jesus dabei «durch den heiligen Geist» jubelte. In der Seligpreisung danach nennt Matthäus «Propheten und Gerechte», Lukas «Propheten und Könige».",
     "focus": {
       "mt": [
         "11,25",
@@ -2180,7 +2290,7 @@
     "card": null
   },
   "188": {
-    "hint": "das Bild für Gottes Kraft: Bei Matthäus treibt Jesus die Dämonen durch den Geist Gottes aus, bei Lukas durch den «Finger Gottes» (δακτύλῳ). Auch die Gegner heissen verschieden: bei Matthäus Pharisäer, bei Markus Schriftgelehrte aus Jerusalem, bei Lukas «einige» aus der Menge.",
+    "hint": "das Bild für Gottes Kraft: Bei Matthäus treibt Jesus die bösen Geister «durch den Geist Gottes» aus, bei Lukas «durch Gottes Finger» (δακτύλῳ θεοῦ). Auch die Gegner heissen verschieden: bei Matthäus die Pharisäer, bei Markus die Schriftgelehrten aus Jerusalem, bei Lukas «einige» aus der staunenden Volksmenge.",
     "focus": {
       "mt": [
         "12,24",
@@ -2213,7 +2323,8 @@
       ]
     },
     "card": null,
-    "note": "Karte entfernt: Thema doppelt mit einer anderen Karte."
+    "note": "Karte entfernt: Thema doppelt mit einer anderen Karte.",
+    "fact": "Die «Königin aus dem Süden» (Mt 12,42; Lk 11,31) ist die Königin von Saba, die nach 1. Könige 10 Salomo besuchte; ihr Reich lag im Süden Arabiens, im heutigen Jemen."
   },
   "192": {
     "hint": "den Zweck des Lichts: Bei Matthäus leuchtet es allen, die im Haus sind, bei Lukas sollen die Eintretenden es sehen. Markus stellt es als Frage und nennt neben dem Scheffel auch das Bett als falschen Ort.",
@@ -2246,7 +2357,8 @@
       ]
     },
     "card": null,
-    "note": "Sensible Stelle (Pharisäer); bewusst nur beschreibend formuliert."
+    "note": "Sensible Stelle (Pharisäer); bewusst nur beschreibend formuliert.",
+    "fact": "Mit Abel (1. Mose 4) und Sacharja (2. Chronik 24,20–22) nennt Lk 11,51 den ersten und den letzten Mord der hebräischen Bibel, denn die Chronikbücher stehen dort am Schluss."
   },
   "195": {
     "hint": "die Ergänzung zu den Pharisäern: Bei Matthäus warnt Jesus auch vor den Sadduzäern, bei Markus vor Herodes. Lukas nennt nur die Pharisäer, erklärt das Bild aber gleich selbst: Gemeint ist die Heuchelei.",
@@ -2261,23 +2373,25 @@
         "12,1"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Vor dem Passafest musste nach 2. Mose 12,15 aller Sauerteig aus dem Haus entfernt werden; darum steht er in der Bibel oft als Bild für etwas, das unbemerkt alles durchdringt."
   },
   "197": {
-    "hint": "den Menschensohn: Bei Matthäus und Lukas wird sogar ein Wort gegen den Menschensohn vergeben, nur die Lästerung gegen den heiligen Geist nicht. Markus erwähnt den Menschensohn hier nicht, sagt aber als Einziger, warum Jesus das sagt: weil man behauptete, er habe einen unreinen Geist.",
+    "hint": "den Menschensohn: Bei Matthäus und Lukas wird sogar ein Wort gegen den Menschensohn vergeben, nur die Lästerung gegen den heiligen Geist nicht. Markus sagt stattdessen, den «Menschenkindern» würden alle Sünden vergeben. Nur er nennt den Anlass: «weil sie behaupteten, er sei von einem unreinen Geist besessen».",
     "focus": {
       "mt": [
         "12,32"
       ],
       "mk": [
-        "3,29",
+        "3,28",
         "3,30"
       ],
       "lk": [
         "12,10"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Die Rede von «dieser Weltzeit» und «der künftigen» (Mt 12,32) entspricht der jüdischen Lehre von zwei Zeitaltern, hebräisch olam ha-se und olam ha-ba."
   },
   "198": {
     "hint": "die Frage, wer den Angeklagten die Worte gibt: Bei Matthäus redet der Geist ihres Vaters in ihnen, bei Markus der heilige Geist, und in Lukas 12 lehrt sie der heilige Geist. In Lukas 21 verspricht Jesus dagegen, er selbst (ἐγὼ) werde ihnen Redegabe und Weisheit geben.",
@@ -2293,10 +2407,11 @@
         "21,15"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Lukas zeigt die Verheissung in seinem zweiten Buch erfüllt: Nach Apostelgeschichte 6,10 konnten die Gegner des Stephanus der Weisheit und dem Geist, mit dem er redete, nicht widerstehen."
   },
   "203": {
-    "hint": "eine verkehrte Welt, die nur Lukas kennt: Der heimkehrende Herr setzt seine wachenden Knechte zu Tisch und bedient sie selbst. Am Schluss endet Matthäus mit Heulen und Zähneknirschen bei den Heuchlern, Lukas mit einer Abstufung: viele oder wenige Schläge, je nachdem, ob der Knecht den Willen seines Herrn kannte.",
+    "hint": "eine verkehrte Welt, die nur Lukas kennt: Der heimkehrende Herr lässt seine wachenden Knechte zu Tisch sitzen und bedient sie selbst. Am Schluss weist Matthäus dem schlechten Knecht seinen Platz «bei den Heuchlern» an, mit «lautem Weinen und Zähneknirschen». Lukas stellt ihn zu den «Ungetreuen» und stuft ab: viele oder wenige Schläge, je nachdem, ob der Knecht den Willen seines Herrn kannte.",
     "focus": {
       "mt": [
         "24,51"
@@ -2310,17 +2425,17 @@
     "card": {
       "title": "Bedient der Herr seine Knechte?",
       "text": "Bei Lukas kehrt der Herr heim und tut etwas, das kein Herr tut. Matthäus erzählt davon nichts."
-    }
+    },
+    "fact": "Lk 12,38 rechnet mit der zweiten und dritten Nachtwache: Die Juden teilten die Nacht in drei Wachen, die Römer in vier, wie sie Mk 13,35 aufzählt."
   },
   "204": {
-    "hint": "das Bild: Bei Matthäus bringt Jesus nicht Frieden, sondern das Schwert. Bei Lukas spricht er stattdessen von Spaltung (διαμερισμόν) und rechnet vor: fünf in einem Haus, drei gegen zwei und zwei gegen drei. Nur Lukas beginnt mit dem Feuer, das Jesus auf die Erde werfen will, und mit einer Taufe, die ihm noch bevorsteht.",
+    "hint": "das Bild: Bei Matthäus bringt Jesus nicht Frieden, «sondern das Schwert». Bei Lukas spricht er stattdessen von «Zwiespalt» (διαμερισμόν) und rechnet vor: fünf in einem Haus, «drei werden gegen zwei und zwei gegen drei stehen». Nur Lukas beginnt mit dem Feuer, das Jesus auf die Erde werfen will.",
     "focus": {
       "mt": [
         "10,34"
       ],
       "lk": [
         "12,49",
-        "12,50",
         "12,51",
         "12,52"
       ]
@@ -2341,10 +2456,11 @@
       ]
     },
     "card": null,
-    "note": "Mt 16,2b-3 fehlt in einigen alten Handschriften; im Hinweis bewusst nicht erwähnt, da Menge hier keine Klammern setzt."
+    "note": "Mt 16,2b-3 fehlt in einigen alten Handschriften; im Hinweis bewusst nicht erwähnt, da Menge hier keine Klammern setzt.",
+    "fact": "Die Wetterregel Mt 16,2b–3 fehlt in wichtigen alten Handschriften wie dem Codex Sinaiticus und dem Codex Vaticanus; die heutigen griechischen Ausgaben setzen sie darum in eckige Klammern."
   },
   "206": {
-    "hint": "die letzte Münze: Bei Matthäus muss man bis zum letzten Quadrans (κοδράντην) bezahlen, bei Lukas bis zum letzten Lepton (λεπτὸν), einer noch kleineren Münze. Nur Lukas leitet mit der Frage ein, warum man nicht selbst beurteilt, was recht ist.",
+    "hint": "die letzte Münze: Bei Matthäus muss man bis zum letzten «Pfennig» bezahlen, griechisch ein Quadrans (κοδράντην). Bei Lukas bis zum letzten «Heller», einem Lepton (λεπτὸν), der kleinsten Münze, nur halb so viel wert. Nur Lukas leitet mit der Frage ein, warum man nicht von sich aus beurteilt, was recht ist.",
     "focus": {
       "mt": [
         "5,26"
@@ -2354,21 +2470,23 @@
         "12,59"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das Verhältnis steht in Mk 12,42: Die arme Witwe legt zwei Lepta in den Opferkasten, «das ist ein Quadrans»."
   },
   "211": {
-    "hint": "die Ausreden vor der verschlossenen Tür: Bei Matthäus berufen sich die Abgewiesenen auf ihre Taten in Jesu Namen: Weissagen, Austreiben, Wunder. Bei Lukas darauf, dass sie mit ihm gegessen haben und er auf ihren Strassen gelehrt hat. Matthäus spricht von einer engen Pforte und zwei Wegen, Lukas von einer engen Tür, die der Hausherr abschliesst.",
+    "hint": "worauf sich die Abgewiesenen berufen: Bei Matthäus auf ihre Taten «kraft deines Namens»: prophetisch geredet, böse Geister ausgetrieben, Wunder vollbracht. Bei Lukas darauf, dass sie mit dem Hausherrn gegessen und getrunken haben und er auf ihren Strassen gelehrt hat. Die Antwort ist beide Male eine Abweisung: «Niemals habe ich euch gekannt» und «ich weiss nicht, woher ihr seid».",
     "focus": {
       "mt": [
-        "7,13",
-        "7,22"
+        "7,22",
+        "7,23"
       ],
       "lk": [
-        "13,25",
-        "13,26"
+        "13,26",
+        "13,27"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Im Griechischen steht bei Matthäus πύλη, das Tor einer Stadt, bei Lukas θύρα, die Haustür, die der Hausherr abschliesst; Menge übersetzt beide Male «Pforte»."
   },
   "213": {
     "same": [
@@ -2387,7 +2505,8 @@
       "title": "Ist der Ruf schon erklungen?",
       "text": "Bei Matthäus hat die Menge ihn beim Einzug schon gerufen. Bei Lukas liegt er noch in der Zukunft."
     },
-    "note": "Bezug auf Einzug (Mt 21,9; Lk 19,38) liegt ausserhalb des Stellenbereichs, ergibt sich aber aus der Reihenfolge der Evangelien. Ἔρημος («verödet») bewusst weggelassen: schwankt in den Handschriften bei beiden, Luther 1912 hat es auch bei Lukas."
+    "note": "Bezug auf Einzug (Mt 21,9; Lk 19,38) liegt ausserhalb des Stellenbereichs, ergibt sich aber aus der Reihenfolge der Evangelien. Ἔρημος («verödet») bewusst weggelassen: schwankt in den Handschriften bei beiden, Luther 1912 hat es auch bei Lukas.",
+    "fact": "Der Ruf stammt aus Psalm 118,26, dem letzten Psalm des Hallel, das an den grossen Wallfahrtsfesten und beim Passamahl gesungen wurde."
   },
   "216": {
     "same": [
@@ -2407,7 +2526,8 @@
     "card": {
       "title": "Warum wird ein Gast hinausgeworfen?",
       "text": "Nur bei Matthäus endet das fröhliche Fest für einen der Gäste in der Finsternis draussen."
-    }
+    },
+    "fact": "Mit dem Satz «nötige die Leute hereinzukommen» (lateinisch compelle intrare, Lk 14,23) rechtfertigte Augustinus staatlichen Zwang gegen die Donatisten; der Vers wurde so jahrhundertelang zum Beleg für Glaubenszwang."
   },
   "217": {
     "hint": "die Schärfe: Bei Matthäus ist Jesu nicht wert, wer Vater oder Mutter mehr liebt als ihn. Bei Lukas kann nicht sein Jünger sein, wer seine Familie und sogar sein eigenes Leben nicht hasst (μισεῖ). Nur Lukas fügt die Beispiele vom Turmbau und vom König vor dem Krieg an.",
@@ -2456,7 +2576,8 @@
       "title": "Gibt es eine Ausnahme?",
       "text": "Bei Matthäus ja. Bei Markus und Lukas steht das Wort ohne Einschränkung."
     },
-    "note": "Der Zusatz in Mt 19,9 (Entlassene heiraten) steht bei Menge in Klammern und bei Luther 1912 im Text; deshalb Hinweis auf Handschriften."
+    "note": "Der Zusatz in Mt 19,9 (Entlassene heiraten) steht bei Menge in Klammern und bei Luther 1912 im Text; deshalb Hinweis auf Handschriften.",
+    "fact": "Nach jüdischem Recht (5. Mose 24,1) konnte nur der Mann einen Scheidebrief ausstellen. Dass eine Frau sich von ihrem Mann scheidet, wie Mk 10,12 voraussetzt, war vor allem im griechischen und römischen Recht möglich."
   },
   "229": {
     "hint": "die Reihenfolge: Bei Lukas kommt zuerst das Wehe über den, durch den die Verführung kommt, dann das Bild vom Mühlstein. Bei Matthäus ist es umgekehrt, bei Markus fehlt das Wehe ganz. Nur Matthäus und Markus sagen von diesen Kleinen, dass sie glauben.",
@@ -2473,7 +2594,8 @@
         "17,2"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Matthäus und Markus sprechen griechisch von einem «Eselsmühlstein» (μύλος ὀνικός), dem schweren oberen Stein einer Mühle, die von einem Esel gedreht wurde, im Gegensatz zur kleinen Handmühle im Haus."
   },
   "230": {
     "hint": "den Weg: Bei Matthäus geht man unter vier Augen zum Bruder, um ihn zu gewinnen. Bei Lukas soll man ihm vergeben, wenn er bereut, und zwar auch dann, wenn das siebenmal am Tag geschieht.",
@@ -2486,7 +2608,8 @@
         "17,4"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Bei Matthäus folgt wenige Verse später die Frage des Petrus, ob siebenmal Vergeben genüge; die Antwort lautet: «Nicht bis zu siebenmal, sondern bis siebenzigmal siebenmal» (Mt 18,21–22)."
   },
   "231": {
     "hint": "Berg und Baum: Bei Matthäus versetzt ein Glaube wie ein Senfkorn einen Berg, bei Lukas verpflanzt er einen Baum (συκαμίνῳ) ins Meer. Markus hat hier kein Senfkorn; seine Antwort verweist auf das Gebet. Der Vers Matthäus 17,21 fehlt in alten Handschriften.",
@@ -2508,19 +2631,21 @@
     "note": "Mk 9,29: Elberfelder und Luther 1912 lesen «Gebet und Fasten», darum nur «verweist auf das Gebet». Baumname variiert (Maulbeerbaum / Maulbeerfeigenbaum)."
   },
   "235": {
-    "hint": "die Vergleiche: Matthäus und Lukas erinnern beide an Noah, nur Lukas auch an Lot und an Lots Frau. Bei Matthäus sind zwei auf dem Feld, bei Lukas liegen zwei in derselben Nacht auf einem Bett. Nur Lukas sagt hier, der Menschensohn müsse zuerst viel leiden. Lukas 17,36 fehlt in alten Handschriften.",
+    "hint": "die Vergleiche aus der Urgeschichte: Matthäus und Lukas erinnern beide an die Tage Noahs, als man ass und trank, bis die Sintflut kam. Nur Lukas fügt die Tage Lots hinzu: Man kaufte und verkaufte, pflanzte und baute, bis es «Feuer und Schwefel vom Himmel» regnete. Und nur er mahnt: «Denkt an Lots Frau!»",
     "focus": {
       "mt": [
-        "24,40"
+        "24,37",
+        "24,38"
       ],
       "lk": [
-        "17,25",
+        "17,26",
         "17,28",
-        "17,32",
-        "17,34"
+        "17,29",
+        "17,32"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Lukas 17,36 («Zwei werden auf dem Felde sein …») fehlt in den ältesten Handschriften und wird darum in vielen Ausgaben ausgelassen; der Satz ist vermutlich aus Mt 24,40 nachgetragen worden."
   },
   "252": {
     "hint": "die Frage, wer Mose ins Spiel bringt: Bei Markus fragt Jesus zuerst, was Mose geboten habe, und die Pharisäer zitieren ihn. Bei Matthäus bringen die Pharisäer Mose als Einwand, und Jesus antwortet, Mose habe die Scheidung nur wegen der Herzenshärte erlaubt. Nur Matthäus schliesst mit dem Wort über die Ehelosigkeit um des Himmelreichs willen.",
@@ -2539,7 +2664,7 @@
     "note": "Zürcher übersetzt Mt 19,7 mit «gestattet» statt «geboten»; Hinweis darum ohne diesen Wortgegensatz formuliert."
   },
   "255": {
-    "hint": "den Lohn der Nachfolge: Nur Markus sagt, dass man Häuser, Geschwister und Äcker schon jetzt hundertfach zurückerhält, und fügt hinzu: unter Verfolgungen. Die Zusage, die Jünger würden auf Thronen sitzen und die zwölf Stämme Israels richten, steht bei Matthäus hier, bei Lukas erst beim letzten Mahl.",
+    "hint": "den Lohn der Nachfolge: Markus und Lukas sagen, dass man schon «in dieser Zeitlichkeit» Wertvolleres empfängt. Nur Markus zählt auf, was man zurückerhält, Häuser, Brüder und Schwestern, Mütter, Kinder und Äcker, und fügt hinzu: «inmitten von Verfolgungen». Die zwölf Throne der Jünger stehen bei Matthäus hier, bei Lukas erst beim letzten Mahl.",
     "focus": {
       "mt": [
         "19,28"
@@ -2552,7 +2677,8 @@
         "22,30"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Die Worte in eckigen Klammern in Mk 10,24 («für Menschen, die sich auf Geld und Gut verlassen») fehlen in den ältesten Handschriften; sie mildern das harte Wort ab und sind wohl später hinzugekommen."
   },
   "256": {
     "hint": "den Rahmen: Der Satz über Letzte und Erste steht bei Matthäus direkt vor diesem Gleichnis und direkt danach, aber in umgekehrter Reihenfolge. Markus und Lukas kennen den Satz, erzählen das Gleichnis aber nicht. Der Zusatz über Berufene und Auserwählte fehlt in einigen alten Handschriften.",
@@ -2571,7 +2697,8 @@
       "title": "Warum bekommen alle gleich viel?",
       "text": "Wer eine Stunde gearbeitet hat, erhält denselben Lohn wie wer den ganzen Tag in der Hitze stand. Nur Matthäus erzählt dieses Gleichnis."
     },
-    "note": "Mt 19,30 (die umgekehrte Form vor dem Gleichnis) liegt ausserhalb des Stellenbereichs und ist nicht im focus. Mt 20,16b: Menge in Klammern, Zürcher lässt es weg, Elberfelder und Luther haben es ohne Kennzeichnung."
+    "note": "Mt 19,30 (die umgekehrte Form vor dem Gleichnis) liegt ausserhalb des Stellenbereichs und ist nicht im focus. Mt 20,16b: Menge in Klammern, Zürcher lässt es weg, Elberfelder und Luther haben es ohne Kennzeichnung.",
+    "fact": "Ein Denar war der übliche Tageslohn eines Arbeiters. Die Stunden werden ab Sonnenaufgang gezählt: Die dritte Stunde ist etwa 9 Uhr, die sechste Mittag, die neunte 15 Uhr, die elfte etwa 17 Uhr, also eine Stunde vor Feierabend."
   },
   "262": {
     "hint": "die Einzelheiten: Nur Matthäus nennt ausdrücklich die Kreuzigung. Nur Markus erzählt, dass Jesus vorausging und die Nachfolgenden sich fürchteten. Lukas verweist auf das, was die Propheten geschrieben haben, und betont, dass die Zwölf nichts davon verstanden.",
@@ -2607,7 +2734,8 @@
     "card": {
       "title": "Wer wollte die Ehrenplätze?",
       "text": "Bei Markus fragen die zwei Brüder selbst. Bei Matthäus bringt eine andere Person die Bitte vor."
-    }
+    },
+    "fact": "«Wohltäter» (Lk 22,25, griechisch εὐεργέτης) war ein offizieller Ehrentitel hellenistischer Herrscher; der ägyptische König Ptolemaios III. etwa trug den Beinamen Euergetes."
   },
   "265": {
     "hint": "eine Geschichte, die nur Lukas erzählt: Der Oberzöllner Zachäus steigt auf einen Baum, weil er klein ist, und verspricht nach dem Besuch Jesu die Hälfte seines Vermögens den Armen. Der Schlusssatz vom Menschensohn, der das Verlorene sucht und rettet, steht ähnlich auch bei Matthäus, fehlt dort aber in alten Handschriften.",
@@ -2624,7 +2752,8 @@
     "card": {
       "title": "Wer lädt hier wen ein?",
       "text": "Jesus lädt sich selbst bei einem Mann ein, über den alle murren."
-    }
+    },
+    "fact": "Mit dem vierfachen Ersatz geht Zachäus weit über das Gesetz hinaus: Vierfach musste nur ein gestohlenes Schaf ersetzt werden (2. Mose 21,37); wer Unrecht freiwillig bekannte, gab das Genommene und ein Fünftel dazu zurück (3. Mose 5,20–24)."
   },
   "266": {
     "same": [
@@ -2645,7 +2774,8 @@
       "title": "Talent oder Pfund?",
       "text": "Bei Matthäus bekommen die Knechte verschieden viel, bei Lukas alle gleich viel. Und nur bei Lukas geht es auch um einen Königsthron."
     },
-    "note": "Mk 13,34 ist nur ein entfernter Anklang und wird nicht hervorgehoben. Lk 19,13: Menge «Minen», die anderen «Pfund(e)»; darum beides genannt."
+    "note": "Mk 13,34 ist nur ein entfernter Anklang und wird nicht hervorgehoben. Lk 19,13: Menge «Minen», die anderen «Pfund(e)»; darum beides genannt.",
+    "fact": "Ein Talent entsprach rund 6000 Denaren, also dem Lohn von fast zwanzig Arbeitsjahren; eine Mine waren 100 Denare. Schon der Knecht mit einem Talent bei Matthäus verwaltet also sechzigmal mehr als ein Knecht bei Lukas."
   },
   "271": {
     "hint": "den Zeitpunkt: Bei Matthäus räumt Jesus den Tempel gleich am Tag des Einzugs. Bei Markus sieht er sich am ersten Abend nur um und geht nach Betanien; die Händler treibt er erst am nächsten Tag hinaus. Nur Matthäus erzählt danach von Heilungen im Tempel und von Kindern, die «Hosianna» rufen.",
@@ -2660,10 +2790,11 @@
         "11,15"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das Schriftwort in Mt 21,16 ist Psalm 8,3 nach der griechischen Übersetzung (Septuaginta): Dort steht «Lobpreis», im hebräischen Text dagegen «Macht» oder «Bollwerk»."
   },
   "272": {
-    "hint": "das Tempo: Bei Matthäus verdorrt der Feigenbaum auf der Stelle (παραχρῆμα). Bei Markus sehen die Jünger erst am nächsten Morgen, was geschehen ist. Nur Markus fügt hinzu, dass gar nicht die Zeit für Feigen war.",
+    "hint": "das Tempo: Bei Matthäus verdorrt der Feigenbaum «sofort» (παραχρῆμα), noch während Jesus vor ihm steht. Bei Markus geschieht zunächst nichts Sichtbares; es heisst nur: «Und seine Jünger hörten es.» Nur Markus fügt hinzu, dass es «noch nicht die Feigenzeit» war.",
     "focus": {
       "mt": [
         "21,19"
@@ -2673,10 +2804,11 @@
         "11,14"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Markus verschachtelt die Erzählungen: Die Verfluchung des Feigenbaums (Mk 11,12–14) und das Verdorren (Mk 11,20–21) rahmen die Tempelreinigung ein. Matthäus erzählt die Feigenbaum-Geschichte am Stück nach der Tempelreinigung."
   },
   "273": {
-    "hint": "die Unterschiede in der Szene: Nur Johannes erzählt, dass Jesus aus Stricken eine Geissel flocht, und dort sagt Jesus, man solle das Haus seines Vaters nicht zu einem Ort des Handels machen. Nur bei Markus heisst der Tempel ein Bethaus für alle Völker, und nur Markus erzählt, dass Jesus niemanden etwas über den Tempelplatz tragen liess.",
+    "hint": "die Unterschiede in der Szene: Nur Johannes erzählt, dass Jesus sich aus Stricken eine Geissel flocht, und dort sagt Jesus: «Macht das Haus meines Vaters nicht zu einem Kaufhaus!» Nur bei Markus heisst der Tempel ein Bethaus für alle Völker, und nur Markus erzählt, dass Jesus niemanden etwas über den Tempelplatz tragen liess.",
     "focus": {
       "mt": [
         "21,13"
@@ -2694,10 +2826,11 @@
       ]
     },
     "card": null,
-    "note": "Elberfelder Mk 11,17 hat «Nationen» statt «Völker»; darum ohne Anführungszeichen formuliert. Karte entfernt: Thema doppelt mit einer anderen Karte."
+    "note": "Elberfelder Mk 11,17 hat «Nationen» statt «Völker»; darum ohne Anführungszeichen formuliert. Karte entfernt: Thema doppelt mit einer anderen Karte.",
+    "fact": "Das Schriftwort verbindet zwei Prophetenstellen: «Bethaus für alle Völker» stammt aus Jesaja 56,7, die «Räuberhöhle» aus Jeremia 7,11. Nur Markus zitiert Jesaja vollständig."
   },
   "274": {
-    "hint": "den Grund für das Zögern: Bei Markus fürchten die Hohenpriester und Schriftgelehrten Jesus, weil seine Lehre das ganze Volk bewegt. Bei Lukas finden sie keinen Weg, weil das ganze Volk an ihm hängt. Nur Lukas sagt, dass Jesus täglich im Tempel lehrte, und nennt dazu die führenden Männer des Volkes.",
+    "hint": "den Grund für das Zögern: Bei Markus haben die Hohenpriester und Schriftgelehrten «Furcht vor ihm», weil seine Lehre auf das ganze Volk tiefen Eindruck macht. Bei Lukas finden sie keine Möglichkeit, denn «das gesamte Volk hing an ihm». Nur Lukas sagt, dass Jesus täglich im Tempel lehrte, und nennt dazu die «Obersten des Volkes».",
     "focus": {
       "mk": [
         "11,18"
@@ -2707,7 +2840,8 @@
         "19,48"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Für «hing an ihm» braucht Lukas das griechische Verb ἐκκρεμάννυμι, «an etwas herabhängen»; es kommt im ganzen Neuen Testament nur an dieser Stelle vor."
   },
   "275": {
     "hint": "den Ablauf: Bei Matthäus staunen die Jünger, dass der Baum sofort verdorrt ist. Bei Markus sieht man es erst am nächsten Morgen, und Petrus erinnert sich. Nur Markus verbindet hier das Beten mit dem Vergeben; Matthäus hat dieses Wort in der Bergpredigt. Der letzte Vers bei Markus fehlt in alten Handschriften.",
@@ -2737,10 +2871,11 @@
         "20,6"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Hohepriester, Schriftgelehrte und Älteste sind die drei Gruppen, aus denen sich der Hohe Rat (Synedrium) in Jerusalem zusammensetzte; dieselben drei Gruppen verhören Jesus später in Mk 14,53."
   },
   "278": {
-    "hint": "das Urteil: Bei Matthäus sprechen die Zuhörer selbst aus, was der Herr mit den Weingärtnern tun wird. Bei Markus und Lukas sagt es Jesus, und bei Lukas wehren die Zuhörer erschrocken ab. Bei Markus wird der Sohn zuerst getötet und dann hinausgeworfen, bei Matthäus und Lukas umgekehrt.",
+    "hint": "das Urteil: Bei Matthäus sprechen die Zuhörer selbst aus, was der Herr mit den Weingärtnern tun wird. Bei Markus und Lukas sagt es Jesus, und bei Lukas rufen die Zuhörer: «Nimmermehr!» Bei Markus wird der Sohn zuerst getötet und dann hinausgeworfen, bei Matthäus und Lukas umgekehrt.",
     "focus": {
       "mt": [
         "21,39",
@@ -2759,10 +2894,11 @@
       "title": "Wer spricht hier das Urteil?",
       "text": "Bei Matthäus fällen die Zuhörer es selbst, ohne zu merken, dass es sie betrifft."
     },
-    "note": "Card-Text: Mt 21,45 sagt, dass sie erst danach merkten, dass er von ihnen redete. Sensible Stelle (Mt 21,43) bewusst nicht aufgegriffen."
+    "note": "Card-Text: Mt 21,45 sagt, dass sie erst danach merkten, dass er von ihnen redete. Sensible Stelle (Mt 21,43) bewusst nicht aufgegriffen.",
+    "fact": "Matthäus und Markus beschreiben den Weinberg mit Zaun, Kelter und Wachtturm nach dem Weinberglied in Jesaja 5,1–2, wo Israel selbst der Weinberg ist; Lukas lässt diese Ausstattung weg."
   },
   "281": {
-    "hint": "die Antwort Jesu: Bei Lukas unterscheidet er zwischen den Menschen dieser Weltzeit, die heiraten, und denen, die der kommenden Welt gewürdigt werden und nicht mehr sterben können. Nur Lukas fügt hinzu, dass für Gott alle leben, und erzählt, dass einige Schriftgelehrte Jesus Recht geben.",
+    "hint": "die Antwort Jesu: Lukas unterscheidet «die Kinder der jetzigen Weltzeit», die heiraten, von denen, die «würdig befunden» werden, an jener Weltzeit teilzunehmen, und die «nicht mehr sterben» können. Nur Lukas fügt an «denn alle leben ihm», und nur bei ihm sagen mehrere Schriftgelehrte: «Meister, du hast trefflich gesprochen!»",
     "focus": {
       "mt": [
         "22,30"
@@ -2773,10 +2909,12 @@
       "lk": [
         "20,35",
         "20,36",
-        "20,38"
+        "20,38",
+        "20,39"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Die Sadduzäer berufen sich auf die Schwagerehe (Levirat, von lateinisch levir, «Schwager») nach Dtn 25,5–6. Jesus antwortet mit Ex 3,6, also ebenfalls aus den fünf Büchern Mose, der Dornbusch-Erzählung."
   },
   "283": {
     "hint": "die Form: Nur bei Matthäus ist es ein Gespräch, Jesus fragt die Pharisäer, und sie antworten. Bei Markus und Lukas stellt Jesus die Frage selbst in den Raum. Und David spricht bei Matthäus und Markus im Geist, bei Lukas im Buch der Psalmen.",
@@ -2794,27 +2932,29 @@
         "20,42"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das Zitat stammt aus Ps 110,1. Kein anderer Vers des Alten Testaments wird im Neuen Testament so oft zitiert oder angespielt."
   },
   "284": {
-    "hint": "den Umfang: Markus und Lukas überliefern nur eine kurze Warnung vor den Schriftgelehrten. Bei Matthäus wird daraus eine lange Rede mit siebenmaligem «Wehe», die zudem beginnt: Was sie euch sagen, das tut. Gerade der Satz über die Häuser der Witwen, den Markus und Lukas haben, fehlt bei Matthäus in alten Handschriften.",
+    "hint": "den Umfang: Markus und Lukas haben nur eine kurze Warnung vor den Schriftgelehrten, die lange Gewänder, Ehrensitze und die Häuser der Witwen lieben. Matthäus baut daraus eine ganze Rede gegen «Schriftgelehrte und Pharisäer» mit siebenmaligem «Wehe euch», und sie beginnt überraschend: «Alles nun, was sie euch sagen, das tut und befolgt».",
     "focus": {
       "mt": [
         "23,3",
-        "23,14"
+        "23,13"
       ],
       "mk": [
-        "12,40"
+        "12,38"
       ],
       "lk": [
-        "20,47"
+        "20,46"
       ]
     },
     "card": null,
-    "note": "Siebenmal «Wehe euch» ohne den eingeklammerten Vers 23,14 gezählt (13, 15, 16, 23, 25, 27, 29)."
+    "note": "Siebenmal «Wehe euch» ohne den eingeklammerten Vers 23,14 gezählt (13, 15, 16, 23, 25, 27, 29).",
+    "fact": "Mt 23,14 steht bei Menge in eckigen Klammern: Der Vers fehlt in den ältesten Handschriften und wurde wohl später aus Mk 12,40 übernommen. Ohne ihn zählt die Rede genau sieben «Wehe» (Mt 23,13.15.16.23.25.27.29)."
   },
   "286": {
-    "hint": "die fast wörtliche Übereinstimmung: Markus und Lukas erzählen die Szene gleich. Nur Markus rechnet den Wert der zwei kleinen Münzen in eine grössere Münzeinheit um (κοδράντης) und erzählt, dass Jesus dafür eigens seine Jünger herbeirief.",
+    "hint": "die fast wörtliche Übereinstimmung: Markus und Lukas erzählen die Szene beinahe gleich, bis zum Wort «aus ihrer Dürftigkeit». Nur Markus rechnet die «zwei Scherflein» um, «die einen Pfennig ausmachen», und nur bei ihm ruft Jesus eigens «seine Jünger herbei».",
     "focus": {
       "mk": [
         "12,42",
@@ -2824,7 +2964,8 @@
         "21,2"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das «Scherflein» ist das Lepton, die kleinste Kupfermünze im Umlauf. Zwei Lepta ergaben einen römischen Quadrans («Pfennig»), und 64 Quadranten einen Denar, also einen Tageslohn."
   },
   "287": {
     "hint": "die Sprecher: Bei Markus staunt ein einzelner Jünger über die Steine, bei Matthäus kommen die Jünger gemeinsam, bei Lukas reden einige über den Schmuck des Tempels. Die Antwort Jesu ist in allen drei Berichten fast gleich.",
@@ -2839,25 +2980,28 @@
         "21,5"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Der Tempel wurde im Jahr 70 n. Chr. von den Römern unter Titus zerstört. Erhalten blieben Teile der herodianischen Stützmauern des Tempelbergs, darunter die Westmauer mit Quadern von vielen Tonnen Gewicht."
   },
   "288": {
-    "hint": "die Fragenden: Bei Markus sind es nur vier Jünger, und er nennt sie mit Namen: Petrus, Jakobus, Johannes und Andreas. Nur Matthäus lässt sie nach Jesu Ankunft und dem Ende der Weltzeit fragen. Lukas fügt den Kriegen und Erdbeben noch Seuchen und grosse Zeichen am Himmel hinzu.",
+    "hint": "die Frage der Jünger: Bei Markus fragen nur vier, mit Namen Petrus, Jakobus, Johannes und Andreas, «wann wird dies geschehen», also die Zerstörung des Tempels. Matthäus weitet die Frage aus: «welches ist das Zeichen deiner Ankunft und der Vollendung der Weltzeit?» Lukas nennt keine Namen, und die Rede spielt bei ihm nicht auf dem Ölberg.",
     "focus": {
       "mt": [
         "24,3"
       ],
       "mk": [
-        "13,3"
+        "13,3",
+        "13,4"
       ],
       "lk": [
-        "21,11"
+        "21,7"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "«Ankunft» heisst griechisch παρουσία (Parusie), ursprünglich der feierliche Besuch eines Herrschers. Unter den Evangelien gebraucht nur Matthäus dieses Wort, und nur in Kapitel 24."
   },
   "289": {
-    "hint": "die Frage, wer den Verfolgten die Worte gibt: Bei Markus redet der heilige Geist, bei Matthäus der Geist eures Vaters. In der Endzeitrede bei Lukas verspricht Jesus selbst, Mund und Weisheit zu geben. Und nur Lukas sagt, dass manche getötet werden und doch kein Haar von ihrem Haupt verloren geht.",
+    "hint": "die Frage, wer den Verfolgten vor Gericht die Worte gibt: Bei Markus ist es «der heilige Geist», bei Matthäus «der Geist eures Vaters». Lukas hat das Wort zweimal: In Lk 12,12 lehrt sie der heilige Geist, in der Endzeitrede aber verspricht Jesus selbst: «ich selbst werde euch Redegabe und Weisheit verleihen».",
     "focus": {
       "mt": [
         "10,20"
@@ -2867,17 +3011,16 @@
       ],
       "lk": [
         "21,15",
-        "21,18"
+        "12,12"
       ]
     },
     "card": null
   },
   "290": {
-    "hint": "das Zeichen zur Flucht: Matthäus und Markus sprechen verhüllt von einem Gräuel (βδέλυγμα), der an heiliger Stätte steht oder dort, wo er nicht stehen darf, und fügen an, wer das liest, solle darauf achten. Lukas sagt offen: Jerusalem wird von Heeren eingeschlossen. Nur Matthäus nennt beim Gebet um die Flucht auch den Sabbat.",
+    "hint": "das Zeichen zur Flucht: Matthäus und Markus reden verhüllt vom «Greuel der Verwüstung», der an heiliger Stätte steht oder «da, wo er nicht stehen darf», und schieben ein: «der Leser merke auf!» Lukas sagt offen, woran man es erkennt: «Wenn ihr aber Jerusalem von Kriegsheeren umlagert seht».",
     "focus": {
       "mt": [
-        "24,15",
-        "24,20"
+        "24,15"
       ],
       "mk": [
         "13,14"
@@ -2886,10 +3029,11 @@
         "21,20"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Der Ausdruck stammt aus Dan 9,27, 11,31 und 12,11. Dort meint er den Altar für Zeus, den König Antiochus IV. im Jahr 167 v. Chr. im Tempel von Jerusalem errichten liess (1 Makk 1,54)."
   },
   "291": {
-    "hint": "den Blitz: Matthäus vergleicht das Kommen des Menschensohnes mit einem Blitz, der vom Osten bis zum Westen leuchtet. Darum soll man nicht glauben, er sei in der Wüste oder in einer Kammer. Markus hat den Blitz nicht und schliesst mit der Mahnung, Jesus habe alles vorhergesagt. Lukas bringt das Bild vom Blitz in einer anderen Rede.",
+    "hint": "den Blitz: Matthäus vergleicht die «Ankunft des Menschensohnes» mit dem Blitz, der «vom Osten ausgeht und bis zum Westen leuchtet». Darum soll man nicht glauben, er sei in der Wüste oder «in den Gemächern». Markus hat das Bild nicht und schliesst mit «Ich habe euch alles vorhergesagt». Lukas bringt den Blitz in einer früheren Rede.",
     "focus": {
       "mt": [
         "24,26",
@@ -2902,10 +3046,11 @@
         "17,24"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das griechische Wort ἀετός in Mt 24,28 heisst eigentlich «Adler». Weil es hier um Vögel am Aas geht, übersetzt Menge mit «Geier»."
   },
   "292": {
-    "hint": "das Zeichen am Himmel: Nur Matthäus spricht vom Zeichen des Menschensohnes, vom Wehklagen aller Stämme der Erde und vom Schall der Posaune. Lukas schildert stattdessen die Angst der Völker beim Tosen des Meeres und endet mit Trost: Richtet euch auf, denn eure Erlösung naht.",
+    "hint": "das Zeichen am Himmel: Nur Matthäus spricht vom «Zeichen des Menschensohnes», vom Wehklagen aller Geschlechter der Erde und vom «Posaunenschall». Lukas schildert stattdessen die ratlose Angst der Völker «beim Brausen des Meeres» und endet mit Trost: «richtet euch auf und hebt eure Häupter empor; denn eure Erlösung naht».",
     "focus": {
       "mt": [
         "24,30",
@@ -2919,7 +3064,8 @@
         "21,28"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Mt 24,30 verbindet zwei Prophetenworte: das Wehklagen der Geschlechter aus Sach 12,10–14 und den Menschensohn auf den Wolken des Himmels aus Dan 7,13."
   },
   "293": {
     "hint": "den Schluss: Matthäus und Markus enden mit dem Satz, dass niemand Tag und Stunde kennt, weder die Engel noch der Sohn, nur der Vater. Bei Lukas fehlt dieser Satz. Dafür nennt nur er neben dem Feigenbaum alle anderen Bäume und sagt, was nahe ist: das Reich Gottes.",
@@ -2938,7 +3084,8 @@
     "card": {
       "title": "Kannte Jesus den Tag nicht?",
       "text": "Bei Matthäus und Markus sagt er selbst: Nicht einmal der Sohn weiss ihn. Bei Lukas fehlt dieser Satz."
-    }
+    },
+    "fact": "In Mt 24,36 fehlen die Worte «auch der Sohn nicht» in vielen späteren Handschriften, wohl weil Abschreiber an einer Unwissenheit des Sohnes Anstoss nahmen; die ältesten Zeugen haben sie."
   },
   "294": {
     "hint": "den Türhüter: Nur Markus erzählt von dem Hausherrn, der verreist und dem Türhüter aufträgt zu wachen. Dazu zählt er die Nachtzeiten auf: abends, um Mitternacht, beim Hahnenschrei, frühmorgens. Matthäus und Lukas haben stattdessen ein längeres Gleichnis von Knechten, denen Geld anvertraut wird: bei Matthäus drei, bei Lukas zehn.",
@@ -2954,19 +3101,19 @@
         "19,13"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Die vier Zeiten «spät am Abend, Mitternacht, Hahnenschrei, frühmorgens» entsprechen der römischen Einteilung der Nacht in vier Wachen; Markus kennt auch «die vierte Nachtwache» (Mk 6,48)."
   },
   "296": {
-    "hint": "die Beispiele: Matthäus nennt nur die Tage Noahs, Lukas auch die Tage Lots und erinnert an Lots Frau. Bei Matthäus sind zwei auf dem Feld, bei Lukas liegen zwei in der Nacht auf einem Bett. Vers 36 bei Lukas, mit den zwei auf dem Feld, fehlt in vielen alten Handschriften.",
+    "hint": "die Beispiele aus der Vorzeit: Matthäus nennt nur «die Tage Noahs». Lukas fügt «die Tage Lots» hinzu, als man «kaufte und verkaufte», «pflanzte und baute», bis Feuer und Schwefel fiel, und mahnt eigens: «Denkt an Lots Frau!»",
     "focus": {
       "mt": [
-        "24,37",
-        "24,40"
+        "24,37"
       ],
       "lk": [
         "17,28",
-        "17,32",
-        "17,34"
+        "17,29",
+        "17,32"
       ]
     },
     "card": null,
@@ -2984,7 +3131,8 @@
       ]
     },
     "card": null,
-    "note": "Menge übersetzt Lk 12,46 mit «Ungetreuen», Luther und Elberfelder mit «Ungläubigen»; der Hinweis nennt beides."
+    "note": "Menge übersetzt Lk 12,46 mit «Ungetreuen», Luther und Elberfelder mit «Ungläubigen»; der Hinweis nennt beides.",
+    "fact": "«Zerhauen» gibt das griechische διχοτομέω wieder, wörtlich «in zwei Teile schneiden»; es ist die härteste Strafe, die im Gleichnis vorkommt."
   },
   "300": {
     "hint": "eine Szene, die nur Matthäus erzählt: Der König scheidet die Völker wie ein Hirt die Schafe von den Böcken. Beide Seiten fragen erstaunt, wann sie ihn hungrig, fremd oder im Gefängnis gesehen hätten. Johannes kennt nur den Gedanken, dass die einen zum Leben, die anderen zum Gericht auferstehen.",
@@ -3000,23 +3148,24 @@
     "card": {
       "title": "Wussten die Gerechten, wem sie halfen?",
       "text": "Nein. Sie fragen erstaunt zurück und erfahren erst dann, wem sie in Wahrheit gedient haben."
-    }
+    },
+    "fact": "Aus den sechs Taten in Mt 25,35–36 entstand die kirchliche Liste der sieben leiblichen Werke der Barmherzigkeit; als siebtes kam das Begraben der Toten hinzu, angeregt durch das Buch Tobit."
   },
   "305": {
-    "hint": "den Sprecher: Bei Matthäus kündigt Jesus selbst an, dass er in zwei Tagen, am Passa, zur Kreuzigung ausgeliefert wird. Nur Matthäus nennt den Palast des Hohenpriesters Kaiphas als Ort der Beratung. Lukas sagt knapp, sie hätten sich vor dem Volk gefürchtet.",
+    "hint": "die Zeitangabe: Bei Markus steht «in zwei Tagen» als Notiz des Erzählers. Bei Matthäus sagt es Jesus selbst und verbindet es mit seinem Tod: «Ihr wisst, dass übermorgen das Passah stattfindet; da wird der Menschensohn zur Kreuzigung überliefert.» Lukas nennt keine Frist, nur dass das Fest «heran» kam.",
     "focus": {
       "mt": [
-        "26,2",
-        "26,3"
+        "26,2"
       ],
       "mk": [
         "14,1"
       ],
       "lk": [
-        "22,2"
+        "22,1"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Nur Matthäus nennt hier Kaiphas (Mt 26,3). Er war etwa von 18 bis 36 n. Chr. Hoherpriester, länger als jeder andere in römischer Zeit; Josephus nennt ihn «Josef, der Kaiphas heisst»."
   },
   "308": {
     "hint": "die Anweisung: Bei Markus und Lukas sollen die Jünger einem Mann folgen, der einen Wasserkrug trägt, und der Hausherr zeigt ihnen einen grossen, ausgestatteten Raum im Obergeschoss. Bei Matthäus schickt Jesus sie bloss zu einem Mann, dessen Namen er nicht nennt. Nur Lukas nennt die beiden Boten: Petrus und Johannes.",
@@ -3033,24 +3182,27 @@
         "22,10"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Nach Ex 12,6 wurde das Passahlamm am 14. Nisan gegen Abend geschlachtet; das eigentliche Fest der ungesäuerten Brote begann am 15. Nisan. Im Sprachgebrauch zählte man den Schlachttag aber oft schon dazu, wie es Mk 14,12 tut."
   },
   "309": {
-    "hint": "eine Szene, die nur Johannes erzählt: Jesus wäscht beim Mahl seinen Jüngern die Füsse, und Petrus wehrt sich zuerst dagegen. Das Wort vom Knecht, der nicht über seinem Herrn steht, kennen auch Matthäus und Lukas, aber bei ihnen steht es in ganz anderen Reden.",
+    "hint": "eine Szene, die nur Johannes erzählt: Jesus wäscht beim Mahl den Jüngern die Füsse, und Petrus wehrt sich: «Nun und nimmer sollst du mir die Füsse waschen!» Die Sprüche danach kennen auch Matthäus und Lukas, aber aus ganz anderen Reden: vom Knecht, der nicht über seinem Herrn steht (bei Lukas nur vom Jünger und Meister), und «wer mich aufnimmt, nimmt den auf, der mich gesandt hat».",
     "focus": {
       "mt": [
-        "10,24"
+        "10,24",
+        "10,40"
       ],
       "lk": [
         "6,40"
       ],
       "jn": [
-        "13,5",
         "13,8",
-        "13,16"
+        "13,16",
+        "13,20"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das doppelte «Wahrlich, wahrlich» (griechisch ἀμὴν ἀμήν) kommt im Neuen Testament nur im Johannesevangelium vor, dort 25-mal."
   },
   "310": {
     "same": [
@@ -3072,7 +3224,8 @@
         "13,28"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Bei festlichen Mahlzeiten lag man auf Polstern, auf den linken Ellbogen gestützt. So lag der Nachbar zur Rechten mit dem Kopf vor der Brust des anderen, wie der Lieblingsjünger in Joh 13,23."
   },
   "313": {
     "hint": "den Anlass: Bei Matthäus und Markus ärgern sich die zehn anderen Jünger über die zwei Brüder. Bei Lukas streiten alle beim letzten Mahl darüber, wer als der Grösste gelten soll. Nur Lukas sagt, Jesus sei unter ihnen wie einer, der bei Tisch bedient, und nur Matthäus nennt die Zahl der Throne: zwölf.",
@@ -3114,7 +3267,8 @@
       "title": "Wie oft betete Jesus in Getsemane?",
       "text": "Matthäus zählt drei Gebete. Bei Lukas ist es eines, und ein Engel kommt dazu."
     },
-    "note": "Lk 22,43-44 fehlen in wichtigen alten Handschriften; Menge setzt laut Dossier keine Klammern, daher nicht im Hinweis erwähnt."
+    "note": "Lk 22,43-44 fehlen in wichtigen alten Handschriften; Menge setzt laut Dossier keine Klammern, daher nicht im Hinweis erwähnt.",
+    "fact": "Der Name Gethsemane geht auf aramäisch «gat schemanin» zurück und bedeutet «Ölkelter»: Am Ölberg wurden Oliven zu Öl gepresst."
   },
   "331": {
     "hint": "den Schwertschlag: Alle vier erzählen, dass einem Knecht des Hohenpriesters ein Ohr abgeschlagen wird. Nur Johannes nennt Namen: Petrus schlug zu, der Knecht hiess Malchus. Nur Lukas erzählt, dass Jesus das Ohr berührt und heilt. Und nur Markus kennt den jungen Mann, der nackt flieht.",
@@ -3136,20 +3290,23 @@
     "card": {
       "title": "Wer war der junge Mann ohne Kleider?",
       "text": "Nur Markus erzählt von ihm. Er flieht nackt in die Nacht und wird nie wieder erwähnt."
-    }
+    },
+    "fact": "Eine römische Legion umfasste rund 5000 bis 6000 Mann; die «mehr als zwölf Legionen Engel» (Mt 26,53) wären also über 60 000."
   },
   "332": {
-    "hint": "die Antwort Jesu: Bei Markus sagt er dem Hohenpriester ohne Umschweife, dass er es ist. Bei Matthäus gibt er die Frage zurück (Σὺ εἶπας, wörtlich «du hast es gesagt»), bei Lukas antwortet er dem ganzen Rat ähnlich. Johannes erzählt stattdessen von einem Verhör bei Hannas.",
+    "hint": "den Ablauf der Nacht: Bei Matthäus und Markus verhört der Hohe Rat Jesus noch in der Nacht, mit falschen Zeugen und dem Wort vom Abbrechen des Tempels; Petrus verleugnet erst danach. Bei Lukas verleugnet Petrus zuerst, und der Rat tritt erst zusammen, «als es Tag geworden war», ganz ohne Zeugen. Johannes erzählt stattdessen von einem Verhör bei Hannas.",
     "focus": {
       "mt": [
-        "26,64"
+        "26,60",
+        "26,61"
       ],
       "mk": [
-        "14,62"
+        "14,57",
+        "14,58"
       ],
       "lk": [
-        "22,61",
-        "22,70"
+        "22,56",
+        "22,66"
       ],
       "jn": [
         "18,13",
@@ -3160,7 +3317,8 @@
       "title": "Sah Jesus Petrus an?",
       "text": "Nur Lukas erzählt, dass Jesus sich nach dem Hahnenschrei umwandte und Petrus anblickte."
     },
-    "note": "Menge übersetzt Mt 26,64 mit «Ja, ich bin es», daher die wörtliche Wiedergabe mit Griechisch."
+    "note": "Menge übersetzt Mt 26,64 mit «Ja, ich bin es», daher die wörtliche Wiedergabe mit Griechisch.",
+    "fact": "Hannas war von 6 bis 15 n. Chr. Hoherpriester, sein Schwiegersohn Kaiphas von etwa 18 bis 36 n. Chr.; nach Flavius Josephus wurden auch fünf Söhne des Hannas Hohepriester."
   },
   "334": {
     "hint": "den Morgen: Matthäus und Markus erzählen von einem Beschluss in der Frühe, bevor Jesus gefesselt zu Pilatus gebracht wird. Nur Johannes sagt, dass die Ankläger das Amtsgebäude des Statthalters nicht betreten, um rein zu bleiben und das Passamahl essen zu können.",
@@ -3179,10 +3337,11 @@
         "18,28"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "1961 wurde im Theater von Caesarea Maritima ein Inschriftstein gefunden, der Pontius Pilatus als Präfekten von Judäa nennt; er ist eines der ganz wenigen ausserbiblischen Zeugnisse aus seiner Amtszeit."
   },
   "336": {
-    "hint": "die Antwort Jesu: Bei Matthäus, Markus und Lukas antwortet er auf die Frage nach dem König der Juden nur knapp (Σὺ λέγεις, wörtlich «du sagst es»); bei Matthäus und Markus schweigt er danach, und Pilatus wundert sich. Bei Johannes spricht er mit Pilatus über sein Reich, das nicht von dieser Welt ist, und über die Wahrheit.",
+    "hint": "die Länge des Gesprächs: Bei Matthäus, Markus und Lukas antwortet Jesus auf die Frage «Bist du der König der Juden?» mit einem einzigen Satz; bei Matthäus und Markus schweigt er danach, so dass Pilatus sich wundert. Bei Johannes spricht er mit Pilatus über sein Reich, das «nicht von dieser Welt» ist, und über die Wahrheit.",
     "focus": {
       "mt": [
         "27,11",
@@ -3201,7 +3360,8 @@
       ]
     },
     "card": null,
-    "note": "Menge übersetzt Σὺ λέγεις mit «Ja, ich bin es», Luther mit «Du sagst es»; deshalb griechisch plus wörtliche Wiedergabe."
+    "note": "Menge übersetzt Σὺ λέγεις mit «Ja, ich bin es», Luther mit «Du sagst es»; deshalb griechisch plus wörtliche Wiedergabe.",
+    "fact": "Griechisch lautet die Antwort bei allen drei Synoptikern «Su legeis», wörtlich «Du sagst es»; Menge gibt sie als Zustimmung wieder, Luther wörtlich."
   },
   "340": {
     "hint": "den Zeitpunkt: Bei Matthäus und Markus verspotten die Soldaten Jesus und führen ihn gleich danach zur Kreuzigung ab. Bei Johannes geschieht es mitten im Verhör: Pilatus führt Jesus mit Dornenkrone und Purpurmantel hinaus, erklärt, er finde keine Schuld an ihm, und versucht danach noch, ihn freizugeben.",
@@ -3219,10 +3379,11 @@
       ]
     },
     "card": null,
-    "note": "Joh 19,5 nicht zitiert: Menge «Seht, der Mensch!», Luther 1912 «Sehet, welch ein Mensch!»."
+    "note": "Joh 19,5 nicht zitiert: Menge «Seht, der Mensch!», Luther 1912 «Sehet, welch ein Mensch!».",
+    "fact": "Die lateinische Bibel (Vulgata) übersetzt «Seht, der Mensch!» (Joh 19,5) mit «Ecce homo»; unter diesem Titel wurde die Szene in der Kunst zu einem eigenen Bildmotiv."
   },
   "342": {
-    "hint": "das Rohr: Nur Matthäus erzählt, dass die Soldaten es Jesus in die rechte Hand geben, bevor sie ihn damit schlagen. Matthäus und Markus erzählen vom spöttischen Kniefall, Johannes nur von Schlägen ins Gesicht. Die Farbe des Mantels schwankt: Im griechischen Text ist er bei Matthäus scharlachrot (κοκκίνην), sonst purpurn; die Übersetzungen geben das unterschiedlich wieder.",
+    "hint": "das Rohr: Bei Markus schlagen die Soldaten Jesus damit aufs Haupt. Nur Matthäus erzählt, dass sie es ihm zuerst «in die rechte Hand» geben, ehe sie vor ihm niederknien und ihn damit schlagen. Den spöttischen Kniefall kennen Matthäus und Markus; Johannes erwähnt weder Rohr noch Kniefall, nur Schläge ins Gesicht.",
     "focus": {
       "mt": [
         "27,29",
@@ -3236,7 +3397,8 @@
       ]
     },
     "card": null,
-    "note": "Farbangaben in den Übersetzungen uneinheitlich: Menge hat in Mt 27,28 und Joh 19,2 «scharlachrot», Elberfelder und Luther in Mt 27,28 «Purpurmantel». Deshalb nur als Nebenbemerkung mit Verweis auf den griechischen Text."
+    "note": "Farbangaben in den Übersetzungen uneinheitlich: Menge hat in Mt 27,28 und Joh 19,2 «scharlachrot», Elberfelder und Luther in Mt 27,28 «Purpurmantel». Deshalb nur als Nebenbemerkung mit Verweis auf den griechischen Text.",
+    "fact": "Die «ganze Kohorte» (Mt 27,27), bei Markus «Abteilung», ist griechisch speira: eine römische Truppeneinheit mit einer Sollstärke von rund 600 Mann."
   },
   "343": {
     "hint": "den Kreuzträger: Bei Matthäus, Markus und Lukas wird Simon aus Kyrene gezwungen, das Kreuz zu tragen; nur Markus nennt seine Söhne Alexander und Rufus. Bei Johannes trägt Jesus sein Kreuz selbst. Nur Lukas erzählt von den Frauen, die um ihn weinen.",
@@ -3258,10 +3420,11 @@
     "card": {
       "title": "Wer trug das Kreuz?",
       "text": "Drei Evangelien nennen einen Mann, der vom Feld kam. Johannes erzählt es anders."
-    }
+    },
+    "fact": "Cyrene lag im heutigen Libyen und hatte eine grosse jüdische Gemeinde; Apg 6,9 nennt in Jerusalem eine Synagoge, zu der auch Cyrenäer gehörten."
   },
   "345": {
-    "hint": "die Zuschauer: Bei Matthäus und Markus lästern die Vorübergehenden, die Hohenpriester und die Schriftgelehrten. Bei Lukas steht das Volk dabei und schaut zu; es spotten die führenden Männer und die Soldaten. Nur Matthäus berichtet den Spott, Jesus habe auf Gott vertraut und sich Gottes Sohn genannt.",
+    "hint": "die Spötter: Bei Matthäus und Markus lästern die Vorübergehenden, die Hohenpriester und die Schriftgelehrten. Bei Lukas «stand das Volk dabei und sah zu»; es spotten die Mitglieder des Hohen Rates und die Soldaten. Nur Matthäus berichtet den Spott, Jesus habe auf Gott vertraut und gesagt: «Ich bin Gottes Sohn.»",
     "focus": {
       "mt": [
         "27,39",
@@ -3277,7 +3440,8 @@
       ]
     },
     "card": null,
-    "note": "Mk 15,28 und Teil von Lk 23,38 bei Menge in eckigen Klammern; nicht erwähnt, weil nicht Kern des Unterschieds."
+    "note": "Mk 15,28 und Teil von Lk 23,38 bei Menge in eckigen Klammern; nicht erwähnt, weil nicht Kern des Unterschieds.",
+    "fact": "Das Kopfschütteln der Vorübergehenden und der Satz «Er hat auf Gott vertraut: der rette ihn» greifen Psalm 22 auf (Ps 22,8–9), denselben Psalm, dessen Anfang Jesus nach Matthäus und Markus am Kreuz ruft."
   },
   "346": {
     "hint": "die beiden Mitgekreuzigten: Bei Matthäus und Markus schmähen beide Jesus. Bei Lukas nur einer; der andere weist ihn zurecht, bittet Jesus, an ihn zu denken, und erhält die Zusage, noch heute mit ihm im Paradies zu sein.",
@@ -3296,7 +3460,8 @@
     "card": {
       "title": "Haben beide gespottet?",
       "text": "Bei Matthäus und Markus schon. Lukas erzählt von einem, der etwas ganz anderes sagt."
-    }
+    },
+    "fact": "«Paradies» ist ein Wort iranischer Herkunft und bezeichnete ursprünglich einen ummauerten Park; die griechische Übersetzung des Alten Testaments nennt so den Garten Eden."
   },
   "348": {
     "hint": "den Abstand: Bei Matthäus, Markus und Lukas schauen die Frauen von weitem zu; Markus nennt Salome, Matthäus die Mutter der Söhne des Zebedäus, Lukas keine Namen. Bei Johannes stehen sie beim Kreuz, darunter seine Mutter, die Jesus dem Jünger anvertraut, den er lieb hatte.",
@@ -3319,7 +3484,8 @@
     "card": {
       "title": "Stand Jesu Mutter unter dem Kreuz?",
       "text": "Nur Johannes erwähnt sie hier. Bei den anderen stehen die Frauen in der Ferne."
-    }
+    },
+    "fact": "Magdala, die Heimat der Maria von Magdala, war ein Fischerort am Westufer des Sees Gennesaret; bei Ausgrabungen wurde dort 2009 eine Synagoge aus dem 1. Jahrhundert entdeckt."
   },
   "350": {
     "hint": "Joseph von Arimathäa: Jedes Evangelium stellt ihn anders vor, als reichen Mann und Jünger (Matthäus), als angesehenen Ratsherrn (Markus), als Ratsmitglied, das dem Beschluss nicht zugestimmt hatte (Lukas), als heimlichen Jünger (Johannes). Nur Johannes erzählt, dass Nikodemus eine grosse Menge Myrrhe und Aloe mitbrachte.",
@@ -3339,10 +3505,11 @@
         "19,39"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Das «Pfund» in Joh 19,39 ist das römische Pfund (litra) von etwa 327 Gramm; hundert Pfund sind also über 30 Kilogramm Spezereien."
   },
   "353": {
-    "hint": "die Berührung: Bei Matthäus umfassen die Frauen die Füsse Jesu. Bei Johannes sagt Jesus zu Maria von Magdala, sie solle ihn nicht anrühren (Μή μου ἅπτου), denn er sei noch nicht zum Vater aufgefahren. Bei Markus und Lukas glauben die Jünger dem Bericht nicht. Die Markus-Verse gehören zum längeren Markusschluss, der in den ältesten Handschriften fehlt.",
+    "hint": "die Berührung: Bei Matthäus umfassen die Frauen die Füsse Jesu und werfen sich vor ihm nieder. Bei Johannes sagt Jesus zu Maria von Magdala: «Rühre mich nicht an, denn ich bin noch nicht zum Vater aufgefahren!» In den Vergleichsstellen bei Markus und Lukas glauben die Jünger dem Bericht nicht.",
     "focus": {
       "mt": [
         "28,9"
@@ -3361,7 +3528,8 @@
       "title": "Durfte man den Auferstandenen berühren?",
       "text": "Bei Matthäus fassen ihn die Frauen an. Bei Johannes hält Jesus Maria davon ab."
     },
-    "note": "Joh 20,17 lautet in allen vier Übersetzungen «Rühre mich nicht an», trotzdem beschreibend formuliert. Mk 16,9-20 ist der längere Markusschluss (fehlt in den ältesten Handschriften); Menge kennzeichnet ihn hier nicht mit Klammern, daher nicht erwähnt."
+    "note": "Joh 20,17 lautet in allen vier Übersetzungen «Rühre mich nicht an», trotzdem beschreibend formuliert. Mk 16,9-20 ist der längere Markusschluss (fehlt in den ältesten Handschriften); Menge kennzeichnet ihn hier nicht mit Klammern, daher nicht erwähnt.",
+    "fact": "Die lateinische Fassung «Noli me tangere» wurde zum Titel eines Bildmotivs; das griechische «Me mou haptou» steht im Präsens und wird deshalb oft mit «Halte mich nicht fest» übersetzt."
   },
   "355": {
     "hint": "die Aufnahme in Jerusalem: Bei Markus glauben die übrigen Jünger auch diesen beiden nicht. Bei Lukas empfangen die Elf sie schon mit der Nachricht, der Herr sei wirklich auferweckt und dem Simon erschienen. Was Markus in zwei Versen sagt, erzählt Lukas ausführlich bis zum Erkennen beim Brotbrechen. Die Markus-Verse gehören zum längeren Markusschluss, der in den ältesten Handschriften fehlt.",
@@ -3376,7 +3544,8 @@
       ]
     },
     "card": null,
-    "note": "Mk 16,12-13 gehört zum längeren Markusschluss."
+    "note": "Mk 16,12-13 gehört zum längeren Markusschluss.",
+    "fact": "Sechzig Stadien (Lk 24,13) sind etwa 11 bis 12 Kilometer; welches Dorf Emmaus war, ist bis heute umstritten, und einige Handschriften lesen sogar «hundertsechzig Stadien»."
   },
   "356": {
     "hint": "das, was Jesus zeigt: Bei Lukas meinen die Jünger, einen Geist zu sehen; er zeigt Hände und Füsse und isst vor ihren Augen ein Stück Fisch. Bei Johannes zeigt er Hände und Seite, haucht die Jünger an und gibt ihnen den heiligen Geist.",
@@ -3390,7 +3559,8 @@
         "20,22"
       ]
     },
-    "card": null
+    "card": null,
+    "fact": "Für «anhauchen» (Joh 20,22) steht dasselbe griechische Verb emphysao, mit dem die griechische Übersetzung von Gen 2,7 beschreibt, wie Gott dem Menschen den Lebensatem einhaucht; im Neuen Testament kommt es nur hier vor."
   },
   "365": {
     "hint": "den Auftrag und den Ort: Bei Markus sendet Jesus die Jünger in alle Welt, und es heisst, er habe sich zur Rechten Gottes gesetzt. Bei Lukas sollen sie zuerst in Jerusalem bleiben; Jesus segnet sie bei Bethanien, und sie kehren voll Freude zurück und loben Gott im Tempel. Die Markus-Verse gehören zum längeren Markusschluss, der in den ältesten Handschriften fehlt.",
@@ -3406,6 +3576,46 @@
       ]
     },
     "card": null,
-    "note": "Mk 16,15.19 gehört zum längeren Markusschluss; die Himmelfahrtsnotiz Lk 24,51 fehlt in einigen alten Handschriften, Menge kennzeichnet das nicht, daher nicht erwähnt."
+    "note": "Mk 16,15.19 gehört zum längeren Markusschluss; die Himmelfahrtsnotiz Lk 24,51 fehlt in einigen alten Handschriften, Menge kennzeichnet das nicht, daher nicht erwähnt.",
+    "fact": "Das Lukasevangelium beginnt und endet im Tempel von Jerusalem: mit dem Priester Zacharias beim Räucheropfer (Lk 1,9) und mit den Jüngern, die dort «beständig» Gott preisen (Lk 24,53)."
+  },
+  "6": {
+    "fact": "Für seine dreimal vierzehn Geschlechter lässt Matthäus Könige aus: Zwischen Joram und Ussia (Mt 1,8) fehlen Ahasja, Joasch und Amazja, die 1 Chr 3,11–12 nennt."
+  },
+  "18": {
+    "fact": "In einer alten Handschrift (Codex Bezae) lautet die Stimme in Lk 3,22 nach Psalm 2,7: «Du bist mein Sohn, heute habe ich dich gezeugt.»"
+  },
+  "25": {
+    "fact": "Herodes der Grosse begann den Umbau des Tempels nach Josephus in seinem 18. Regierungsjahr, um 20/19 v. Chr. Die «sechsundvierzig Jahre» von Joh 2,20 führen damit etwa ins Jahr 27/28 n. Chr."
+  },
+  "51": {
+    "fact": "Lukas stellt den vier Seligpreisungen vier Weherufe gegenüber, an die Reichen, die Satten, die Lachenden und die Gerühmten (Lk 6,24–26). Bei Matthäus fehlen sie."
+  },
+  "78": {
+    "fact": "Mt 5,5 «Selig sind die Sanftmütigen, denn sie werden das Land ererben» nimmt fast wörtlich Ps 37,11 auf."
+  },
+  "85": {
+    "fact": "Ein Hauptmann (griechisch hekatontarchos, lateinisch centurio) befehligte eine Einheit von rund hundert Mann."
+  },
+  "123": {
+    "fact": "Das Wort aus Jes 6,9–10 vom Hören ohne Verstehen ist eines der meistzitierten Prophetenworte im Neuen Testament: Es steht auch in Joh 12,40 und am Schluss der Apostelgeschichte (Apg 28,26–27)."
+  },
+  "185": {
+    "fact": "Das griechische Wort hinter «auskömmlich» (ἐπιούσιος) ist ausserhalb des Vaterunsers kaum belegt; schon Origenes meinte, die Evangelisten hätten es selbst gebildet. Darum schwanken die Übersetzungen zwischen «täglich», «nötig» und «für morgen»."
+  },
+  "254": {
+    "fact": "Den Titel «reicher Jüngling» gibt es so in keinem Evangelium allein: Nur Matthäus nennt ihn Jüngling (Mt 19,20), nur Lukas einen Obersten (Lk 18,18); reich ist er bei allen dreien."
+  },
+  "264": {
+    "fact": "Jericho liegt rund 250 Meter unter dem Meeresspiegel und gilt als tiefstgelegene Stadt der Welt. Der Weg hinauf nach Jerusalem steigt auf weniger als 30 Kilometern um rund 1000 Meter an."
+  },
+  "333": {
+    "fact": "In vielen Handschriften steht schon in Mk 14,68 «und der Hahn krähte»; in den ältesten Handschriften, dem Codex Sinaiticus und dem Codex Vaticanus, fehlen diese Worte, und Menge lässt sie weg."
+  },
+  "347": {
+    "fact": "Beide letzten Worte bei den Synoptikern sind Psalmworte: Der Ruf der Verlassenheit ist Ps 22,2, das Gebet bei Lukas Ps 31,6. Matthäus gibt den Ruf mit hebräisch «Eli», Markus mit aramäisch «Eloi» wieder."
+  },
+  "352": {
+    "fact": "Mit Mk 16,8 endet das Markusevangelium in den beiden ältesten vollständigen Handschriften, dem Codex Sinaiticus und dem Codex Vaticanus; die Verse 16,9–20 sind ein späterer Schluss."
   }
 }

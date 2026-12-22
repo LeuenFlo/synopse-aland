@@ -246,6 +246,13 @@
     return null;
   }
 
+  /** Spannender Fakt zum Ereignis aus insights.json (nur Deutsch), sonst "". */
+  function factFor(alandNo) {
+    if (!insights || currentLang() !== "de") return "";
+    var item = insights[String(alandNo)];
+    return (item && item.fact) || "";
+  }
+
   /** Zeigt im Vergleichsfenster den Hinweis «Achte auf …», wenn es zum Ereignis eine Beobachtung gibt. */
   function syncHint(el, alandNo) {
     if (!el) return;
@@ -261,9 +268,15 @@
       }
       return;
     }
+    var fact = factFor(alandNo);
     el.innerHTML =
-      '<strong class="compare-modal-hint__label">' + escapeHtml(t("home.discover.hintLabel", "Achte auf")) + "</strong> " +
-      escapeHtml(obs.hint);
+      '<span class="compare-modal-hint__obs"><strong class="compare-modal-hint__label">' +
+      escapeHtml(t("home.discover.hintLabel", "Achte auf")) + "</strong> " +
+      escapeHtml(obs.hint) + "</span>" +
+      (fact
+        ? '<span class="compare-modal-hint__fact"><strong class="compare-modal-hint__fact-label">' +
+          escapeHtml(t("home.discover.factLabel", "Wusstest du?")) + "</strong> " + escapeHtml(fact) + "</span>"
+        : "");
     el.hidden = false;
   }
 

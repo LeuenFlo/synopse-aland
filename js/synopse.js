@@ -958,7 +958,12 @@
       '<div class="reading-layout">' +
       '<article class="gospel-search-result' +
       (translationIsSourceTextForId(translationId) ? " gospel-search-result--greek" : "") +
-      '">' +
+      '"' +
+      /* Griechisch: Verse öffnen per Klick die Wort-für-Wort-Ansicht (js/synopse.greek-tools.js) */
+      (translationId === "greek_slb" && SEARCH_BOOK_NUMBERS[query.book]
+        ? ' data-greek-reading-book="' + SEARCH_BOOK_NUMBERS[query.book] + '" data-greek-reading-chapter="' + query.chapter + '"'
+        : "") +
+      ">" +
       '<header class="gospel-search-result__head">' +
       '<div class="chapter-head">' +
       renderChapterHeadStep(query, -1) +

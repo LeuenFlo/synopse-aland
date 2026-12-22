@@ -48,6 +48,7 @@
       "cta": "Compare",
       "more": "Show more examples",
       "hintLabel": "Look for",
+      "factLabel": "Did you know?",
       "cards": {
         "lastWords": {
           "title": "What were Jesus’ last words?",

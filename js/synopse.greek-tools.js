@@ -985,7 +985,8 @@
         lk: 42,
         jn: 43,
       };
-      grid.querySelectorAll(".text-col").forEach(function (column) {
+      /* lose Spalten (.text-col) oder das fliessende Parallel-Layout (.par-cell, .par-line) */
+      grid.querySelectorAll(".text-col, .par-cell, .par-line").forEach(function (column) {
         let book = null;
         Object.keys(bookByClass).some(function (cls) {
           if (column.classList.contains(cls)) {
@@ -1481,7 +1482,26 @@
         : "";
     }
 
+    /** Lese-Ansicht auf Griechisch: Vers aus Kapitel (am Artikel) und Versnummer (im Vers). */
+    function readingVerseTarget(element) {
+      const verseEl = element && element.closest ? element.closest(".gospel-search-result__verse") : null;
+      const article = verseEl ? verseEl.closest("[data-greek-reading-book]") : null;
+      if (!article) return null;
+      const numEl = verseEl.querySelector(".gospel-search-result__verse-num");
+      const book = Number(article.getAttribute("data-greek-reading-book"));
+      const chapter = Number(article.getAttribute("data-greek-reading-chapter"));
+      const verse = Number(numEl ? numEl.textContent : NaN);
+      if (!Number.isFinite(book) || !Number.isFinite(chapter) || !Number.isFinite(verse)) return null;
+      return { sourcePanel: "reading", book: book, chapter: chapter, verse: verse };
+    }
+
     document.addEventListener("click", function (event) {
+      const readingTarget = readingVerseTarget(event.target);
+      if (readingTarget) {
+        event.preventDefault();
+        openVerseDialogFromTarget(readingTarget);
+        return;
+      }
       const verseLine = event.target.closest("[data-greek-open-verse]");
       if (verseLine) {
         const target = verseTargetFromElement(verseLine);

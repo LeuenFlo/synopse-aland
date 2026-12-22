@@ -48,6 +48,7 @@
       "cta": "Vergleichen",
       "more": "Weitere Beispiele zeigen",
       "hintLabel": "Achte auf",
+      "factLabel": "Wusstest du?",
       "cards": {
         "lastWords": {
           "title": "Was waren Jesu letzte Worte?",

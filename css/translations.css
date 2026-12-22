@@ -2638,3 +2638,20 @@ footer p {
 footer p:last-child {
   margin-bottom: 0;
 }
+
+/* Lese-Ansicht auf Griechisch: Vers antippen öffnet die Wort-für-Wort-Ansicht */
+[data-greek-reading-book] .gospel-search-result__verse {
+  cursor: pointer;
+  border-radius: 0.38rem;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 0.14s ease;
+}
+@media (hover: hover) {
+  [data-greek-reading-book] .gospel-search-result__verse:hover {
+    background: color-mix(in srgb, var(--accent-soft) 90%, transparent);
+  }
+  [data-greek-reading-book] .gospel-search-result__verse:hover .gospel-search-result__verse-num {
+    color: var(--accent);
+  }
+}

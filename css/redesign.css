@@ -1954,3 +1954,28 @@ body.liste-page .par-cell__more a:hover {
 html[data-theme="dark"] body.liste-page .par-cell__more a.text-col-context-link {
   color: var(--accent-ink);
 }
+
+/* Griechisch im Parallel-Layout (js/synopse.parallel.js): SBL Greek wie in der Lese-Ansicht */
+body.liste-page .is-greek-script .par .verse-line {
+  font-family: "SBL Greek", "Times New Roman", "Palatino Linotype", Palatino, serif;
+  font-size: 1.08em;
+}
+body.liste-page .is-greek-script .par .verse-addr {
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+/* Spannender Fakt unter «Achte auf» (data/insights.json, Feld fact) */
+.compare-modal-hint__obs,
+.compare-modal-hint__fact {
+  display: block;
+}
+.compare-modal-hint__fact {
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 0.94em;
+  opacity: 0.92;
+}
+.compare-modal-hint__fact-label {
+  font-weight: 700;
+}

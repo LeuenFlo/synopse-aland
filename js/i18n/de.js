@@ -42,6 +42,9 @@
     "refHint": "Du siehst sofort, ob Matthäus, Markus, Lukas oder Johannes dieselbe Geschichte erzählen.",
     "discoverJump": "Beispiele entdecken",
     "allEvents": "Alle Ereignisse",
+    "motifs": {
+      "words": { "refMt": "Mt 27,46 · Mk 15,34", "refLk": "Lk 23,46", "refJn": "Joh 19,30" }
+    },
     "discover": {
       "heading": "Zum Ausprobieren",
       "intro": "Ein paar Stellen, an denen der Vergleich etwas zeigt, das man beim Lesen eines einzelnen Evangeliums leicht übersieht.",
@@ -144,6 +147,7 @@
     "chooseChapter": "Kapitel wählen",
     "welcome": "Willkommen",
     "daily": "Synopse des Tages",
+    "heroMore": "Beispiele entdecken",
     "settings": "Einstellungen",
     "appearance": "Darstellung",
     "themeLight": "Hell",

@@ -3919,6 +3919,36 @@
     });
   }
 
+  /* Einstieg der Startseite: das Motiv öffnet den Vergleich, der Pfeil führt zu den Beispielen */
+  const homeHeroEl = document.getElementById("home-hero");
+  if (homeHeroEl) {
+    homeHeroEl.addEventListener("click", (e) => {
+      const link = e.target.closest("[data-discover-aland]");
+      if (!link) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const alandNo = parseInt(link.getAttribute("data-discover-aland") || "", 10);
+      const row = Number.isNaN(alandNo) ? null : rowByAlandNo.get(alandNo);
+      if (!row) return;
+      e.preventDefault();
+      openCompareModalAnimated(row, link, link.querySelector(".hero-motif__title"));
+    });
+  }
+  const heroMoreBtn = document.getElementById("hero-more");
+  if (heroMoreBtn && listEl) {
+    heroMoreBtn.addEventListener("click", () => {
+      const target = document.getElementById("list-section") || listEl;
+      const reduced =
+        typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    });
+    /* Sobald gescrollt wird, hat der Pfeil seinen Dienst getan */
+    const syncHeroScrolled = () => {
+      document.body.classList.toggle("is-hero-scrolled", window.scrollY > 40);
+    };
+    window.addEventListener("scroll", syncHeroScrolled, { passive: true });
+    syncHeroScrolled();
+  }
+
   if (explorerChapterEl) {
     explorerChapterEl.addEventListener("click", function (e) {
       const btn = e.target.closest("[data-explorer-group]");

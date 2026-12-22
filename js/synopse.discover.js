@@ -58,10 +58,14 @@
       focus: { mt: ["8,5"], lk: ["7,3", "7,6"] },
     },
   ];
-  // Startseite: zuerst sechs Karten, «Weitere Beispiele zeigen» hängt jeweils sechs an
+  // Startseite: zuerst acht Karten (die erste ist die Synopse des Tages), «Weitere Beispiele zeigen» hängt jeweils acht an
   /* Vielfaches von 4: das Raster hat 4, 2 oder 1 Spalte, so bleibt keine Reihe halb leer */
   var PAGE_SIZE = 8;
   var shownCount = PAGE_SIZE;
+  /* Motiv unter dem Suchfeld der Startseite: Jesus am Kreuz (Velázquez, 1632; freigestellt mit
+   * scripts/cutout_sticker.swift) mit den drei überlieferten letzten Worten. Der Klick öffnet den Vergleich. */
+  var HERO_MOTIF_ALAND = 347;
+  var heroMotifLang = "";
 
   var GOSPEL_SHORT = { mt: "Mt", mk: "Mk", lk: "Lk", jn: "Joh" };
 
@@ -179,13 +183,17 @@
   }
 
   function cardHtml(card, cta) {
-    var body = card.quotes || '<span class="home-discover__text">' + escapeHtml(card.text) + "</span>";
+    var body = card.quotes || '<span class="home-discover__text">' + (card.textHtml || escapeHtml(card.text)) + "</span>";
     var chips = card.quotes
       ? ""
       : '<span class="home-discover__chips" aria-hidden="true">' + card.gospels.map(chipHtml).join("") + "</span>";
+    if (card.daily) {
+      chips = '<span class="home-discover__eyebrow">' + escapeHtml(t("shell.daily", "Synopse des Tages")) + "</span>";
+    }
     return (
       '<li class="home-discover__item">' +
-      '<a class="home-discover__card" href="/?p=' + card.aland + '" data-discover-aland="' + card.aland + '">' +
+      '<a class="home-discover__card' + (card.daily ? " home-discover__card--daily" : "") +
+      '" href="/?p=' + card.aland + '" data-discover-aland="' + card.aland + '">' +
       chips +
       '<span class="home-discover__title">' + escapeHtml(card.title) + "</span>" +
       body +
@@ -197,6 +205,15 @@
   function renderCardsHtml() {
     var cta = t("home.discover.cta", "Vergleichen");
     var pool = cardPool();
+    /* Die Synopse des Tages steht als erste Karte im Raster, ihr Ereignis nicht ein zweites Mal */
+    var daily = dailyCard();
+    if (daily) {
+      pool = [daily].concat(
+        pool.filter(function (card) {
+          return card.aland !== daily.aland;
+        }),
+      );
+    }
     if (pool.length > 4) pool = pool.slice(0, pool.length - (pool.length % 4));
     var items = pool.slice(0, shownCount).map(function (card) {
       return cardHtml(card, cta);
@@ -243,8 +260,6 @@
       // Startseite schon gezeigt? Dann den Knopf «Weitere» nachreichen.
       var root = document.querySelector("[data-discover-root]");
       if (root) root.outerHTML = renderCardsHtml();
-      var dailyHint = document.querySelector("[data-daily-hint]");
-      if (dailyHint) dailyHint.innerHTML = dailyHintHtml(dailyHint.getAttribute("data-daily-hint"));
     });
 
   function currentLang() {
@@ -338,13 +353,6 @@
 
   /* ---------- Synopse des Tages: data/daily_synopsis.js, ein Ereignis pro Kalendertag ---------- */
 
-  var GOSPEL_KEYS = [
-    { cls: "mt", inKey: "in_matthew", refKey: "ref_matthew" },
-    { cls: "mk", inKey: "in_mark", refKey: "ref_mark" },
-    { cls: "lk", inKey: "in_luke", refKey: "ref_luke" },
-    { cls: "jn", inKey: "in_john", refKey: "ref_john" },
-  ];
-
   function rowOfAland(alandNo) {
     var rows = window.PARALLELS_DATA || [];
     for (var i = 0; i < rows.length; i++) {
@@ -373,73 +381,87 @@
     return rowOfAland(list[dayOfYear % list.length]);
   }
 
-  function formatRef(ref) {
-    return String(ref || "")
-      .trim()
-      .split(/\s+/)
-      .map(function (part) {
-        return part.replace(/\./g, ",").replace(/-/g, "–");
-      })
-      .join("; ");
+  function rowTitle(row) {
+    var i18n = window.SYNOPSE_I18N;
+    return i18n && typeof i18n.getRowTitle === "function" ? i18n.getRowTitle(row) : row.title_de || row.title;
   }
 
-  function dailyHintHtml(alandNo) {
-    var obs = observationFor(alandNo);
-    if (!obs) return "";
+  /** Die Synopse des Tages als Karte für das Raster: Ereignistitel und die Beobachtung «Achte auf». */
+  function dailyCard() {
+    var row = dailyRow(new Date());
+    if (!row) return null;
+    var obs = observationFor(row.aland_no);
+    return {
+      daily: true,
+      aland: row.aland_no,
+      gospels: gospelsOfAland(row.aland_no),
+      title: rowTitle(row),
+      text: "",
+      textHtml: obs
+        ? "<strong>" + escapeHtml(t("home.discover.hintLabel", "Achte auf")) + "</strong> " + escapeHtml(obs.hint)
+        : "",
+      quotes: "",
+    };
+  }
+
+  function motifCaptionHtml(title) {
     return (
-      '<span class="daily__hint"><strong>' +
-      escapeHtml(t("home.discover.hintLabel", "Achte auf")) +
-      "</strong> " +
-      escapeHtml(obs.hint) +
+      '<span class="hero-motif__caption">' +
+      '<span class="hero-motif__title">' + escapeHtml(title) + "</span>" +
+      '<span class="hero-motif__cta">' + escapeHtml(t("home.discover.cta", "Vergleichen")) + ' <span aria-hidden="true">→</span></span>' +
       "</span>"
     );
   }
 
-  function renderDailyHtml() {
-    var today = new Date();
-    var row = dailyRow(today);
-    if (!row) return "";
-    var i18n = window.SYNOPSE_I18N;
-    var title = i18n && typeof i18n.getRowTitle === "function" ? i18n.getRowTitle(row) : row.title_de || row.title;
-    var dateLabel = "";
-    try {
-      dateLabel = today.toLocaleDateString(currentLang() === "la" ? "de" : currentLang(), {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-      });
-    } catch (e) {
-      /* ignore */
-    }
-    var refs = GOSPEL_KEYS.filter(function (g) {
-      return row[g.inKey];
-    })
-      .map(function (g) {
-        return (
-          '<span class="daily__ref daily__ref--' + g.cls + '"><span class="daily__dot" aria-hidden="true"></span>' +
-          GOSPEL_SHORT[g.cls] + " " + escapeHtml(formatRef(row[g.refKey])) + "</span>"
-        );
-      })
-      .join("");
+  function wordHtml(position, gospels, quote, ref) {
     return (
-      '<section class="daily" aria-labelledby="daily-label">' +
-      '<a class="daily__card" href="/?p=' + row.aland_no + '" data-discover-aland="' + row.aland_no + '">' +
-      '<span class="daily__eyebrow"><span id="daily-label">' + escapeHtml(t("shell.daily", "Synopse des Tages")) + "</span>" +
-      (dateLabel ? '<span class="daily__date">' + escapeHtml(dateLabel) + "</span>" : "") +
-      "</span>" +
-      '<span class="daily__title">' + escapeHtml(title) + "</span>" +
-      '<span class="daily__refs">' + refs + "</span>" +
-      '<span data-daily-hint="' + row.aland_no + '">' + dailyHintHtml(row.aland_no) + "</span>" +
-      '<span class="daily__cta">' + escapeHtml(t("home.discover.cta", "Vergleichen")) + ' <span aria-hidden="true">→</span></span>' +
-      "</a></section>"
+      '<span class="hero-word hero-word--' + position + '">' +
+      '<span class="hero-word__quote">«' + escapeHtml(quote) + "»</span>" +
+      '<span class="hero-word__who">' +
+      gospels
+        .map(function (g) {
+          return '<span class="hero-word__name hero-word__name--' + g + '">' + GOSPEL_SHORT[g] + "</span>";
+        })
+        .join("") +
+      '<span class="hero-word__ref">' + escapeHtml(ref) + "</span>" +
+      "</span></span>"
     );
+  }
+
+  /** Jesus am Kreuz, daneben die drei überlieferten letzten Worte. */
+  function lastWordsMotifHtml() {
+    var base = "home.discover.cards.lastWords.";
+    return (
+      '<a class="hero-motif hero-motif--words" href="/?p=' + HERO_MOTIF_ALAND + '" data-discover-aland="' + HERO_MOTIF_ALAND + '">' +
+      '<span class="hero-words">' +
+      wordHtml("a", ["mt", "mk"], t(base + "quotes.mt", "Mein Gott, warum hast du mich verlassen?"), t("home.motifs.words.refMt", "Mt 27,46 · Mk 15,34")) +
+      '<span class="hero-words__figure"><img src="/portraits/motive/kreuz.webp" alt="" width="477" height="700" decoding="async" /></span>' +
+      wordHtml("b", ["lk"], t(base + "quotes.lk", "Vater, in deine Hände befehle ich meinen Geist!"), t("home.motifs.words.refLk", "Lk 23,46")) +
+      wordHtml("c", ["jn"], t(base + "quotes.jn", "Es ist vollbracht!"), t("home.motifs.words.refJn", "Joh 19,30")) +
+      "</span>" +
+      motifCaptionHtml(t(base + "title", "Was waren Jesu letzte Worte?")) +
+      "</a>"
+    );
+  }
+
+  /** Einstieg der Startseite: das Motiv unter dem Suchfeld und die Beschriftung des Pfeils. */
+  function syncHero() {
+    var moreLabel = document.getElementById("hero-more-label");
+    if (moreLabel) moreLabel.textContent = t("shell.heroMore", "Beispiele entdecken");
+    var motifEl = document.getElementById("hero-motif");
+    /* Nur neu aufbauen, wenn die Sprache wechselt */
+    if (motifEl && heroMotifLang !== currentLang()) {
+      heroMotifLang = currentLang();
+      motifEl.innerHTML = lastWordsMotifHtml();
+    }
   }
 
   /** Abschnitt mit Überschrift; bookmarksHtml (optional) wird als «Deine Merkliste» davor gesetzt. */
   function renderStartHtml(bookmarksHtml) {
     var welcome = document.getElementById("entry-welcome");
     if (welcome) welcome.textContent = t("shell.welcome", "Willkommen");
-    var out = renderDailyHtml();
+    syncHero();
+    var out = "";
     if (bookmarksHtml) {
       out +=
         '<section class="entry-block" aria-labelledby="entry-bookmarks-title">' +
@@ -449,8 +471,7 @@
     }
     out +=
       '<section class="entry-block" aria-labelledby="entry-try-title">' +
-      /* Überschrift nur sichtbar, wenn darüber etwas steht (Synopse des Tages, Merkliste) */
-      '<h2 class="entry-block__title' + (out ? "" : " entry-block__title--hidden") + '" id="entry-try-title">' +
+      '<h2 class="entry-block__title" id="entry-try-title">' +
       escapeHtml(t("home.discover.heading", "Zum Ausprobieren")) + "</h2>" +
       renderCardsHtml() +
       "</section>";

@@ -61,6 +61,7 @@
     "chooseChapter": "Scegli il capitolo",
     "welcome": "Benvenuto",
     "daily": "Sinossi del giorno",
+    "heroMore": "Scopri gli esempi",
     "settings": "Impostazioni",
     "appearance": "Aspetto",
     "themeLight": "Chiaro",

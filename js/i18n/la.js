@@ -61,6 +61,7 @@
     "chooseChapter": "Capitulum eligere",
     "welcome": "Salve",
     "daily": "Synopsis diei",
+    "heroMore": "Exempla explora",
     "settings": "Optiones",
     "appearance": "Species",
     "themeLight": "Clarus",

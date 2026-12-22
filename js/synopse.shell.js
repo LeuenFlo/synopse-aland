@@ -28,7 +28,27 @@
 
     function sync() {
       var view = options.getView();
+      var previous = document.body.getAttribute("data-view");
+      /* Startseite <-> Suche: das Suchfeld gleitet an seinen neuen Platz statt zu springen */
+      var glide =
+        searchInput &&
+        previous !== view &&
+        (previous === "discover" || previous === "search") &&
+        (view === "discover" || view === "search") &&
+        typeof searchInput.animate === "function" &&
+        !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      var topBefore = glide ? searchInput.getBoundingClientRect().top : 0;
       document.body.setAttribute("data-view", view);
+      if (glide) {
+        var shift = topBefore - searchInput.getBoundingClientRect().top;
+        var mover = searchInput.closest(".liste-page__search") || searchInput;
+        if (Math.abs(shift) > 4) {
+          mover.animate([{ transform: "translateY(" + shift + "px)" }, { transform: "none" }], {
+            duration: 320,
+            easing: "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          });
+        }
+      }
       if (navEl) {
         navEl.querySelectorAll("[data-nav]").forEach(function (btn) {
           if (btn.getAttribute("data-nav") === view) btn.setAttribute("aria-current", "page");

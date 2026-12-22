@@ -4,7 +4,7 @@ Statische Website zum parallelen Lesen und Vergleichen von Ereignissen aus Matth
 
 ## Projektstruktur
 
-- `index.html`: die ganze App auf einer Seite – Suchfeld (Bibelstelle oder Geschichte), darunter im Leerzustand Merkliste und Karten «Zum Ausprobieren»; Ereignisse öffnen sich im Vergleichsfenster
+- `index.html`: die ganze App auf einer Seite – der erste Bildschirm zeigt nur Titel, Suchfeld (Bibelstelle oder Geschichte), ein Motiv (Jesus am Kreuz mit den drei letzten Worten, `portraits/motive/`, freigestellt mit `scripts/cutout_sticker.swift`) und einen Pfeil; darunter folgen die Karten «Zum Ausprobieren» (die erste ist die Synopse des Tages); Ereignisse öffnen sich im Vergleichsfenster
 - `liste/index.html`: Weiterleitung auf `/` (alte Links wie `/liste/?p=123` funktionieren weiter)
 - `404.html`: Kurzlinks wie `synopse.ch/lk8,10` oder `/joh3,16` leiten zur passenden Stelle weiter; sonst «Seite nicht gefunden»
 - `sources/index.html`: Hinweise zu Datengrundlagen, Texten und Lizenzen

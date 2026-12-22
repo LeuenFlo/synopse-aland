@@ -1979,3 +1979,498 @@ body.liste-page .is-greek-script .par .verse-addr {
 .compare-modal-hint__fact-label {
   font-weight: 700;
 }
+
+/* ---------- Ruhigere Startseite: Titel + Suche im Zentrum, Synopse des Tages als helle Karte ---------- */
+.entry-intro__welcome {
+  display: none;
+}
+
+body.liste-page .entry-intro__title {
+  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+}
+
+.daily {
+  margin: 0.4rem 0 2.2rem;
+}
+
+.daily__card,
+html[data-theme="dark"] .daily__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+  padding: 1.15rem 1.35rem 1.1rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line, rgba(0, 0, 0, 0.06));
+  transition: box-shadow 0.15s ease;
+}
+
+.daily__card:hover {
+  box-shadow: 0 0 0 1px var(--accent-strong), 0 8px 24px -12px rgba(13, 74, 92, 0.25);
+}
+
+.daily__eyebrow {
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.daily__date {
+  color: var(--ink-soft);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 1;
+}
+
+.daily__title {
+  font-size: clamp(1.5rem, 2.8vw, 1.85rem);
+}
+
+.daily__refs {
+  gap: 0.2rem 0.85rem;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.daily__dot {
+  width: 8px;
+  height: 8px;
+  box-shadow: none;
+}
+
+.daily__hint {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+}
+
+.daily__hint strong {
+  color: var(--ink);
+}
+
+.daily__cta,
+.daily__card:hover .daily__cta {
+  min-height: 0;
+  margin-top: 0.15rem;
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+/* Desktop: links Titel und Stellen, rechts Beobachtung und Link */
+@media (min-width: 821px) {
+  .daily__card,
+  html[data-theme="dark"] .daily__card {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    grid-template-areas:
+      "eyebrow eyebrow"
+      "title hint"
+      "refs cta";
+    column-gap: 2.2rem;
+    align-items: start;
+  }
+  .daily__eyebrow { grid-area: eyebrow; }
+  .daily__title { grid-area: title; }
+  .daily__refs { grid-area: refs; align-self: end; }
+  .daily__card > [data-daily-hint] { grid-area: hint; }
+  .daily__cta { grid-area: cta; align-self: end; }
+}
+
+/* Beispielkarten: Evangelien als schlichte farbige Kürzel statt umrandeter Chips */
+.home-discover__chips {
+  gap: 0.55rem;
+}
+
+.home-discover__chip {
+  padding: 0;
+  border: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* Startseite: Tageskarte näher an die Suche */
+body.liste-page[data-view="discover"] .list-section {
+  padding-top: 1.6rem;
+}
+html[data-theme="dark"] .daily__cta,
+html[data-theme="dark"] .daily__card:hover .daily__cta,
+html[data-theme="dark"] .daily__eyebrow {
+  color: var(--accent-ink);
+}
+
+/* ---------- Startseite als Einstieg: erster Bildschirm nur Titel und Suche ---------- */
+.hero-more {
+  display: none;
+}
+
+body.liste-page[data-view="discover"] .home-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: calc(100vh - 6.2rem);
+  min-height: calc(100svh - 6.2rem);
+  /* Platz für den Pfeil; schiebt Titel und Suche zugleich leicht über die Mitte */
+  padding-bottom: clamp(6rem, 17vh, 10rem);
+}
+
+body.liste-page[data-view="discover"] .entry-intro {
+  max-width: none;
+  margin: 0 auto 1.6rem;
+}
+
+body.liste-page[data-view="discover"] .entry-intro__title {
+  margin: 0;
+  font-size: clamp(2rem, 4.6vw, 3.1rem);
+}
+
+/* Suchfeld schmaler und mittig, auch über den Treffern */
+body.liste-page[data-view="discover"] .liste-page__search,
+body.liste-page[data-view="search"] .liste-page__search {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+body.liste-page[data-view="discover"] .filter-toolbar-search input[type="search"] {
+  height: 58px;
+  background-color: var(--surface);
+  box-shadow: 0 0 0 1px var(--line, rgba(0, 0, 0, 0.08)), 0 10px 30px -18px rgba(13, 74, 92, 0.35);
+  font-size: 1.05rem;
+}
+
+body.liste-page[data-view="discover"] .filter-toolbar-search input[type="search"]:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 2px var(--accent), 0 10px 30px -18px rgba(13, 74, 92, 0.35);
+}
+
+body.liste-page[data-view="discover"] .hero-more {
+  position: absolute;
+  left: 50%;
+  bottom: 1.4rem;
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: opacity 0.25s ease, color 0.15s ease;
+}
+
+.hero-more:hover {
+  color: var(--accent);
+}
+
+html[data-theme="dark"] .hero-more:hover {
+  color: var(--accent-ink);
+}
+
+.hero-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hero-more__icon {
+  animation: hero-more-bob 2.4s ease-in-out infinite;
+}
+
+body.is-hero-scrolled .hero-more {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes hero-more-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-more__icon {
+    animation: none;
+  }
+}
+
+/* Unter dem Einstieg: Tageskarte und Beispiele mit etwas Luft, Ziel des Pfeils nicht unter dem Rand */
+body.liste-page[data-view="discover"] .list-section {
+  padding-top: 2rem;
+  scroll-margin-top: 0.5rem;
+}
+
+@media (max-width: 720px) {
+  body.liste-page[data-view="discover"] .home-hero {
+    /* Reicht bis zum unteren Rand; der Pfeil sitzt über dem schwebenden Menü */
+    min-height: calc(100vh - 4.4rem);
+    min-height: calc(100svh - 4.4rem);
+    padding-bottom: calc(var(--nav-height) + 7rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.liste-page[data-view="discover"] .entry-intro__title {
+    font-size: 2rem;
+  }
+
+  body.liste-page[data-view="discover"] .hero-more {
+    bottom: calc(var(--nav-height) + 1.7rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ---------- Startseite: Motiv unter der Suche (die drei letzten Worte Jesu); Synopse des Tages als erste Karte ---------- */
+.hero-motif-slot {
+  display: none;
+}
+
+body.liste-page[data-view="discover"] .hero-motif-slot {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1.4rem, 4vh, 2.6rem);
+}
+
+.hero-motif {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 100%;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.hero-motif:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+  border-radius: 18px;
+}
+
+.hero-motif__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.1rem 0.6rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.hero-motif__cta {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .hero-motif__cta {
+  color: var(--accent-ink);
+}
+
+.hero-motif:hover .hero-motif__title {
+  color: var(--ink);
+}
+
+/* Jesus am Kreuz, links und rechts die drei letzten Worte */
+.hero-words {
+  --h: clamp(190px, 36vh, 340px);
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) auto minmax(0, 15rem);
+  grid-template-areas:
+    "a figure b"
+    "a figure c";
+  grid-template-rows: auto 1fr;
+  column-gap: 1.6rem;
+  row-gap: 1rem;
+  align-items: start;
+}
+
+.hero-words__figure {
+  grid-area: figure;
+  position: relative;
+  height: var(--h);
+  aspect-ratio: 477 / 700;
+}
+
+.hero-words__figure img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 10px rgba(20, 30, 40, 0.22));
+}
+
+/* schlichtes Kreuz hinter der freigestellten Figur */
+.hero-words__figure::before,
+.hero-words__figure::after {
+  content: "";
+  position: absolute;
+  border-radius: 3px;
+  background: #a58463;
+}
+
+html[data-theme="dark"] .hero-words__figure::before,
+html[data-theme="dark"] .hero-words__figure::after {
+  background: #6e5844;
+}
+
+.hero-words__figure::before {
+  top: -5%;
+  bottom: -2%;
+  left: 45.5%;
+  width: 7%;
+}
+
+.hero-words__figure::after {
+  top: 9%;
+  left: -5%;
+  right: -5%;
+  height: 4.6%;
+}
+
+.hero-word {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  box-sizing: border-box;
+  padding: 0.7rem 0.95rem 0.75rem;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line, rgba(0, 0, 0, 0.07)), 0 12px 26px -18px rgba(13, 74, 92, 0.45);
+  transition: box-shadow 0.15s ease;
+}
+
+.hero-motif:hover .hero-word {
+  box-shadow: 0 0 0 1px var(--accent-strong), 0 12px 26px -16px rgba(13, 74, 92, 0.5);
+}
+
+.hero-word--a {
+  grid-area: a;
+  justify-self: end;
+  margin-top: calc(var(--h) * 0.16);
+  transform: rotate(-1.5deg);
+}
+
+.hero-word--b {
+  grid-area: b;
+  justify-self: start;
+  margin-top: calc(var(--h) * 0.06);
+  transform: rotate(1.5deg);
+}
+
+.hero-word--c {
+  grid-area: c;
+  justify-self: start;
+  margin-left: 1.4rem;
+  transform: rotate(-1deg);
+}
+
+.hero-word__quote {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(1.15rem, 2.4vh, 1.4rem);
+  line-height: 1.12;
+}
+
+.hero-word__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.4rem;
+  font-size: 0.72rem;
+}
+
+.hero-word__name {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.hero-word__ref {
+  color: var(--ink-soft);
+}
+
+.hero-word__name--mt { color: var(--mt); }
+.hero-word__name--mk { color: var(--mk); }
+.hero-word__name--lk { color: var(--lk); }
+.hero-word__name--jn { color: var(--jn); }
+
+html[data-theme="dark"] .hero-word__name--mt { color: var(--mt-ink); }
+html[data-theme="dark"] .hero-word__name--mk { color: var(--mk-ink); }
+html[data-theme="dark"] .hero-word__name--lk { color: var(--lk-ink); }
+html[data-theme="dark"] .hero-word__name--jn { color: var(--jn-ink); }
+
+/* Handy: Figur links, die drei Worte rechts untereinander */
+@media (max-width: 720px) {
+  .hero-words {
+    --h: clamp(170px, 27vh, 230px);
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "figure a"
+      "figure b"
+      "figure c";
+    grid-template-rows: auto auto auto;
+    column-gap: 1.1rem;
+    row-gap: 0.55rem;
+    align-items: center;
+  }
+
+  .hero-words__figure {
+    align-self: center;
+    margin-left: 0.5rem;
+  }
+
+  .hero-word,
+  .hero-word--a,
+  .hero-word--b,
+  .hero-word--c {
+    justify-self: stretch;
+    margin: 0;
+    padding: 0.5rem 0.7rem 0.55rem;
+    transform: none;
+  }
+
+  .hero-word__quote {
+    font-size: 1.05rem;
+  }
+}
+
+/* Synopse des Tages: erste Karte im Raster, an der Kennzeile und dem feinen Rand zu erkennen */
+.home-discover__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+html[data-theme="dark"] .home-discover__eyebrow {
+  color: var(--accent-ink);
+}
+
+body.liste-page .home-discover__card--daily {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+body.liste-page .home-discover__card--daily:hover {
+  box-shadow: inset 0 0 0 1.5px var(--accent), var(--shadow-float);
+}
+
+.home-discover__card--daily .home-discover__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  flex: 0 1 auto;
+  margin-bottom: auto;
+}
+
+.home-discover__card--daily .home-discover__text strong {
+  color: var(--ink);
+}

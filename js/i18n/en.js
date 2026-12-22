@@ -42,6 +42,9 @@
     "refHint": "You will see right away whether Matthew, Mark, Luke or John tell the same story.",
     "discoverJump": "Explore examples",
     "allEvents": "All events",
+    "motifs": {
+      "words": { "refMt": "Mt 27:46 · Mk 15:34", "refLk": "Lk 23:46", "refJn": "Jn 19:30" }
+    },
     "discover": {
       "heading": "Try it out",
       "intro": "A few passages where the comparison shows something you easily miss when reading a single Gospel.",
@@ -144,6 +147,7 @@
     "chooseChapter": "Choose chapter",
     "welcome": "Welcome",
     "daily": "Synopsis of the day",
+    "heroMore": "Explore examples",
     "settings": "Settings",
     "appearance": "Appearance",
     "themeLight": "Light",
